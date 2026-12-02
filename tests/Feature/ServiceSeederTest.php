@@ -1,0 +1,59 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Project;
+use App\Models\Service;
+use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\ServiceSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class ServiceSeederTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_seeds_four_active_services_in_order_with_page_content(): void
+    {
+        $this->seed(ServiceSeeder::class);
+
+        $this->assertSame(
+            ['belajar-yuk', 'desain-grafis', 'pembuatan-website', 'fotografi'],
+            Service::active()->pluck('slug')->all(),
+        );
+        $this->assertTrue(Service::all()->every(fn (Service $s) => $s->page_content !== null && $s->highlights !== null));
+        $this->assertSame(0, Project::count());
+    }
+
+    public function test_rerun_keeps_admin_edits_and_only_fills_empty_columns(): void
+    {
+        $this->seed(ServiceSeeder::class);
+        $service = Service::where('slug', 'fotografi')->first();
+        $service->update(['name' => 'Fotografi Profesional', 'is_active' => false, 'page_content' => null]);
+
+        $this->seed(ServiceSeeder::class);
+        $service->refresh();
+
+        $this->assertSame(4, Service::count());
+        $this->assertSame('Fotografi Profesional', $service->name);
+        $this->assertFalse($service->is_active);
+        $this->assertNotNull($service->page_content); // kolom kosong diisi lagi
+    }
+
+    public function test_database_seeder_skips_demo_projects_in_production(): void
+    {
+        $this->app['env'] = 'production';
+        $this->artisan('db:seed', ['--class' => DatabaseSeeder::class, '--force' => true])->assertSuccessful();
+
+        $this->assertSame(4, Service::count());
+        $this->assertSame(0, Project::count());
+    }
+
+    public function test_database_seeder_adds_demo_projects_outside_production(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $this->assertSame(4, Service::count());
+        $this->assertSame(14, Project::count());
+    }
+}
