@@ -41,7 +41,7 @@ class ServiceController extends Controller
             'projects' => $projects->map(fn ($p) => ProjectCard::from($p))->all(),
             'extras' => $extras,
             'otherServices' => $allServices->where('slug', '!=', $service->slug)->values()->all(),
-            'emailUrl' => 'mailto:'.$brand['email'].'?subject='.rawurlencode("Tanya layanan {$service->name} — ASD Production"),
+            'emailUrl' => 'mailto:'.$brand['email'].'?subject='.rawurlencode("Tanya layanan {$service->name} | ASD Production"),
             'email' => $brand['email'],
             'whatsappUrl' => MockData::whatsappUrl(
                 $brand['whatsapp'],

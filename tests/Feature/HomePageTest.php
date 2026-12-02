@@ -72,9 +72,9 @@ class HomePageTest extends TestCase
             ->assertOk()
             ->assertSee('href="#karya"', false)
             ->assertSee('#kontak', false)
-            ->assertSee('https://wa.me/6281234567890?text=', false)
+            ->assertSee('https://wa.me/6287716873163?text=', false)
             ->assertSee('aria-label="Chat WhatsApp dengan ASD Production"', false)
-            ->assertSee('mailto:halo@asdproduction.id?subject=', false);
+            ->assertSee('mailto:asdproduction63@gmail.com?subject=', false);
     }
 
     public function test_service_cards_link_to_service_pages(): void

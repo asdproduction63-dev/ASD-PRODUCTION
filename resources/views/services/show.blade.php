@@ -1,5 +1,5 @@
 <x-layouts.app
-    :title="$service['name'].' — ASD Production'"
+    :title="$service['name'].' | ASD Production'"
     :description="$service['short_description']"
     floating-whatsapp="desktop">
 
@@ -158,7 +158,7 @@
                             @endif
                             <div class="mt-auto pt-6">
                                 <a href="{{ $path['whatsapp_url'] }}" target="_blank" rel="noopener" class="btn-primary w-full sm:w-auto">
-                                    <x-icon name="whatsapp" class="size-5" /> Tanya via WhatsApp <span class="sr-only">— {{ $path['title'] }}</span>
+                                    <x-icon name="whatsapp" class="size-5" /> Tanya via WhatsApp <span class="sr-only">untuk {{ $path['title'] }}</span>
                                 </a>
                             </div>
                         </article>
@@ -294,7 +294,7 @@
             <div class="rounded-3xl bg-gradient-to-br from-brand-red to-brand-yellow p-px">
                 <div class="rounded-[calc(1.5rem-1px)] bg-ink px-6 py-12 text-center sm:px-12">
                     <h2 class="text-4xl sm:text-5xl">Butuh <span class="text-gradient">{{ $service['name'] }}?</span></h2>
-                    <p class="mx-auto mt-3 max-w-xl text-neutral-300">Ceritakan kebutuhanmu — konsultasi awal gratis.</p>
+                    <p class="mx-auto mt-3 max-w-xl text-neutral-300">Ceritakan kebutuhanmu lewat WhatsApp.</p>
                     <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
                         <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" class="btn-primary">
                             <x-icon name="whatsapp" class="size-5" /> Chat WhatsApp

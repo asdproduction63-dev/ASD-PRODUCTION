@@ -12,7 +12,7 @@
         @endif
         <x-protected-image class="size-full"
             :src="$project['thumbnail_path'] ?? $project['cover_image_path'] ?? null"
-            :alt="$project['alt_text'] ?? ($project['title'].' — karya '.$serviceName.' oleh ASD Production')"
+            :alt="$project['alt_text'] ?? ($project['title'].', karya '.$serviceName.' oleh ASD Production')"
             :hue="$project['hue'] ?? 0" />
     </div>
     <div class="p-5">

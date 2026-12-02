@@ -17,7 +17,7 @@ class BrandStoryPageTest extends TestCase
 
         $this->get('/cerita-brand')
             ->assertOk()
-            ->assertSee('<title>Cerita Brand — ASD Production</title>', false)
+            ->assertSee('<title>Cerita Brand | ASD Production</title>', false)
             ->assertSeeInOrder(['id="sosok"', 'id="logo"', 'id="tipografi"', 'id="warna"'], false)
             ->assertSee('Alif Septiandy David')
             // Teks filosofi resmi (dokumen "LOGO DAN PILOSOPI")
@@ -38,6 +38,10 @@ class BrandStoryPageTest extends TestCase
             ->assertSee('Huruf yang tegas dan latar yang gelap membuat logo terlihat kuat, profesional, dan modern.')
             ->assertSee('Dibangun oleh dua sahabat')
             ->assertSee('ASD Production dibangun oleh dua orang sahabat yang selalu bersama dalam keadaan apa pun.')
+            // Cerita karangan AI sudah dihapus; hanya teks dari pemilik brand yang tampil
+            ->assertDontSee('poster kegiatan masjid')
+            ->assertDontSee('onsultasi awal gratis')
+            ->assertDontSee('—')
             ->assertSee('seperti lingkaran pada logo yang tidak terputus')
             ->assertSee('Secara keseluruhan, logo ini mencerminkan sosok yang kuat, berani, inovatif, dan berorientasi pada kesuksesan')
             ->assertSee('images/brand/logo-full.webp', false)
@@ -84,7 +88,8 @@ class BrandStoryPageTest extends TestCase
         $this->get('/cerita-brand')
             ->assertOk()
             ->assertSee('data-spotlight class="brand-spotlight pointer-events-none fixed inset-0 z-30" aria-hidden="true"', false)
-            ->assertSeeInOrder(['class="spot-amber"', 'class="spot-red"', 'class="spot-dots"'], false)
+            ->assertSeeInOrder(['class="spot-amber"', 'class="spot-red"'], false)
+            ->assertDontSee('spot-dots', false)
             ->assertSee('data-tilt="12"', false);
 
         $this->get('/')->assertOk()->assertDontSee('data-spotlight', false);

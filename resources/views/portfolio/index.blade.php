@@ -1,5 +1,5 @@
 <x-layouts.app
-    title="Portofolio — ASD Production"
+    title="Portofolio | ASD Production"
     description="Galeri karya ASD Production: desain grafis, pembuatan website, fotografi, dan Belajar Yuk!!, dikelompokkan per layanan.">
 
     {{-- HERO --}}

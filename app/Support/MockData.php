@@ -16,10 +16,11 @@ class MockData
         $brand = [
             'brand_name' => 'ASD Production',
             'owner_name' => 'Alif Septiandy David',
-            'tagline' => 'Desain, website, foto, dan kelas belajar — dikerjakan dengan tegas dan sepenuh hati.',
-            'intro' => 'Lewat ASD Production saya membantu bisnis, komunitas, dan keluarga tampil lebih kuat — dari identitas visual, website, dan dokumentasi foto, sampai kelas belajar Belajar Yuk!!.',
-            'whatsapp' => '6281234567890',
-            'email' => 'halo@asdproduction.id',
+            'tagline' => 'Desain, website, foto, dan kelas belajar, dikerjakan dengan tegas dan sepenuh hati.',
+            'intro' => 'Lewat ASD Production saya membantu bisnis, komunitas, dan keluarga tampil lebih kuat: dari identitas visual, website, dan dokumentasi foto, sampai kelas belajar Belajar Yuk!!.',
+            // Kontak resmi dari pemilik brand (Desember 2026): WA 0877-1687-3163.
+            'whatsapp' => '6287716873163',
+            'email' => 'asdproduction63@gmail.com',
             'accent_red' => '#E11D2E',
             'accent_yellow' => '#FACC15',
         ];
@@ -32,8 +33,9 @@ class MockData
 
     /**
      * Isi halaman Cerita Brand (data tiruan). Kunci mengikuti kolom brand_profiles
-     * (story, logo_philosophy, color_philosophy, typography_philosophy, warna & font);
+     * (logo_philosophy, color_philosophy, typography_philosophy, warna & font);
      * bagian berpoin (points) adalah rincian yang nanti diturunkan dari teks filosofi.
+     * Kolom story sengaja kosong sampai pemilik brand menulis ceritanya sendiri.
      */
     public static function brandStory(): array
     {
@@ -41,11 +43,6 @@ class MockData
             'primary_color' => '#0A0A0A',
             'heading_font' => 'Bebas Neue',
             'body_font' => 'Inter',
-            'story' => [
-                'ASD Production lahir dari kebiasaan sederhana: membantu orang-orang di sekitar saya tampil lebih baik. Awalnya sebuah logo untuk usaha teman, lalu poster kegiatan masjid, website sekolah, dan dokumentasi acara keluarga.',
-                'Lama-kelamaan, kebiasaan itu menjadi brand. ASD diambil dari inisial nama saya — Alif Septiandy David — sebagai janji bahwa setiap karya dikerjakan langsung, dengan tanggung jawab pribadi.',
-                'Hari ini ASD Production mencakup desain grafis, pembuatan website, fotografi, dan Belajar Yuk!! — kelas mengaji serta pelajaran akademik. Semuanya berangkat dari niat yang sama: berkarya dengan tegas, rapi, dan sepenuh hati.',
-            ],
             'owner_role' => 'Desainer, pengembang web, fotografer & pengajar',
             // Filosofi di bawah ini diambil dari dokumen resmi "LOGO DAN PILOSOPI" (A4 - 2 & A4 - 3).
             // Teks dari pemilik brand (Desember 2026).

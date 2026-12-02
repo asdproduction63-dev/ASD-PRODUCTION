@@ -22,7 +22,7 @@ class PortfolioPageTest extends TestCase
     {
         $this->get('/karya')
             ->assertOk()
-            ->assertSee('<title>Portofolio — ASD Production</title>', false)
+            ->assertSee('<title>Portofolio | ASD Production</title>', false)
             ->assertSee('13 karya')
             ->assertSeeInOrder([
                 'id="karya-belajar-yuk"', 'Kelas Tahsin Dewasa',

@@ -1,5 +1,5 @@
 <x-layouts.app
-    :title="$project['title'].' — Karya '.$service['name'].' · ASD Production'"
+    :title="$project['title'].' (Karya '.$service['name'].') | ASD Production'"
     :description="$project['summary']">
 
     {{-- JUDUL & INFO --}}
@@ -45,7 +45,7 @@
             </div>
             @if (count($gallery) > 1)
                 <p class="mt-3 text-center text-sm font-semibold text-neutral-300 lg:hidden" aria-live="polite">
-                    <span x-text="current">1</span> / {{ count($gallery) }} <span class="font-normal text-neutral-400">— geser untuk melihat</span>
+                    <span x-text="current">1</span> / {{ count($gallery) }} <span class="font-normal text-neutral-400">(geser untuk melihat)</span>
                 </p>
             @endif
             <p class="mt-4 text-xs text-neutral-400">Gambar ditampilkan dalam versi beresolusi rendah dan berwatermark. Hak cipta © ASD Production.</p>
@@ -65,7 +65,7 @@
             <div class="rounded-2xl bg-gradient-to-br from-brand-red to-brand-yellow p-px">
                 <div class="rounded-[calc(1rem-1px)] bg-ink p-6">
                     <h2 class="text-3xl">Mau yang <span class="text-gradient">serupa?</span></h2>
-                    <p class="mt-2 text-sm text-neutral-300">Ceritakan kebutuhanmu — konsultasi awal gratis.</p>
+                    <p class="mt-2 text-sm text-neutral-300">Ceritakan kebutuhanmu lewat WhatsApp.</p>
                     <div class="mt-5 flex flex-col gap-3">
                         <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" class="btn-primary">
                             <x-icon name="whatsapp" class="size-5" /> Chat WhatsApp

@@ -71,7 +71,7 @@ class ServicePageTest extends TestCase
     {
         $this->get('/layanan/pembuatan-website')
             ->assertOk()
-            ->assertSee('<title>Pembuatan Website — ASD Production</title>', false)
+            ->assertSee('<title>Pembuatan Website | ASD Production</title>', false)
             ->assertSee('Website Sekolah Tahfidz Cahaya')
             ->assertSee('Kebutuhan')                              // langkah proses kerja
             ->assertDontSee('Toko Online Kerajinan Rotan')       // draft
@@ -179,7 +179,7 @@ class ServicePageTest extends TestCase
 
         $this->assertStringContainsString('Hubungi via WhatsApp', $html);
         $this->assertStringContainsString('aria-label="Kirim email tentang Fotografi"', $html);
-        $this->assertStringContainsString('mailto:halo@asdproduction.id?subject='.rawurlencode('Tanya layanan Fotografi — ASD Production'), $html);
+        $this->assertStringContainsString('mailto:asdproduction63@gmail.com?subject='.rawurlencode('Tanya layanan Fotografi | ASD Production'), $html);
         // tombol melayang tetap ada untuk desktop, disembunyikan di HP
         $this->assertMatchesRegularExpression('#class="[^"]*max-sm:hidden[^"]*"\s+aria-label="Chat WhatsApp dengan ASD Production"#', $html);
     }

@@ -4,7 +4,7 @@
  * - Reveal: elemen konten muncul halus saat masuk layar (sekali saja).
  *   Target dipilih dengan selector yang SAMA seperti di CSS (lihat REVEAL_SELECTOR di app.css),
  *   sehingga elemen sudah tersembunyi sejak render pertama tanpa kedipan.
- * - Spotlight: cahaya merah–kuning yang mengikuti kursor (halaman Cerita Brand).
+ * - Spotlight: cahaya merah–kuning yang mengikuti kursor (halaman Cerita Brand); diam saat kursor diam.
  * - Tilt: elemen [data-tilt] miring lembut ke arah kursor.
  *
  * Semua dimatikan bila pengguna memilih "kurangi animasi" (prefers-reduced-motion).
@@ -63,8 +63,8 @@ export function initReveal() {
 }
 
 /**
- * Cahaya sorot yang mengikuti kursor. Bila kursor diam > 2,5 detik, atau perangkat sentuh,
- * cahaya bergerak sendiri perlahan dengan lintasan melengkung.
+ * Cahaya sorot yang mengikuti kursor. Tidak pernah bergerak sendiri, jadi tidak ada gerakan
+ * terus-menerus yang perlu tombol jeda.
  */
 export function initSpotlight(el) {
     const w = () => window.innerWidth;
@@ -73,54 +73,43 @@ export function initSpotlight(el) {
     let target = { x: w() * 0.5, y: h() * 0.35 };
     const main = { ...target };   // cahaya merah, cepat mengikuti
     const trail = { ...target };  // cahaya kuning, tertinggal → kesan dua warna yang mengalir
-    let lastMove = 0;
-    const started = performance.now();
 
     const red = el.querySelector('.spot-red');
     const amber = el.querySelector('.spot-amber');
-    const dots = el.querySelector('.spot-dots');
     const move = (node, p) => { if (node) node.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0)`; };
 
     const render = () => {
         move(red, main);
-        move(dots, main);
         move(amber, trail);
-        // Geser pola titik berlawanan arah supaya titik-titiknya tetap diam terhadap layar
-        // (yang bergerak hanya "jendela" cahayanya).
-        if (dots) dots.style.backgroundPosition = `${(240 - main.x).toFixed(1)}px ${(240 - main.y).toFixed(1)}px`;
     };
 
-    if (prefersReducedMotion()) {
-        render(); // cahaya diam di tengah atas, tanpa gerakan
+    // Cahaya diam di tengah atas pada "kurangi animasi" dan perangkat tanpa kursor (HP/tablet).
+    if (prefersReducedMotion() || !window.matchMedia('(pointer: fine)').matches) {
+        render();
         el.classList.add('is-on');
         return;
     }
 
-    window.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        target = { x: e.clientX, y: e.clientY };
-        lastMove = performance.now();
-        el.classList.add('is-active');
-    }, { passive: true });
-
-    document.addEventListener('pointerleave', () => { lastMove = 0; });
-
-    const tick = (now) => {
-        if (now - lastMove > 2500) {
-            // Lintasan Lissajous yang lambat dan tenang
-            const t = (now - started) / 1000;
-            target = {
-                x: w() * (0.5 + 0.32 * Math.sin(t * 0.23)),
-                y: h() * (0.45 + 0.28 * Math.sin(t * 0.31 + 1.2)),
-            };
-        }
+    // Loop hanya berjalan selama cahaya masih menyusul kursor; saat kursor diam, cahaya ikut diam.
+    let running = false;
+    const tick = () => {
         main.x = lerp(main.x, target.x, 0.12);
         main.y = lerp(main.y, target.y, 0.12);
         trail.x = lerp(trail.x, target.x, 0.045);
         trail.y = lerp(trail.y, target.y, 0.045);
-
         render();
-        requestAnimationFrame(tick);
+
+        if (Math.abs(trail.x - target.x) + Math.abs(trail.y - target.y) > 0.5) {
+            requestAnimationFrame(tick);
+        } else {
+            running = false;
+        }
+    };
+    const wake = () => {
+        if (!running) {
+            running = true;
+            requestAnimationFrame(tick);
+        }
     };
 
     // Mulai setelah animasi masuk layar pertama selesai, supaya keduanya tidak berebut tenaga
@@ -128,7 +117,11 @@ export function initSpotlight(el) {
     render();
     setTimeout(() => {
         el.classList.add('is-on');
-        requestAnimationFrame(tick);
+        window.addEventListener('pointermove', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            target = { x: e.clientX, y: e.clientY };
+            wake();
+        }, { passive: true });
     }, START_DELAY);
 }
 

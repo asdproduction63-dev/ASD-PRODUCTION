@@ -41,7 +41,7 @@
         <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <div class="max-w-2xl">
                 <h2 class="text-5xl sm:text-6xl">Empat <span class="text-gradient">Layanan</span></h2>
-                <p class="mt-3 text-neutral-400">Pilih bidang yang sesuai kebutuhanmu — setiap layanan punya karya dan penjelasannya sendiri.</p>
+                <p class="mt-3 text-neutral-400">Pilih bidang yang sesuai kebutuhanmu. Setiap layanan punya karya dan penjelasannya sendiri.</p>
             </div>
 
             <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -137,7 +137,7 @@
             <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-red to-brand-yellow p-px">
                 <div class="rounded-[calc(1.5rem-1px)] bg-ink px-6 py-14 text-center sm:px-12">
                     <h2 class="text-5xl sm:text-6xl">Siap <span class="text-gradient">Bekerja Sama?</span></h2>
-                    <p class="mx-auto mt-4 max-w-xl text-neutral-300">Ceritakan kebutuhanmu — desain, website, foto, atau kelas belajar. Saya balas secepatnya.</p>
+                    <p class="mx-auto mt-4 max-w-xl text-neutral-300">Ceritakan kebutuhanmu: desain, website, foto, atau kelas belajar. Saya balas secepatnya.</p>
                     <div class="mt-8 flex flex-wrap justify-center gap-4">
                         <a href="{{ $brand['whatsapp_url'] }}" target="_blank" rel="noopener" class="btn-primary">
                             <x-icon name="whatsapp" class="size-5" /> Chat WhatsApp

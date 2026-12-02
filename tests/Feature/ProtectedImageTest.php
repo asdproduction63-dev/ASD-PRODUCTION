@@ -23,7 +23,7 @@ class ProtectedImageTest extends TestCase
         $html = $this->get('/karya')->assertOk()->getContent();
 
         $this->assertSame(13, substr_count($html, 'class="watermark-overlay'));
-        $this->assertStringContainsString('aria-label="Wisuda Angkatan 2025 — karya Fotografi oleh ASD Production"', $html);
+        $this->assertStringContainsString('aria-label="Wisuda Angkatan 2025, karya Fotografi oleh ASD Production"', $html);
         $this->assertStringContainsString('@contextmenu.prevent', $html);
     }
 
@@ -39,7 +39,7 @@ class ProtectedImageTest extends TestCase
         $html = $this->get('/layanan/fotografi')->assertOk()->getContent();
 
         $this->assertMatchesRegularExpression(
-            '#<img src="[^"]*storage/projects/thumbnails/sesi-studio-produk\.jpg" alt="Sesi Studio Produk — karya Fotografi oleh ASD Production"[\s\S]*?loading="lazy"[\s\S]*?draggable="false"#',
+            '#<img src="[^"]*storage/projects/thumbnails/sesi-studio-produk\.jpg" alt="Sesi Studio Produk, karya Fotografi oleh ASD Production"[\s\S]*?loading="lazy"[\s\S]*?draggable="false"#',
             $html,
         );
         $this->assertStringNotContainsString('originals/', $html);

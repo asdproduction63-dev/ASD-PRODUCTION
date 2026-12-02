@@ -23,7 +23,7 @@ class ProjectPageTest extends TestCase
     {
         $this->get('/karya/identitas-kedai-kopi-nusantara')
             ->assertOk()
-            ->assertSee('<title>Identitas Kedai Kopi Nusantara — Karya Desain Grafis · ASD Production</title>', false)
+            ->assertSee('<title>Identitas Kedai Kopi Nusantara (Karya Desain Grafis) | ASD Production</title>', false)
             ->assertSee('Kedai Kopi Nusantara')                         // klien
             ->assertSee(rawurlencode('"Identitas Kedai Kopi Nusantara"'), false) // pesan WA menyebut karya
             ->assertSee('Kampanye Ramadan Masjid Al-Ikhlas')            // karya lain di layanan sama

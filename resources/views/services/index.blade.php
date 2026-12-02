@@ -1,5 +1,5 @@
 <x-layouts.app
-    title="Layanan — ASD Production"
+    title="Layanan | ASD Production"
     description="Empat layanan ASD Production: Belajar Yuk!!, desain grafis, pembuatan website, dan fotografi.">
 
     @if (count($services))
