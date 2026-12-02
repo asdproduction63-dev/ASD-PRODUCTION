@@ -37,5 +37,23 @@
         @case('close')
             <path d="M6 6l12 12"/><path d="M18 6 6 18"/>
             @break
+        @case('users')
+            <circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18.5 14a6.5 6.5 0 0 1 3 6"/>
+            @break
+        @case('chevron-left')
+            <path d="m15 18-6-6 6-6"/>
+            @break
+        @case('grid')
+            <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
+            @break
+        @case('images')
+            <rect x="6.5" y="3" width="14.5" height="14.5" rx="2"/><path d="M3 7.5v11.5a2 2 0 0 0 2 2h11.5"/><circle cx="11" cy="8" r="1.6"/><path d="m21 14-3.6-3.6a1.5 1.5 0 0 0-2.1 0L8.5 17.5"/>
+            @break
+        @case('sparkles')
+            <path d="M10 3.5 11.6 8a2.5 2.5 0 0 0 1.4 1.4l4.5 1.6-4.5 1.6a2.5 2.5 0 0 0-1.4 1.4L10 18.5 8.4 14a2.5 2.5 0 0 0-1.4-1.4L2.5 11 7 9.4A2.5 2.5 0 0 0 8.4 8z"/><path d="M18.5 3v4"/><path d="M16.5 5h4"/><path d="M19 16.5v3"/><path d="M17.5 18h3"/>
+            @break
+        @case('chat')
+            <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01"/><path d="M12 11h.01"/><path d="M15.5 11h.01"/>
+            @break
     @endswitch
 </svg>

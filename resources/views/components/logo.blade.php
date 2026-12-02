@@ -1,43 +1,35 @@
-@props(['size' => 40, 'fluid' => false])
+@props(['size' => 40, 'fluid' => false, 'variant' => 'mark', 'eager' => false])
 {{--
-    Logo ASD Production.
-    Bila logo asli versi latar transparan diletakkan di public/images/brand/
-    (logo.svg, atau logo.png + opsional logo@2x.png), file itu yang dipakai.
-    Kalau belum ada, tampil logo SVG sementara.
-    size  = ukuran tetap dalam px; fluid = true agar mengikuti lebar wadah.
+    Logo resmi ASD Production (sumber: folder "LOGO DAN PILOSOPI", versi latar transparan).
+      variant="mark" → lingkaran ASD saja (public/images/brand/logo.webp + logo@2x.webp; PNG asli tetap disimpan)
+      variant="full" → lingkaran ASD + tulisan "ASD PRODUCTION" (public/images/brand/logo-full.webp)
+    size  = ukuran tetap (px, sisi terpanjang); fluid = true agar mengikuti lebar wadah.
+    eager = true untuk logo di layar pertama (tidak di-lazy-load).
 --}}
 @php
-    static $brandLogo;
-    $brandLogo ??= match (true) {
-        is_file(public_path('images/brand/logo.svg')) => ['src' => asset('images/brand/logo.svg'), 'srcset' => null],
-        is_file(public_path('images/brand/logo.png')) => [
-            'src' => asset('images/brand/logo.png'),
-            'srcset' => is_file(public_path('images/brand/logo@2x.png'))
-                ? asset('images/brand/logo.png').' 1x, '.asset('images/brand/logo@2x.png').' 2x'
-                : null,
-        ],
-        default => false,
-    };
+    $isFull = $variant === 'full';
+    // Rasio logo-full 1200×1054; logo mark persegi.
+    [$w, $h] = $isFull ? [$size, (int) round($size * 1054 / 1200)] : [$size, $size];
     $classes = $fluid ? 'block h-auto w-full' : 'shrink-0';
 @endphp
 
-@if ($brandLogo)
-    <img src="{{ $brandLogo['src'] }}" @if ($brandLogo['srcset']) srcset="{{ $brandLogo['srcset'] }}" @endif
-         alt="Logo ASD Production" decoding="async"
-         @unless ($fluid) width="{{ $size }}" height="{{ $size }}" @endunless
+@if ($isFull)
+    <img src="{{ asset('images/brand/logo-full.webp') }}"
+         alt="Logo ASD Production" decoding="async" @unless ($eager) loading="lazy" @endunless
+         width="{{ $fluid ? 1200 : $w }}" height="{{ $fluid ? 1054 : $h }}"
          {{ $attributes->merge(['class' => $classes.' object-contain']) }}>
 @else
-    @php($gid = 'asd-grad-'.uniqid())
-    <svg {{ $attributes->merge(['class' => $classes]) }}
-         @unless ($fluid) width="{{ $size }}" height="{{ $size }}" @endunless
-         viewBox="0 0 64 64" role="img" aria-label="Logo ASD Production">
-        <defs>
-            <linearGradient id="{{ $gid }}" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#E11D2E"/>
-                <stop offset="1" stop-color="#FACC15"/>
-            </linearGradient>
-        </defs>
-        <circle cx="32" cy="32" r="29" fill="none" stroke="url(#{{ $gid }})" stroke-width="5"/>
-        <text x="32" y="41" text-anchor="middle" font-family="'Bebas Neue', Impact, sans-serif" font-size="24" letter-spacing="1" fill="#fff">ASD</text>
-    </svg>
+    @php
+        $one = asset('images/brand/logo.webp');
+        $two = asset('images/brand/logo@2x.webp');
+    @endphp
+    <img src="{{ $one }}"
+         @if ($fluid)
+             srcset="{{ $one }} 512w, {{ $two }} 1024w" sizes="(min-width: 768px) 320px, 60vw"
+         @else
+             srcset="{{ $one }} 1x, {{ $two }} 2x"
+         @endif
+         alt="Logo ASD Production" decoding="async" @if ($fluid && ! $eager) loading="lazy" @endif
+         width="{{ $fluid ? 512 : $w }}" height="{{ $fluid ? 512 : $h }}"
+         {{ $attributes->merge(['class' => $classes.' object-contain']) }}>
 @endif

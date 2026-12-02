@@ -51,7 +51,7 @@
             <p class="mt-4 text-xs text-neutral-400">Gambar ditampilkan dalam versi beresolusi rendah dan berwatermark. Hak cipta © ASD Production.</p>
         </div>
 
-        <aside class="space-y-6 lg:sticky lg:top-24 lg:h-fit">
+        <aside class="space-y-6 lg:sticky lg:top-8 lg:h-fit">
             <div>
                 <h2 class="text-3xl">Tentang Karya</h2>
                 <div class="mt-3 space-y-4 text-neutral-300">

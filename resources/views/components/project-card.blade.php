@@ -5,7 +5,7 @@
     Gambar memakai cover_image_path (versi watermark/thumbnail publik) bila ada;
     selama fase data tiruan, tampil gambar placeholder.
 --}}
-<article {{ $attributes->merge(['class' => 'group relative overflow-hidden rounded-2xl border border-ink-line bg-ink-soft transition duration-300 hover:border-brand-yellow/60 focus-within:border-brand-yellow']) }}>
+<article {{ $attributes->merge(['class' => 'group relative overflow-hidden rounded-2xl border border-ink-line bg-ink-soft transition duration-300 hover:-translate-y-1 hover:border-brand-yellow/60 hover:shadow-[0_20px_50px_-25px_rgba(231,0,0,0.55)] focus-within:border-brand-yellow']) }}>
     <div @class(['relative aspect-[4/3]', 'md:aspect-[8/3]' => $wide])>
         @if (! empty($project['is_featured']))
             <span class="absolute top-3 left-3 z-10 rounded-full bg-gradient-to-r from-brand-red to-brand-yellow px-3 py-1 text-xs font-bold text-ink">Pilihan</span>

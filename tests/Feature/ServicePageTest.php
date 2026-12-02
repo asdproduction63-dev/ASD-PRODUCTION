@@ -51,7 +51,7 @@ class ServicePageTest extends TestCase
 
         $this->assertStringContainsString('aria-label="Navigasi layanan"', $html);
         $this->assertMatchesRegularExpression('#href="'.preg_quote(route('services.show', 'pembuatan-website'), '#').'"\s+aria-current="page"#', $html);
-        $this->assertSame(1, substr_count($html, 'aria-current="page"') - 1); // -1: breadcrumb
+        $this->assertSame(1, substr_count($html, 'aria-current="page"') - 2); // -2: breadcrumb & menu aktif di sidebar
 
         $this->assertMatchesRegularExpression(
             '#href="'.preg_quote(route('services.index'), '#').'"\s+aria-current="page"#',

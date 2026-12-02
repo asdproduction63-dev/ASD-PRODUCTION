@@ -7,10 +7,10 @@
         <div class="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pt-12 pb-20 sm:px-6 md:grid-cols-[1.4fr_1fr] md:gap-12 md:py-28">
             {{-- Logo: tampil di semua layar; di HP muncul di atas sapaan, di desktop di samping --}}
             <div class="order-first md:order-last">
-                <div class="mx-auto w-40 sm:w-56 md:w-full md:max-w-[22rem] lg:max-w-[24rem]">
-                    <div class="aspect-square rounded-full shadow-[0_0_90px_-25px] shadow-brand-red/70">
+                <div class="float-soft mx-auto w-40 sm:w-56 md:w-full md:max-w-[22rem] lg:max-w-[24rem]">
+                    <div class="glow-pulse aspect-square rounded-full">
                         <div class="grid size-full place-items-center rounded-full bg-ink p-[4%]">
-                            <x-logo fluid />
+                            <x-logo fluid eager fetchpriority="high" />
                         </div>
                     </div>
                 </div>
@@ -23,7 +23,7 @@
                 </p>
                 <h1 class="mt-3 text-[3.25rem] leading-[0.95] sm:text-7xl lg:text-8xl">
                     {{ $brand['brand_name'] }}
-                    <span class="block text-gradient">Berani. Kreatif. Tuntas.</span>
+                    <span class="block text-gradient-flow">Berani. Kreatif. Tuntas.</span>
                 </h1>
                 <p class="mx-auto mt-6 max-w-xl text-base text-neutral-300 sm:text-lg md:mx-0">{{ $brand['intro'] }}</p>
                 <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4 md:justify-start">

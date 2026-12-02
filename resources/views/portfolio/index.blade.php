@@ -18,7 +18,7 @@
     @if ($total > 0)
         {{-- Lompat ke kelompok layanan --}}
         {{-- Scroll-spy: tombol kelompok yang sedang terlihat ikut menyala --}}
-        <nav aria-label="Lompat ke layanan" class="sticky top-16 z-30 border-b border-ink-line bg-ink/90 backdrop-blur"
+        <nav aria-label="Lompat ke layanan" class="sticky top-16 z-30 lg:top-0 border-b border-ink-line bg-ink/90 backdrop-blur"
              x-data="{
                 active: null,
                 spy() {

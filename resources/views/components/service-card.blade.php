@@ -4,7 +4,7 @@
     selectsTab = true: klik juga memilih tab layanan ini di bagian Karya Pilihan
     (event Alpine "pilih-layanan"; butuh x-data di elemen induk).
 --}}
-<article {{ $attributes->merge(['class' => 'group relative flex flex-col rounded-2xl border border-ink-line bg-ink p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-red/70 focus-within:border-brand-yellow']) }}>
+<article {{ $attributes->merge(['class' => 'group relative flex flex-col rounded-2xl border border-ink-line bg-ink p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-red/70 hover:shadow-[0_20px_50px_-25px_rgba(231,0,0,0.55)] focus-within:border-brand-yellow']) }}>
     <div class="mb-5 grid size-12 place-items-center rounded-xl bg-gradient-to-br from-brand-red to-brand-yellow text-ink">
         @if (! empty($service['icon_url']))
             <img src="{{ $service['icon_url'] }}" alt="" class="size-7 object-contain" loading="lazy">

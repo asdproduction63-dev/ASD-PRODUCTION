@@ -5,7 +5,7 @@
     Di HP bilah bisa digeser; tab aktif otomatis digulir ke tengah.
 --}}
 <nav aria-label="Navigasi layanan"
-     {{ $attributes->merge(['class' => 'sticky top-16 z-30 border-b border-ink-line bg-ink/90 backdrop-blur']) }}>
+     {{ $attributes->merge(['class' => 'sticky top-16 z-30 lg:top-0 border-b border-ink-line bg-ink/90 backdrop-blur']) }}>
     <div class="relative mx-auto max-w-6xl">
         {{-- Bayangan tepi sebagai petunjuk bisa digeser (HP) --}}
         <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 bg-gradient-to-r from-ink to-transparent sm:hidden" aria-hidden="true"></div>

@@ -3,6 +3,9 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/* Varian untuk sidebar yang diciutkan: <html class="sidebar-collapsed"> (lihat layout & motion) */
+@custom-variant collapsed (&:where(.sidebar-collapsed, .sidebar-collapsed *));
+
 @theme {
     --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
@@ -55,7 +58,22 @@
     }
 
     .btn-primary {
-        @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-red to-brand-yellow px-6 py-3 font-semibold text-ink transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow;
+        @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-brand-red to-brand-yellow px-6 py-3 font-semibold text-ink shadow-[0_8px_30px_-12px] shadow-brand-red/60 transition hover:-translate-y-0.5 hover:brightness-110 hover:shadow-brand-red/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow active:translate-y-0;
+    }
+
+    /* Kilau yang menyapu tombol utama saat disorot */
+    .btn-primary::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+        transform: translateX(-120%);
+        transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .btn-primary:hover::after {
+        transform: translateX(120%);
     }
 
     /* Pola watermark diagonal berulang di atas gambar karya */
@@ -71,6 +89,221 @@
     }
 
     .btn-ghost {
-        @apply inline-flex items-center justify-center gap-2 rounded-full border border-neutral-600 px-6 py-3 font-semibold text-white transition hover:border-brand-yellow hover:text-brand-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow;
+        @apply inline-flex items-center justify-center gap-2 rounded-full border border-neutral-600 px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:border-brand-yellow hover:text-brand-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow active:translate-y-0;
     }
+
+    /* ===== Efek kaca (glassmorphism) untuk navigasi ===== */
+
+    /* Panel kaca: buram transparan, tepi bercahaya, kilau cermin diagonal */
+    .glass-panel {
+        background: linear-gradient(160deg, rgb(255 255 255 / 0.11), rgb(255 255 255 / 0.035) 45%, rgb(255 255 255 / 0.02));
+        backdrop-filter: blur(22px) saturate(170%);
+        -webkit-backdrop-filter: blur(22px) saturate(170%);
+        border: 1px solid rgb(255 255 255 / 0.13);
+        box-shadow:
+            inset 0 1px 0 rgb(255 255 255 / 0.22),
+            inset 1px 0 0 rgb(255 255 255 / 0.06),
+            inset 0 -1px 0 rgb(255 255 255 / 0.04),
+            0 30px 70px -30px rgb(0 0 0 / 0.95);
+    }
+
+    /* Pantulan cermin: cahaya miring di bagian atas panel */
+    .glass-panel::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        background:
+            linear-gradient(118deg, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0.05) 18%, transparent 34%),
+            radial-gradient(120% 40% at 0% 0%, rgb(231 0 0 / 0.12), transparent 70%);
+    }
+
+    /* Kilau yang sesekali menyapu panel, seperti pantulan cahaya di kaca */
+    .glass-panel::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.07) 50%, transparent 60%);
+        background-size: 250% 100%;
+        animation: glass-sheen 9s ease-in-out infinite;
+    }
+
+    .glass-panel > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* HP/tablet: laci melayang di atas konten → beri dasar gelap agar menu tetap terbaca */
+    @media (max-width: 1023.98px) {
+        .glass-panel {
+            background:
+                linear-gradient(160deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.03) 45%, rgb(255 255 255 / 0.02)),
+                rgb(14 14 14 / 0.78);
+        }
+    }
+
+    /* Browser tanpa dukungan kaca buram: panel & bilah atas dibuat pekat */
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        .glass-panel,
+        .glass-bar {
+            background-color: rgb(14 14 14 / 0.96);
+        }
+    }
+
+    /* Bilah atas HP/tablet */
+    .glass-bar {
+        background: linear-gradient(180deg, rgb(20 20 20 / 0.72), rgb(10 10 10 / 0.6));
+        backdrop-filter: blur(18px) saturate(170%);
+        -webkit-backdrop-filter: blur(18px) saturate(170%);
+        border-bottom: 1px solid rgb(255 255 255 / 0.09);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+        transition: box-shadow 0.5s ease;
+    }
+
+    /* Tooltip nama menu saat sidebar diciut */
+    .glass-tooltip {
+        background: rgb(20 20 20 / 0.85);
+        backdrop-filter: blur(14px) saturate(160%);
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.15), 0 0 0 1px rgb(255 255 255 / 0.1), 0 12px 30px -12px rgb(0 0 0 / 0.9);
+    }
+
+    /* Menu aktif: pil kaca yang lebih terang */
+    .glass-pill {
+        background: linear-gradient(135deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04));
+        box-shadow:
+            inset 0 1px 0 rgb(255 255 255 / 0.2),
+            0 0 0 1px rgb(255 255 255 / 0.1),
+            0 10px 30px -15px rgb(231 0 0 / 0.6);
+    }
+
+    /* Gradasi yang mengalir perlahan (judul hero) */
+    .text-gradient-flow {
+        @apply bg-clip-text text-transparent;
+        background-image: linear-gradient(90deg, var(--color-brand-red), #ec9000, var(--color-brand-yellow), #ec9000, var(--color-brand-red));
+        background-size: 250% 100%;
+        animation: gradient-flow 9s ease-in-out infinite alternate;
+    }
+
+    /* Logo hero: melayang & berdenyut cahaya */
+    .float-soft {
+        animation: float-soft 7s ease-in-out infinite;
+    }
+
+    .glow-pulse {
+        animation: glow-pulse 5s ease-in-out infinite;
+    }
+
+    /* Bilah progres gulir di bawah header (browser yang mendukung scroll-driven animation) */
+    .scroll-progress {
+        transform-origin: 0 50%;
+        transform: scaleX(0);
+    }
+
+    @supports (animation-timeline: scroll()) {
+        .scroll-progress {
+            animation: grow-x linear both;
+            animation-timeline: scroll(root);
+        }
+    }
+
+    /* Lapisan cahaya sorot halaman Cerita Brand (posisi diatur motion.js lewat variabel CSS) */
+    /* Setiap cahaya adalah lingkaran yang digambar sekali, lalu hanya digeser dengan transform
+       (dikerjakan GPU, tanpa melukis ulang halaman). Posisi awal: tengah atas layar. */
+    .brand-spotlight {
+        contain: strict;
+        opacity: 0;
+        transition: opacity 1.2s ease;
+    }
+
+    .brand-spotlight.is-on {
+        opacity: 1;
+    }
+
+    .brand-spotlight > span {
+        position: absolute;
+        top: 0;
+        left: 0;
+        border-radius: 9999px;
+        will-change: transform;
+        transform: translate3d(50vw, 35vh, 0);
+    }
+
+    .spot-red {
+        width: 1040px;
+        height: 1040px;
+        margin: -520px 0 0 -520px;
+        background: radial-gradient(closest-side, rgb(231 0 0 / 0.17), transparent);
+    }
+
+    .spot-amber {
+        width: 1520px;
+        height: 1520px;
+        margin: -760px 0 0 -760px;
+        background: radial-gradient(closest-side, rgb(236 144 0 / 0.09), transparent);
+    }
+
+    .spot-dots {
+        width: 480px;
+        height: 480px;
+        margin: -240px 0 0 -240px;
+        background-image: radial-gradient(rgb(255 255 255 / 0.18) 1px, transparent 1.3px);
+        background-size: 26px 26px;
+        mask-image: radial-gradient(closest-side, #000, transparent);
+    }
+}
+
+/* ===== Reveal saat digulir =====
+   Selector harus sama dengan REVEAL_SELECTOR di resources/js/motion.js.
+   Hanya aktif bila <html> punya kelas js-motion (di-set skrip kecil di <head>), jadi tanpa JS
+   atau dengan "kurangi animasi" semua konten tetap langsung terlihat. */
+.js-motion :is(
+    main :is(h1, h2):not(nav *),
+    main :is(h1, h2) + p:not(nav *),
+    main .grid[class*="gap-"] > *:not(nav *):not(:has(h1, h2)),
+    main [data-reveal]
+):not([data-no-reveal] *):not(.reveal-done) {
+    transition:
+        opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+        transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+        filter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-motion :is(
+    main :is(h1, h2):not(nav *),
+    main :is(h1, h2) + p:not(nav *),
+    main .grid[class*="gap-"] > *:not(nav *):not(:has(h1, h2)),
+    main [data-reveal]
+):not([data-no-reveal] *):not(.is-revealed) {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(4px);
+}
+
+@keyframes gradient-flow {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
+}
+
+@keyframes float-soft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 90px -25px rgb(231 0 0 / 0.65); }
+    50% { box-shadow: 0 0 120px -15px rgb(236 144 0 / 0.75); }
+}
+
+@keyframes glass-sheen {
+    0%, 55% { background-position: 150% 0; }
+    100% { background-position: -50% 0; }
+}
+
+@keyframes grow-x {
+    to { transform: scaleX(1); }
 }

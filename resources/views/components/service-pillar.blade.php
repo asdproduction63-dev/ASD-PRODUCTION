@@ -3,7 +3,7 @@
     Kartu pilar layanan (versi besar untuk halaman /layanan).
     $service: data kartu layanan + 'tags', 'projects_count', 'url'.
 --}}
-<article {{ $attributes->merge(['class' => 'group relative flex h-full flex-col overflow-hidden rounded-3xl border border-ink-line bg-ink-soft p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-red/70 focus-within:border-brand-yellow sm:p-8']) }}>
+<article {{ $attributes->merge(['class' => 'group relative flex h-full flex-col overflow-hidden rounded-3xl border border-ink-line bg-ink-soft p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-red/70 hover:shadow-[0_20px_50px_-25px_rgba(231,0,0,0.55)] focus-within:border-brand-yellow sm:p-8']) }}>
     {{-- Nomor pilar besar sebagai latar --}}
     <span class="pointer-events-none absolute -top-4 right-4 select-none font-display text-[8rem] leading-none text-white/[0.04] transition group-hover:text-brand-yellow/10 sm:text-[10rem]" aria-hidden="true">
         {{ str_pad($number, 2, '0', STR_PAD_LEFT) }}
