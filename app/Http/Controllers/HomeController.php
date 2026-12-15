@@ -7,15 +7,20 @@ use App\Models\Service;
 use App\Services\HomeSummary;
 use App\Support\MockData;
 use App\Support\ProjectCard;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function __invoke(HomeSummary $summary): View
+    public function __invoke(Request $request, HomeSummary $summary): View
     {
         $services = $summary->services();
 
+        // ?layanan=slug (dari halaman layanan) → layanan itu langsung terpilih di formulir kontak.
+        $selected = $services->firstWhere('slug', $request->query('layanan'))?->slug;
+
         return view('home', [
+            'selectedService' => $selected,
             'brand' => MockData::brand(),
             'services' => $services->map(fn (Service $service) => [
                 'slug' => $service->slug,

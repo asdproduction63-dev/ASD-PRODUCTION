@@ -51,7 +51,9 @@ class ServicePageTest extends TestCase
 
         $this->assertStringContainsString('aria-label="Navigasi layanan"', $html);
         $this->assertMatchesRegularExpression('#href="'.preg_quote(route('services.show', 'pembuatan-website'), '#').'"\s+aria-current="page"#', $html);
-        $this->assertSame(1, substr_count($html, 'aria-current="page"') - 2); // -2: breadcrumb & menu aktif di sidebar
+        // Hitung hanya di dalam tab layanan (top bar, footer & breadcrumb punya penanda aktifnya sendiri)
+        $tabs = strstr(substr($html, strpos($html, 'aria-label="Navigasi layanan"')), '</nav>', true);
+        $this->assertSame(1, substr_count($tabs, 'aria-current="page"'));
 
         $this->assertMatchesRegularExpression(
             '#href="'.preg_quote(route('services.index'), '#').'"\s+aria-current="page"#',
@@ -112,7 +114,8 @@ class ServicePageTest extends TestCase
             // template pesan WhatsApp untuk pengajuan private memuat isian data siswa
             ->assertSee(rawurlencode("Wilayah: \n"), false);
 
-        $this->get('/')->assertSee('href="'.route('services.show', 'belajar-yuk').'#jalur"', false);
+        // Menu "Belajar Yuk!!" kini menuju beranda Belajar Yuk!! (yang menaut ke kedua jalur)
+        $this->get('/')->assertSee('href="'.route('belajar-yuk').'"', false);
     }
 
     public function test_works_list_has_filter_sort_and_featured_badge(): void

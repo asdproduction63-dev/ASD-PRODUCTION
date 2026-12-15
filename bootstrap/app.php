@@ -1,5 +1,7 @@
 <?php
 
+use App\Support\FormFailures;
+use App\Support\ParticipantSession;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -13,10 +15,16 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Belum login → halaman masuk peserta; sudah login → area peserta.
+        $middleware->redirectGuestsTo(fn () => route('participant.login'));
+        $middleware->redirectUsersTo(fn () => ParticipantSession::homeUrl());
+        $middleware->alias(['student' => \App\Http\Middleware\EnsureStudent::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        // Formulir publik: 429 / 419 → kembali ke formulir dengan isian dipulihkan & pesan jelas.
+        $exceptions->render(fn (Throwable $e, Request $request) => FormFailures::render($e, $request));
     })->create();

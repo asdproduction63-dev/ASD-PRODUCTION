@@ -11,6 +11,11 @@ namespace App\Support;
  */
 class MockData
 {
+    /** Kontak resmi dari pemilik brand (Desember 2026). Satu-satunya tempat nomor & email ditulis. */
+    public const WHATSAPP = '6287716873163'; // 0877-1687-3163
+
+    public const EMAIL = 'asdproduction63@gmail.com';
+
     public static function brand(): array
     {
         $brand = [
@@ -18,17 +23,35 @@ class MockData
             'owner_name' => 'Alif Septiandy David',
             'tagline' => 'Desain, website, foto, dan kelas belajar, dikerjakan dengan tegas dan sepenuh hati.',
             'intro' => 'Lewat ASD Production saya membantu bisnis, komunitas, dan keluarga tampil lebih kuat: dari identitas visual, website, dan dokumentasi foto, sampai kelas belajar Belajar Yuk!!.',
-            // Kontak resmi dari pemilik brand (Desember 2026): WA 0877-1687-3163.
-            'whatsapp' => '6287716873163',
-            'email' => 'asdproduction63@gmail.com',
+            'whatsapp' => self::WHATSAPP,
+            'email' => self::EMAIL,
             'accent_red' => '#E11D2E',
             'accent_yellow' => '#FACC15',
         ];
 
+        $brand['whatsapp_display'] = self::phoneDisplay($brand['whatsapp']);
         $brand['whatsapp_url'] = self::whatsappUrl($brand['whatsapp'], 'Halo Kak Alif, saya lihat website ASD Production dan ingin bertanya tentang layanannya.');
-        $brand['email_url'] = 'mailto:'.$brand['email'].'?subject='.rawurlencode('Kerja sama dengan ASD Production');
+        $brand['email_url'] = self::emailUrl('Kerja sama dengan ASD Production');
 
         return $brand;
+    }
+
+    /**
+     * Tautan mailto ke email resmi. Semua tautan email di situs memakai ini,
+     * supaya alamatnya selalu dari satu sumber (kolom email di atas).
+     */
+    public static function emailUrl(string $subject, ?string $body = null): string
+    {
+        return 'mailto:'.self::EMAIL.'?subject='.rawurlencode($subject).($body !== null ? '&body='.rawurlencode($body) : '');
+    }
+
+    /** "6287716873163" → "0877-1687-3163" (format nomor Indonesia yang mudah dibaca). */
+    public static function phoneDisplay(string $number): string
+    {
+        $digits = preg_replace('/\D+/', '', $number);
+        $local = str_starts_with($digits, '62') ? '0'.substr($digits, 2) : $digits;
+
+        return implode('-', array_filter([substr($local, 0, 4), substr($local, 4, 4), substr($local, 8)]));
     }
 
     /**
@@ -44,6 +67,15 @@ class MockData
             'heading_font' => 'Bebas Neue',
             'body_font' => 'Inter',
             'owner_role' => 'Desainer, pengembang web, fotografer & pengajar',
+            // Inisial nama yang membentuk logo (dari teks pemilik brand).
+            'owner_initials' => [
+                ['letter' => 'A', 'word' => 'Alif', 'color' => '#E70000'],
+                ['letter' => 'S', 'word' => 'Septiandy', 'color' => '#D4C800'],
+                ['letter' => 'D', 'word' => 'David', 'color' => '#E70000'],
+            ],
+            // Paragraf tentang Alif, ditulis oleh pemilik brand. Sengaja kosong (tidak dikarang);
+            // bagian ini otomatis tampil begitu diisi.
+            'owner_bio' => [],
             // Filosofi di bawah ini diambil dari dokumen resmi "LOGO DAN PILOSOPI" (A4 - 2 & A4 - 3).
             // Teks dari pemilik brand (Desember 2026).
             'friendship' => [
@@ -81,10 +113,33 @@ class MockData
         ];
     }
 
+    /**
+     * Isi halaman Kontak & Konsultasi (DATA TIRUAN, ganti dengan isi resmi).
+     * Sengaja tanpa jam kerja atau janji waktu balas: itu harus datang dari pemilik brand.
+     */
+    public static function contactPage(): array
+    {
+        return [
+            'steps' => [
+                ['title' => 'Ceritakan kebutuhan', 'text' => 'Lewat WhatsApp, email, atau formulir: apa yang ingin dibuat, untuk siapa, dan kapan dibutuhkan.'],
+                ['title' => 'Ngobrol & tanya jawab', 'text' => 'Saya pastikan kebutuhanmu dipahami dengan benar, termasuk contoh atau referensi bila ada.'],
+                ['title' => 'Penawaran & jadwal', 'text' => 'Kamu menerima ruang lingkup, perkiraan biaya, dan jadwal pengerjaan sebelum mulai.'],
+            ],
+            'faqs' => [
+                ['q' => 'Apakah konsultasi awal dikenakan biaya?', 'a' => 'Konsultasi awal gratis. Biaya baru dibahas setelah kebutuhanmu jelas, lewat penawaran tertulis.'],
+                ['q' => 'Apa yang sebaiknya disiapkan sebelum menghubungi?', 'a' => 'Gambaran kebutuhan, contoh yang kamu suka (bila ada), perkiraan anggaran, dan tenggat waktu.'],
+                ['q' => 'Bisa mengerjakan beberapa layanan sekaligus?', 'a' => 'Bisa, misalnya logo sekaligus website. Ceritakan semuanya di satu pesan agar penawarannya menyeluruh.'],
+                ['q' => 'Bagaimana dengan kelas Belajar Yuk!!?', 'a' => 'Untuk kelas online, pilih kelas di daftar kelas lalu daftar. Untuk guru datang ke rumah, gunakan formulir kelas private.'],
+            ],
+        ];
+    }
+
     /** Tautan wa.me dengan pesan pembuka yang sudah terisi. */
     public static function whatsappUrl(string $number, string $message = ''): string
     {
-        $url = 'https://wa.me/'.preg_replace('/\D+/', '', $number);
+        // wa.me butuh kode negara: nomor lokal "0812..." → "62812..."
+        $digits = preg_replace('/\D+/', '', $number);
+        $url = 'https://wa.me/'.(str_starts_with($digits, '0') ? '62'.substr($digits, 1) : $digits);
 
         return $message === '' ? $url : $url.'?text='.rawurlencode($message);
     }

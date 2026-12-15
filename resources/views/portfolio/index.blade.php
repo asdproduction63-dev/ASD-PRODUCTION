@@ -18,7 +18,7 @@
     @if ($total > 0)
         {{-- Lompat ke kelompok layanan --}}
         {{-- Scroll-spy: tombol kelompok yang sedang terlihat ikut menyala --}}
-        <nav aria-label="Lompat ke layanan" class="sticky top-16 z-30 lg:top-0 border-b border-ink-line bg-ink/90 backdrop-blur"
+        <nav aria-label="Lompat ke layanan" class="sticky top-16 z-30 border-b border-ink-line bg-ink/90 backdrop-blur"
              x-data="{
                 active: null,
                 spy() {
@@ -44,7 +44,7 @@
                 <ul class="flex gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden">
                     @foreach ($groups as $group)
                         @php($id = 'karya-'.$group['slug'])
-                        @php($idle = count($group['projects']) > 0 ? 'border-ink-line text-neutral-300 hover:text-white' : 'border-ink-line text-neutral-500')
+                        @php($idle = count($group['projects']) > 0 ? 'border-ink-line text-neutral-300 hover:text-white' : 'border-ink-line text-neutral-400')
                         <li class="shrink-0">
                             <a href="#{{ $id }}"
                                :aria-current="active === @js($id) ? 'true' : null"
@@ -112,7 +112,7 @@
             <x-empty-state title="Portofolio sedang disiapkan">
                 Karya akan segera tampil di sini. Sementara itu, minta contoh karya lewat WhatsApp.
                 <x-slot:actions>
-                    <a href="{{ route('home') }}#kontak" class="btn-primary">Hubungi Saya</a>
+                    <a href="{{ route('contact') }}" class="btn-primary">Hubungi Saya</a>
                 </x-slot:actions>
             </x-empty-state>
         </section>

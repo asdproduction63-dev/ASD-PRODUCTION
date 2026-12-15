@@ -18,7 +18,7 @@ class Project extends Model
 
     protected $fillable = [
         'service_id', 'title', 'slug', 'client_name', 'year', 'summary',
-        'description', 'cover_image_path', 'is_featured', 'status',
+        'description', 'cover_image_path', 'live_url', 'is_featured', 'status',
     ];
 
     protected $attributes = [

@@ -27,6 +27,12 @@
                 @endif
                 <div><dt class="text-neutral-400">Layanan</dt><dd class="font-semibold text-white">{{ $service['name'] }}</dd></div>
             </dl>
+
+            @if ($project['live_url'])
+                <a href="{{ $project['live_url'] }}" target="_blank" rel="noopener" class="btn-primary mt-8 inline-flex">
+                    Kunjungi situs <x-icon name="arrow-right" class="size-5" />
+                </a>
+            @endif
         </div>
     </section>
 
@@ -51,7 +57,7 @@
             <p class="mt-4 text-xs text-neutral-400">Gambar ditampilkan dalam versi beresolusi rendah dan berwatermark. Hak cipta © ASD Production.</p>
         </div>
 
-        <aside class="space-y-6 lg:sticky lg:top-8 lg:h-fit">
+        <aside class="space-y-6 lg:sticky lg:top-24 lg:h-fit">
             <div>
                 <h2 class="text-3xl">Tentang Karya</h2>
                 <div class="mt-3 space-y-4 text-neutral-300">

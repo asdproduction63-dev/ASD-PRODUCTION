@@ -44,7 +44,7 @@ class ProjectController extends Controller
         $related = $nav->related()->map(fn (Project $p) => ProjectCard::from($p))->all();
 
         return view('projects.show', [
-            'project' => ProjectCard::from($project) + ['description' => $project->description],
+            'project' => ProjectCard::from($project) + ['description' => $project->description, 'live_url' => $project->live_url],
             'service' => ServiceController::card($service),
             'gallery' => $gallery,
             'related' => $related,
@@ -70,7 +70,7 @@ class ProjectController extends Controller
                 $brand['whatsapp'],
                 "Halo Kak Alif, saya lihat karya \"{$project->title}\" di website ASD Production dan ingin membuat yang serupa.",
             ),
-            'emailUrl' => 'mailto:'.$brand['email'].'?subject='.rawurlencode("Ingin karya seperti \"{$project->title}\""),
+            'emailUrl' => MockData::emailUrl("Ingin karya seperti \"{$project->title}\""),
         ];
     }
 }

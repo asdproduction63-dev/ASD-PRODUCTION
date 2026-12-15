@@ -156,8 +156,18 @@
                             @if (! empty($path['note']))
                                 <p class="mt-4 text-xs text-neutral-400">{{ $path['note'] }}</p>
                             @endif
-                            <div class="mt-auto pt-6">
-                                <a href="{{ $path['whatsapp_url'] }}" target="_blank" rel="noopener" class="btn-primary w-full sm:w-auto">
+                            <div class="mt-auto flex flex-col gap-3 pt-6 sm:flex-row sm:flex-wrap">
+                                @if (($path['key'] ?? null) === 'online')
+                                    <a href="{{ route('courses.index') }}" class="btn-primary w-full sm:w-auto">
+                                        <x-icon name="search" class="size-5" /> Lihat daftar kelas
+                                    </a>
+                                @elseif (($path['key'] ?? null) === 'private')
+                                    <a href="{{ route('courses.private') }}" class="btn-primary w-full sm:w-auto">
+                                        <x-icon name="home" class="size-5" /> Ajukan kelas private
+                                    </a>
+                                @endif
+                                <a href="{{ $path['whatsapp_url'] }}" target="_blank" rel="noopener"
+                                   @class(['w-full sm:w-auto', 'btn-ghost' => in_array($path['key'] ?? null, ['online', 'private'], true), 'btn-primary' => ! in_array($path['key'] ?? null, ['online', 'private'], true)])>
                                     <x-icon name="whatsapp" class="size-5" /> Tanya via WhatsApp <span class="sr-only">untuk {{ $path['title'] }}</span>
                                 </a>
                             </div>
@@ -294,10 +304,14 @@
             <div class="rounded-3xl bg-gradient-to-br from-brand-red to-brand-yellow p-px">
                 <div class="rounded-[calc(1.5rem-1px)] bg-ink px-6 py-12 text-center sm:px-12">
                     <h2 class="text-4xl sm:text-5xl">Butuh <span class="text-gradient">{{ $service['name'] }}?</span></h2>
-                    <p class="mx-auto mt-3 max-w-xl text-neutral-300">Ceritakan kebutuhanmu lewat WhatsApp.</p>
-                    <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
+                    <p class="mx-auto mt-3 max-w-xl text-neutral-300">Ceritakan kebutuhanmu lewat WhatsApp, email, atau formulir kontak.</p>
+                    <div class="mt-6 flex flex-col flex-wrap justify-center gap-3 sm:flex-row sm:gap-4">
                         <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" class="btn-primary">
                             <x-icon name="whatsapp" class="size-5" /> Chat WhatsApp
+                        </a>
+                        {{-- Formulir di beranda, dengan layanan ini sudah terpilih --}}
+                        <a href="{{ route('contact', ['layanan' => $service['slug']]) }}#kontak" class="btn-ghost">
+                            <x-icon name="chat" class="size-5" /> Isi formulir
                         </a>
                         <a href="{{ $emailUrl }}" class="btn-ghost">
                             <x-icon name="mail" class="size-5" /> Kirim email

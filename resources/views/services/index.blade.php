@@ -26,7 +26,7 @@
             <x-empty-state icon="pen" title="Layanan sedang disiapkan">
                 Daftar layanan akan segera tampil di sini. Butuh bantuan sekarang? Hubungi lewat WhatsApp.
                 <x-slot:actions>
-                    <a href="{{ route('home') }}#kontak" class="btn-primary">Hubungi Saya</a>
+                    <a href="{{ route('contact') }}" class="btn-primary">Hubungi Saya</a>
                 </x-slot:actions>
             </x-empty-state>
         @endif

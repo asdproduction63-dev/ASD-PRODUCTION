@@ -87,7 +87,8 @@ class PortfolioPageTest extends TestCase
 
         $this->assertSame(4, substr_count($html, '" data-galeri-grup class="'));
         $this->assertStringContainsString('@scroll.window.throttle.100ms="spy()"', $html);
-        $this->assertMatchesRegularExpression('#href="\#karya-pembuatan-website"[\s\S]*?class="[^"]*text-neutral-500#', $html);
+        // Grup kosong diredupkan (neutral-400; grup berisi memakai neutral-300) dengan kontras tetap ≥ 4,5:1
+        $this->assertMatchesRegularExpression('#href="\#karya-pembuatan-website"[\s\S]*?class="[^"]*text-neutral-400#', $html);
         $this->assertStringContainsString('Tentang Pembuatan Website', $html);
     }
 

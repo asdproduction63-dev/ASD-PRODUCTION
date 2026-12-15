@@ -30,6 +30,9 @@
                     <a href="#karya" class="btn-primary">Lihat Portofolio <x-icon name="arrow-right" class="size-5" /></a>
                     <a href="#kontak" class="btn-ghost">Hubungi Saya</a>
                 </div>
+                <a href="{{ route('brand.story') }}" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-neutral-300 transition-all hover:gap-3 hover:text-brand-yellow">
+                    <x-icon name="quote" class="size-4 text-brand-yellow" /> Kenali cerita di balik brand <x-icon name="arrow-right" class="size-4" />
+                </a>
             </div>
         </div>
     </section>
@@ -133,20 +136,42 @@
 
     {{-- AJAKAN KONTAK --}}
     <section id="kontak" class="scroll-mt-20 border-t border-ink-line">
-        <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-red to-brand-yellow p-px">
-                <div class="rounded-[calc(1.5rem-1px)] bg-ink px-6 py-14 text-center sm:px-12">
-                    <h2 class="text-5xl sm:text-6xl">Siap <span class="text-gradient">Bekerja Sama?</span></h2>
-                    <p class="mx-auto mt-4 max-w-xl text-neutral-300">Ceritakan kebutuhanmu: desain, website, foto, atau kelas belajar. Saya balas secepatnya.</p>
-                    <div class="mt-8 flex flex-wrap justify-center gap-4">
-                        <a href="{{ $brand['whatsapp_url'] }}" target="_blank" rel="noopener" class="btn-primary">
-                            <x-icon name="whatsapp" class="size-5" /> Chat WhatsApp
-                        </a>
-                        <a href="{{ $brand['email_url'] }}" class="btn-ghost">
-                            <x-icon name="mail" class="size-5" /> {{ $brand['email'] }}
-                        </a>
-                    </div>
+        <div class="relative mx-auto max-w-6xl overflow-hidden px-4 py-20 sm:px-6">
+            {{-- Cahaya di belakang formulir supaya efek kacanya terlihat --}}
+            <div class="pointer-events-none absolute top-20 right-0 size-80 rounded-full bg-brand-red/25 blur-3xl" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute right-40 bottom-10 size-64 rounded-full bg-brand-yellow/15 blur-3xl" aria-hidden="true"></div>
+
+            <div class="relative grid items-start gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+                <div class="lg:sticky lg:top-24">
+                    <h2 class="text-5xl leading-none sm:text-6xl">Siap <span class="text-gradient">Bekerja Sama?</span></h2>
+                    <p class="mt-4 max-w-md text-neutral-300">Ceritakan kebutuhanmu: desain, website, foto, atau kelas belajar. Saya balas secepatnya.</p>
+
+                    <ul class="mt-8 space-y-3" data-no-reveal>
+                        <li>
+                            <a href="{{ $brand['whatsapp_url'] }}" target="_blank" rel="noopener"
+                               class="group flex items-center gap-4 rounded-2xl p-3 ring-1 ring-ink-line transition hover:bg-white/[0.04] hover:ring-brand-yellow/50">
+                                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-[#25D366] text-ink"><x-icon name="whatsapp" class="size-5" /></span>
+                                <span>
+                                    <span class="block text-sm text-neutral-400">Paling cepat</span>
+                                    <span class="block font-semibold text-white group-hover:text-brand-yellow">Chat WhatsApp · {{ $brand['whatsapp_display'] }}</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ $brand['email_url'] }}"
+                               class="group flex items-center gap-4 rounded-2xl p-3 ring-1 ring-ink-line transition hover:bg-white/[0.04] hover:ring-brand-yellow/50">
+                                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-white/[0.06] text-white ring-1 ring-white/10"><x-icon name="mail" class="size-5" /></span>
+                                <span class="min-w-0">
+                                    <span class="block text-sm text-neutral-400">Email</span>
+                                    <span class="block truncate font-semibold text-white group-hover:text-brand-yellow">{{ $brand['email'] }}</span>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                    <p class="mt-6 text-sm text-neutral-400">Atau isi formulir, dan isinya langsung tersusun rapi untuk dikirim.</p>
                 </div>
+
+                <x-contact-form :services="$services" :selected="$selectedService" />
             </div>
         </div>
     </section>
