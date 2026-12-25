@@ -15,6 +15,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // HTTPS berakhir di proxy hosting (Railway): tanpa ini tautan & aset keluar sebagai http://.
+        // X-Forwarded-Host sengaja tidak dipercaya, supaya host di tautan tidak bisa dipalsukan.
+        $middleware->trustProxies(
+            at: '*',
+            headers: Request::HEADER_X_FORWARDED_FOR | Request::HEADER_X_FORWARDED_PROTO,
+        );
+
         // Belum login → halaman masuk peserta; sudah login → area peserta.
         $middleware->redirectGuestsTo(fn () => route('participant.login'));
         $middleware->redirectUsersTo(fn () => ParticipantSession::homeUrl());
