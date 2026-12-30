@@ -11,6 +11,7 @@ use App\Http\Controllers\MyCoursesController;
 use App\Http\Controllers\ParticipantLoginController;
 use App\Http\Controllers\ParticipantLogoutController;
 use App\Http\Controllers\PortfolioController;
+use App\Http\Controllers\PrivacyPolicyController;
 use App\Http\Controllers\PrivateClassController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ServiceController;
@@ -52,6 +53,9 @@ Route::post('/belajar-yuk/kelas/{slug}/daftar', [CourseController::class, 'regis
     ->where('slug', '[a-z0-9-]+')->middleware('throttle:5,1')->name('courses.register');
 
 Route::get('/kontak', [ContactController::class, 'show'])->name('contact');
+
+Route::get('/kebijakan-privasi', PrivacyPolicyController::class)->defaults('locale', 'id')->name('privacy.id');
+Route::get('/privacy-policy', PrivacyPolicyController::class)->defaults('locale', 'en')->name('privacy.en');
 
 // Pratinjau panel admin (DATA TIRUAN, belum ada login): TIDAK didaftarkan di produksi.
 // Login admin menyusul di task backend; setelah itu rute ini dipindah ke balik middleware auth.

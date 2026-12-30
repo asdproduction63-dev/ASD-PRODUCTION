@@ -151,6 +151,8 @@
                 <p id="contact-message-error" class="mt-1.5 text-sm text-red-300" x-text="errors.message || ''" aria-live="polite">{{ $fieldErrors['message'] ?? '' }}</p>
             </div>
 
+            <x-privacy-note />
+
             <button type="submit" class="btn-primary w-full" :disabled="sending" :class="sending && 'opacity-70'">
                 <x-icon name="arrow-right" class="size-5" x-show="!sending" />
                 <span x-text="sending ? 'Memeriksa…' : 'Kirim pesan'">Kirim pesan</span>

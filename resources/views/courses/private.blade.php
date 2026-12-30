@@ -255,6 +255,8 @@
                         Alamat rumah dan nomor WhatsApp hanya dipakai admin untuk menindaklanjuti pengajuan ini dan tidak pernah ditampilkan ke publik.
                     </p>
 
+                    <x-privacy-note />
+
                     <button type="submit" class="btn-primary w-full" :disabled="sending" :class="sending && 'opacity-70'">
                         <span x-text="sending ? 'Memeriksa…' : 'Ajukan kelas private'">Ajukan kelas private</span>
                     </button>

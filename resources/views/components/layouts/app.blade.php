@@ -226,6 +226,11 @@
                         <x-icon name="mail" class="size-4" /> {{ $brand['email'] }}
                     </a>
                 </div>
+                <ul class="flex flex-wrap gap-x-6">
+                    @foreach (['privacy.id' => ['id', 'Kebijakan Privasi'], 'privacy.en' => ['en', 'Privacy Policy']] as $privacyRoute => [$privacyLang, $privacyLabel])
+                        <li><a href="{{ route($privacyRoute) }}" lang="{{ $privacyLang }}" @if (request()->routeIs($privacyRoute)) aria-current="page" @endif class="inline-flex min-h-11 items-center text-neutral-300 underline-offset-4 hover:text-brand-yellow hover:underline">{{ $privacyLabel }}</a></li>
+                    @endforeach
+                </ul>
                 <p class="text-neutral-400">&copy; {{ date('Y') }} ASD Production. Seluruh karya dilindungi hak cipta.</p>
             </div>
         </div>

@@ -101,6 +101,8 @@
                 <p id="reg-notes-error" class="mt-1.5 text-sm text-red-300" x-text="errors.notes || ''" aria-live="polite">{{ $fieldErrors['notes'] ?? '' }}</p>
             </div>
 
+            <x-privacy-note />
+
             <button type="submit" class="btn-primary w-full" :disabled="sending" :class="sending && 'opacity-70'">
                 {{-- @js: judul kelas bisa memuat tanda petik (mis. Al-Qur'an) --}}
                 <span x-text="sending ? 'Memeriksa…' : @js('Daftar kelas '.$course['title'])">Daftar kelas {{ $course['title'] }}</span>
