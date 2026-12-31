@@ -44,7 +44,7 @@ class CoursePriceTest extends TestCase
 
         foreach (['/belajar-yuk/kelas', '/belajar-yuk/kelas/matematika-smp', '/belajar-yuk'] as $url) {
             $html = $this->get($url)->assertOk()->getContent();
-            $this->assertMatchesRegularExpression('#Rp\d{1,3}(\.\d{3})+</span>\s*<span class="text-xs font-normal whitespace-nowrap text-neutral-400">/ bulan</span>#', $html, $url);
+            $this->assertMatchesRegularExpression('#Rp\d{1,3}(\.\d{3})+</span>\s*<span class="text-base font-normal whitespace-nowrap text-asd-muted">/ bulan</span>#', $html, $url);
         }
     }
 }

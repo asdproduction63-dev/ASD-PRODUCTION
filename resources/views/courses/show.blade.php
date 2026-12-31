@@ -2,113 +2,82 @@
     :title="$course['title'].' | Kelas Belajar Yuk!! | ASD Production'"
     :description="$course['description']">
 
-    {{-- JUDUL & INFO SINGKAT --}}
-    <section class="relative overflow-hidden">
-        <div class="pointer-events-none absolute -top-40 -right-40 size-[28rem] rounded-full bg-brand-red/20 blur-3xl" aria-hidden="true"></div>
-        <div class="pointer-events-none absolute -bottom-40 -left-32 size-[24rem] rounded-full bg-brand-yellow/10 blur-3xl" aria-hidden="true"></div>
-        <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-brand-red to-brand-yellow" aria-hidden="true"></div>
-        <div class="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
-            <x-breadcrumb :items="[
-                ['label' => 'Belajar Yuk!!', 'href' => route('belajar-yuk')],
-                ['label' => 'Kelas Online', 'href' => route('courses.index')],
-                ['label' => $course['title']],
-            ]" />
+    <x-page-opener learn :heading="$course['title']" :lead="$course['description']"
+        :crumbs="[
+            ['label' => 'Belajar Yuk!!', 'href' => route('belajar-yuk')],
+            ['label' => 'Kelas online', 'href' => route('courses.index')],
+            ['label' => $course['title']],
+        ]" />
 
-            <div class="mt-6 flex flex-wrap items-center gap-2">
-                <a href="{{ $categoryUrl }}" @class([
-                    'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold transition hover:brightness-125',
-                    'bg-brand-red/15 text-brand-red ring-1 ring-brand-red/30' => $course['category'] === 'agama_quran',
-                    'bg-brand-yellow/10 text-brand-yellow ring-1 ring-brand-yellow/30' => $course['category'] === 'akademik',
-                ])>
-                    <x-icon :name="$course['category_icon']" class="size-3.5" /> {{ $course['category_label'] }}
-                </a>
-                <span class="rounded-full px-3 py-1 text-xs font-semibold tracking-widest text-neutral-300 uppercase ring-1 ring-ink-line">{{ $course['subject'] }}</span>
+    {{-- MATERI + INFO KELAS --}}
+    <section class="asd-section bg-white text-asd-ink" data-no-reveal>
+        <div class="asd-container grid items-start gap-x-[72px] gap-y-12 lg:grid-cols-[1.4fr_1fr]">
+            <div>
+                <h2 class="asd-heading-section mb-7">Yang dipelajari</h2>
+                <x-check-list :items="$course['topics']" />
             </div>
-            <h1 class="mt-4 max-w-4xl text-5xl leading-none sm:text-7xl">{{ $course['title'] }}</h1>
-            <p class="mt-5 max-w-2xl text-lg text-neutral-300">{{ $course['description'] }}</p>
+
+            {{-- Di HP tampil paling atas, supaya harga dan tombol daftar langsung terlihat --}}
+            <aside class="max-lg:order-first" aria-label="Info kelas">
+                <div class="rounded-[4px] border border-asd-line p-[clamp(22px,3vw,32px)]">
+                    <x-course-price :price="$course['price']" size="lg" caption class="block" />
+                    <dl class="mt-6">
+                        @foreach ([
+                            ['Jenjang', $course['level']],
+                            ['Jadwal', $course['schedule_note']],
+                            ['Durasi sesi', $course['session_duration_minutes'].' menit'],
+                            ['Mata pelajaran', $course['subject']],
+                        ] as [$label, $value])
+                            <div class="flex items-start justify-between gap-4 border-t border-asd-line py-3 text-[17px]">
+                                <dt class="text-asd-muted">{{ $label }}</dt>
+                                <dd class="text-right font-semibold">{{ $value }}</dd>
+                            </div>
+                        @endforeach
+                        <div class="flex items-center justify-between gap-4 border-y border-asd-line py-1 text-[17px]">
+                            <dt class="text-asd-muted">Kategori</dt>
+                            <dd><a href="{{ $categoryUrl }}" class="inline-flex min-h-11 items-center text-right font-semibold text-asd-red-dark underline underline-offset-4">{{ $course['category_label'] }}</a></dd>
+                        </div>
+                    </dl>
+                    <div class="mt-6 flex flex-col gap-3">
+                        <a href="#daftar" class="btn-primary">Daftar kelas ini</a>
+                        <a href="{{ $askUrl }}" target="_blank" rel="noopener" class="btn-outline"><x-icon name="chat" class="size-5" /> Tanya dulu</a>
+                        <a href="{{ $course['whatsapp_url'] }}" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center justify-center text-center text-base font-semibold text-asd-red-dark underline-offset-4 hover:underline">Atau langsung daftar lewat WhatsApp</a>
+                    </div>
+                </div>
+                <x-arrow-link class="mt-3" :href="$privateUrl">Mau guru datang ke rumah? Kelas private</x-arrow-link>
+            </aside>
         </div>
     </section>
 
-    {{-- ISI & PENDAFTARAN --}}
-    <section class="mx-auto grid max-w-6xl items-start gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
-        <div>
-            <h2 class="text-4xl leading-none">Yang <span class="text-gradient">dipelajari</span></h2>
-            <ol class="mt-6 space-y-3">
-                @foreach ($course['topics'] as $topic)
-                    <li class="flex items-center gap-4 rounded-2xl bg-white/[0.03] p-4 ring-1 ring-ink-line">
-                        <span class="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-red to-brand-yellow font-display text-lg text-ink">{{ $loop->iteration }}</span>
-                        <span class="font-semibold text-white">{{ $topic }}</span>
-                    </li>
-                @endforeach
-            </ol>
-
-            {{-- FORMULIR PENDAFTARAN --}}
-            <div id="daftar" class="mt-12 scroll-mt-24">
-                <h2 class="text-4xl leading-none">Daftar <span class="text-gradient">kelas ini</span></h2>
-                <ol class="mt-4 grid gap-2 text-sm text-neutral-300 sm:grid-cols-2" data-no-reveal>
-                    <li class="flex gap-2"><span class="font-display text-lg leading-none text-brand-yellow">1</span> Isi data peserta di bawah.</li>
-                    <li class="flex gap-2"><span class="font-display text-lg leading-none text-brand-yellow">2</span> Kirim lewat WhatsApp atau email.</li>
-                    <li class="flex gap-2"><span class="font-display text-lg leading-none text-brand-yellow">3</span> Admin mengonfirmasi jadwal dan pembayaran.</li>
-                    <li class="flex gap-2"><span class="font-display text-lg leading-none text-brand-yellow">4</span> Terima akun, lalu <a href="{{ route('participant.login') }}" class="font-semibold text-brand-yellow hover:underline">masuk area belajar</a>.</li>
+    {{-- PENDAFTARAN --}}
+    <section id="daftar" class="asd-section scroll-mt-16 bg-asd-mist text-asd-ink" data-no-reveal>
+        <div class="asd-container grid items-start gap-x-16 gap-y-12 lg:grid-cols-[1fr_2fr]">
+            <div class="lg:sticky lg:top-24">
+                <h2 class="asd-heading-section">Daftar kelas ini</h2>
+                <ol class="mt-7 text-lg leading-[1.45] [&>li]:border-t [&>li]:border-asd-line-strong [&>li]:py-[15px]">
+                    <li>1. Isi data peserta di formulir.</li>
+                    <li>2. Kirim lewat WhatsApp atau email.</li>
+                    <li>3. Admin mengonfirmasi jadwal dan pembayaran.</li>
+                    <li>4. Terima akun, lalu <a href="{{ route('participant.login') }}" class="font-semibold text-asd-red-dark underline underline-offset-4">masuk area belajar</a>.</li>
                 </ol>
-                <x-course-registration-form class="mt-6" :course="$course" :levels="$levels" />
             </div>
+            <x-course-registration-form :course="$course" :levels="$levels" />
         </div>
-
-        {{-- Kartu info & daftar (menempel saat digulir di desktop) --}}
-        {{-- Di HP tampil paling atas, supaya harga & tombol daftar langsung terlihat --}}
-        <aside class="max-lg:order-first lg:sticky lg:top-24" aria-label="Info kelas">
-            <div class="glass-panel relative rounded-3xl p-6 sm:p-7">
-                <x-course-price :price="$course['price']" size="lg" caption class="block" />
-
-                <dl class="mt-6 space-y-4 border-t border-white/10 pt-5 text-sm">
-                    @foreach ([
-                        ['Jenjang', $course['level']],
-                        ['Jadwal', $course['schedule_note']],
-                        ['Durasi sesi', $course['session_duration_minutes'].' menit'],
-                        ['Mata pelajaran', $course['subject']],
-                    ] as [$label, $value])
-                        <div class="flex items-start justify-between gap-4">
-                            <dt class="text-neutral-400">{{ $label }}</dt>
-                            <dd class="text-right font-semibold text-white">{{ $value }}</dd>
-                        </div>
-                    @endforeach
-                </dl>
-
-                <div class="mt-6 flex flex-col gap-3">
-                    <a href="#daftar" class="btn-primary">
-                        <x-icon name="arrow-right" class="size-5" /> Daftar kelas ini
-                    </a>
-                    <a href="{{ $askUrl }}" target="_blank" rel="noopener" class="btn-ghost">
-                        <x-icon name="chat" class="size-5" /> Tanya dulu
-                    </a>
-                    <a href="{{ $course['whatsapp_url'] }}" target="_blank" rel="noopener" class="text-center text-xs font-semibold text-neutral-400 underline-offset-4 hover:text-brand-yellow hover:underline">
-                        Atau langsung daftar lewat WhatsApp
-                    </a>
-                </div>
-            </div>
-            <a href="{{ $privateUrl }}" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-yellow transition-all hover:gap-3">
-                <x-icon name="home" class="size-4" /> Mau guru datang ke rumah? Kelas private <x-icon name="arrow-right" class="size-4" />
-            </a>
-        </aside>
     </section>
 
     {{-- KELAS LAIN --}}
     @if (count($related))
-        <section class="border-t border-ink-line">
-            <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-                <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                    <h2 class="text-4xl sm:text-5xl">Kelas <span class="text-gradient">lainnya</span></h2>
-                    <a href="{{ route('courses.index') }}" class="text-sm font-semibold text-brand-yellow hover:underline">Semua kelas →</a>
+        <section id="lainnya" class="asd-section bg-white text-asd-ink">
+            <div class="asd-container">
+                <div class="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+                    <h2 class="asd-heading-section">Kelas lainnya</h2>
+                    <x-arrow-link :href="route('courses.index')">Semua kelas</x-arrow-link>
                 </div>
-                <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="border-t-2 border-asd-ink">
                     @foreach ($related as $item)
-                        <a href="{{ $item['url'] }}" class="group flex flex-col rounded-3xl border border-ink-line bg-ink-soft p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-red/70 hover:shadow-[0_20px_50px_-25px_rgba(231,0,0,0.55)]">
-                            <span class="text-xs font-semibold tracking-widest text-neutral-400 uppercase">{{ $item['category_label'] }} · {{ $item['level'] }}</span>
-                            <span class="mt-2 font-display text-3xl leading-none text-white group-hover:text-brand-yellow">{{ $item['title'] }}</span>
-                            <span class="mt-3 text-sm text-neutral-400">{{ $item['schedule_note'] }}</span>
-                            <x-course-price :price="$item['price']" size="sm" class="mt-auto pt-5" />
-                        </a>
+                        <x-course-row :course="$item">
+                            <x-arrow-link :href="$item['url']">Detail <span class="sr-only">kelas {{ $item['title'] }}</span></x-arrow-link>
+                        </x-course-row>
                     @endforeach
                 </div>
             </div>

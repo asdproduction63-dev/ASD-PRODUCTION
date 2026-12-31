@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Service;
 use App\Support\BelajarYukLinks;
+use App\Support\MockCourses;
 use Database\Seeders\ServiceProjectSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -18,29 +19,28 @@ class BelajarYukPageTest extends TestCase
         $this->seed(ServiceProjectSeeder::class);
     }
 
-    public function test_home_shows_both_paths_categories_featured_process_and_faq(): void
+    public function test_home_shows_both_paths_class_list_process_and_faq(): void
     {
         $html = $this->get('/belajar-yuk')
             ->assertOk()
             ->assertSee('<title>Belajar Yuk!! | Kelas Mengaji &amp; Akademik | ASD Production</title>', false)
-            ->assertSeeInOrder(['Kelas Online', 'Lihat 8 kelas', 'Guru ke Rumah', 'Ajukan kelas private'])
-            ->assertSee('Pilih <span class="text-gradient">kategori</span>', false)
-            ->assertSee('Cara <span class="text-gradient">mulai</span>', false)
+            ->assertSeeInOrder(['Kelas online', 'Lihat 8 kelas', 'Guru ke rumah', 'Ajukan kelas private'])
+            ->assertSeeInOrder(['Pilih kelas', "Agama & Al-Qur'an", 'Mengaji Iqro untuk Anak', 'Akademik', 'Matematika SMP'])
+            ->assertSee('Cara mulai belajar')
             ->assertSee('Wilayah mana saja yang bisa didatangi guru?') // FAQ dari konten layanan di database
             ->getContent();
 
-        $this->assertSame(2, substr_count($html, '4 kelas</span>'));
-        // Kelas unggulan mewakili kedua kategori
-        $featured = strstr(substr($html, strpos($html, 'Kelas <span class="text-gradient">unggulan</span>')), '</section>', true);
-        $this->assertSame(3, substr_count($featured, '" target="_blank" rel="noopener" class="group flex flex-col rounded-3xl border'));
-        $this->assertStringContainsString('Agama &amp; Al-Qur&#039;an', $featured);
-        $this->assertStringContainsString('Akademik', $featured);
+        // Semua kelas dari data situs tampil, dengan harganya
+        $this->assertSame(count(MockCourses::all()), substr_count($html, '<article class="border-b'));
+        foreach (MockCourses::all() as $course) {
+            $this->assertStringContainsString(MockCourses::rupiah($course['price']), $html);
+        }
     }
 
     public function test_class_links_go_to_the_live_belajar_yuk_sites(): void
     {
         $html = $this->get('/belajar-yuk')->assertOk()->getContent();
-        $main = strstr(substr($html, strpos($html, '<h1')), 'Cara <span class="text-gradient">mulai</span>', true);
+        $main = strstr(substr($html, strpos($html, '<h1')), 'Cara mulai belajar', true);
 
         // Tidak ada lagi tautan ke halaman kelas/peserta di website ini.
         foreach (['courses.index', 'courses.private', 'participant.login'] as $route) {
@@ -48,14 +48,14 @@ class BelajarYukPageTest extends TestCase
         }
         $this->assertDoesNotMatchRegularExpression('#href="'.preg_quote(url('/belajar-yuk/kelas'), '#').'#', $main);
 
-        // Akademik: masuk, kelas online, kategori akademik, semua kelas. Ngaji: kelas private, kategori agama.
+        // Akademik: masuk, kelas online, kategori dan tiap kelasnya. Ngaji: kelas private, kategori agama.
         $akademik = 'href="'.BelajarYukLinks::AKADEMIK.'" target="_blank" rel="noopener"';
         $ngaji = 'href="'.BelajarYukLinks::NGAJI.'" target="_blank" rel="noopener"';
         $this->assertGreaterThanOrEqual(4, substr_count($main, $akademik));
         $this->assertGreaterThanOrEqual(2, substr_count($main, $ngaji));
         $this->assertSame(
-            substr_count($main, '<a href='),
-            substr_count($main, $akademik) + substr_count($main, $ngaji),
+            substr_count($main, '<a '),
+            substr_count($main, $akademik) + substr_count($main, $ngaji) + substr_count($main, 'href="#kelas"'),
         );
     }
 
@@ -65,8 +65,8 @@ class BelajarYukPageTest extends TestCase
 
         $this->get('/belajar-yuk')
             ->assertOk()
-            ->assertSee('Cara <span class="text-gradient">mulai</span>', false)   // alur bawaan
-            ->assertDontSee('Sering <span class="text-gradient">ditanyakan</span>', false);
+            ->assertSee('Cara mulai belajar')   // alur bawaan
+            ->assertDontSee('Sering ditanyakan');
     }
 
     public function test_topbar_and_breadcrumbs_point_to_belajar_yuk_home(): void

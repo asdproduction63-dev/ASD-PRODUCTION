@@ -31,7 +31,7 @@ class CourseDetailTest extends TestCase
     public function test_related_classes_prefer_same_category_and_exclude_itself(): void
     {
         $html = $this->get('/belajar-yuk/kelas/matematika-smp')->assertOk()->getContent();
-        $related = strstr(substr($html, strpos($html, 'Kelas <span class="text-gradient">lainnya</span>')), '</section>', true);
+        $related = strstr(substr($html, strpos($html, 'Kelas lainnya')), '</section>', true);
 
         // url() membuang "/" di akhir, jadi tambahkan sendiri agar tautan "Semua kelas" tidak ikut terhitung
         $this->assertSame(3, substr_count($related, 'href="'.url('/belajar-yuk/kelas').'/'));
