@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Service;
 use Database\Seeders\ServiceProjectSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -28,13 +29,13 @@ class TopbarNavigationTest extends TestCase
         return self::topbarOf($this->get($url)->assertOk()->getContent());
     }
 
-    public function test_topbar_lists_all_menu_items_with_icons_and_contact_button(): void
+    public function test_topbar_lists_all_menu_items_and_contact_button(): void
     {
         $topbar = $this->topbar('/');
 
-        $this->assertStringContainsString('glass-bar sticky top-0', $topbar);
+        $this->assertStringContainsString('class="sticky -top-11 z-50', $topbar);
         $this->assertStringContainsString('aria-label="Navigasi utama"', $topbar);
-        foreach (['Beranda', 'Layanan', 'Karya', 'Belajar Yuk!!', 'Cerita Brand', 'Kontak', 'Hubungi Saya'] as $label) {
+        foreach (['Tentang', 'Layanan', 'Karya', 'Belajar Yuk!!', 'Kontak', 'Mulai Proyek'] as $label) {
             $this->assertStringContainsString($label, $topbar);
         }
         foreach ([route('services.index'), route('portfolio.index'), route('brand.story'), route('contact')] as $href) {
@@ -51,14 +52,13 @@ class TopbarNavigationTest extends TestCase
     public static function activePages(): array
     {
         return [
-            'beranda' => ['/', 'Beranda'],
             'layanan' => ['/layanan', 'Layanan'],
             'detail layanan' => ['/layanan/desain-grafis', 'Layanan'],
             'belajar yuk' => ['/layanan/belajar-yuk', 'Belajar Yuk!!'],
             'beranda belajar yuk' => ['/belajar-yuk', 'Belajar Yuk!!'],
             'karya' => ['/karya', 'Karya'],
             'detail karya' => ['/karya/wisuda-angkatan-2025', 'Karya'],
-            'cerita brand' => ['/cerita-brand', 'Cerita Brand'],
+            'cerita brand' => ['/cerita-brand', 'Tentang'],
         ];
     }
 
@@ -68,7 +68,42 @@ class TopbarNavigationTest extends TestCase
         $topbar = $this->topbar($url);
 
         $this->assertSame(1, substr_count($topbar, 'aria-current="page"'), "Tepat satu menu aktif di {$url}");
-        $this->assertMatchesRegularExpression('#aria-current="page"[\s\S]*?</svg>\s*</span>\s*<span>'.preg_quote($label, '#').'</span>#', $topbar);
+        $this->assertMatchesRegularExpression('#aria-current="page"[^>]*>\s*<span[^>]*>'.preg_quote($label, '#').'</span>#', $topbar);
+    }
+
+    public function test_home_is_marked_on_the_logo_link(): void
+    {
+        $topbar = $this->topbar('/');
+
+        $this->assertSame(1, substr_count($topbar, 'aria-current="page"'));
+        $this->assertMatchesRegularExpression('#href="'.preg_quote(route('home'), '#').'"\s+aria-current="page"#', $topbar);
+    }
+
+    public function test_menu_only_links_to_pages_that_exist(): void
+    {
+        preg_match_all('#href="('.preg_quote(url('/'), '#').'[^"\#]*)#', $this->topbar('/'), $m);
+
+        foreach (array_unique($m[1]) as $url) {
+            $this->get($url)->assertOk();
+        }
+    }
+
+    public function test_closing_section_is_on_every_page_except_contact(): void
+    {
+        foreach (['/', '/layanan', '/karya', '/cerita-brand', '/belajar-yuk'] as $url) {
+            $this->get($url)->assertSee('Ceritakan apa yang sedang Anda siapkan.');
+        }
+        $this->get('/kontak')->assertDontSee('Ceritakan apa yang sedang Anda siapkan.');
+    }
+
+    public function test_footer_lists_only_active_services(): void
+    {
+        Service::where('slug', 'fotografi')->update(['is_active' => false]);
+
+        $html = $this->get('/kontak')->getContent();
+        $footer = substr($html, strpos($html, '<footer'));
+        $this->assertStringContainsString('href="'.route('services.show', 'desain-grafis').'"', $footer);
+        $this->assertStringNotContainsString('href="'.route('services.show', 'fotografi').'"', $footer);
     }
 
     public function test_mobile_menu_panel_controls_are_present(): void
@@ -77,7 +112,7 @@ class TopbarNavigationTest extends TestCase
 
         $this->assertStringContainsString('aria-controls="menu-utama"', $topbar);
         $this->assertStringContainsString('id="menu-utama"', $topbar);
-        $this->assertStringContainsString("x-text=\"open ? 'Tutup menu' : 'Buka menu'\"", $topbar);
+        $this->assertStringContainsString("x-text=\"open ? 'Tutup' : 'Menu'\"", $topbar);
         $this->assertStringContainsString('@keydown.escape.window="open = false"', $topbar);
         // Panel tertutup tidak bisa difokus di HP, selalu aktif di desktop
         $this->assertStringContainsString('x-effect="$el.inert = !desktop && !open"', $topbar);

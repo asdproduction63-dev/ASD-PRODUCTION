@@ -9,6 +9,9 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
             fonts: [
+                bunny('Schibsted Grotesk', {
+                    weights: [400, 500, 600, 700],
+                }),
                 bunny('Bebas Neue', {
                     weights: [400],
                 }),

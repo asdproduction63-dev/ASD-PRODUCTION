@@ -1,4 +1,5 @@
 <x-layouts.app
+    :closing="false"
     title="Kontak & Konsultasi | ASD Production"
     description="Hubungi ASD Production lewat WhatsApp, email, atau formulir untuk desain grafis, pembuatan website, fotografi, dan kelas Belajar Yuk!!. Konsultasi awal gratis.">
 

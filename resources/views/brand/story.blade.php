@@ -267,13 +267,13 @@
                     <div class="mt-8 border-t border-ink-line pt-6 md:mt-auto" aria-hidden="true">
                         <p class="eyebrow">Contoh pemakaian</p>
                         <p class="mt-2 font-display text-4xl leading-none text-white">Belajar <span class="text-gradient">Yuk!!</span></p>
-                        <p class="mt-2 text-sm text-neutral-400">Kelas mengaji &amp; akademik, online atau guru datang ke rumah.</p>
+                        <p class="mt-2 font-inter text-sm text-neutral-400">Kelas mengaji &amp; akademik, online atau guru datang ke rumah.</p>
                     </div>
                 </figure>
 
                 <div class="flex flex-col gap-6">
                     {{-- Spesimen huruf isi --}}
-                    <figure class="rounded-2xl border border-ink-line bg-ink-soft p-6">
+                    <figure class="font-inter rounded-2xl border border-ink-line bg-ink-soft p-6">
                         <figcaption class="text-sm text-neutral-400"><span class="font-semibold text-white">{{ $story['body_font'] }}</span>: teks isi</figcaption>
                         <p class="mt-3 text-4xl font-semibold text-white" aria-hidden="true">Aa Bb Cc</p>
                         <p class="mt-3 text-sm leading-relaxed text-neutral-300">Teks panjang tetap nyaman dibaca di layar kecil maupun besar, untuk deskripsi layanan, cerita karya, dan materi kelas.</p>
@@ -329,8 +329,8 @@
                         ['Judul halaman', 'Bebas Neue · 72px', 'font-display text-5xl leading-none text-white sm:text-7xl', 'Cerita Brand'],
                         ['Judul bagian', 'Bebas Neue · 60px', 'font-display text-4xl leading-none text-white sm:text-6xl', 'Satu Lingkaran'],
                         ['Judul kartu', 'Bebas Neue · 30px', 'font-display text-3xl leading-none text-white', 'Desain Grafis'],
-                        ['Teks isi', 'Inter · 16px', 'text-base text-neutral-200', 'Logo, identitas brand, dan materi promosi yang tegas.'],
-                        ['Keterangan', 'Inter · 14px', 'text-sm text-neutral-400', 'Biaya per bulan, jadwal, dan info kecil lainnya.'],
+                        ['Teks isi', 'Inter · 16px', 'font-inter text-base text-neutral-200', 'Logo, identitas brand, dan materi promosi yang tegas.'],
+                        ['Keterangan', 'Inter · 14px', 'font-inter text-sm text-neutral-400', 'Biaya per bulan, jadwal, dan info kecil lainnya.'],
                     ] as [$role, $spec, $classes, $sample])
                         <li class="grid items-baseline gap-2 px-6 py-5 sm:grid-cols-[10rem_1fr]" data-no-reveal>
                             <span>
