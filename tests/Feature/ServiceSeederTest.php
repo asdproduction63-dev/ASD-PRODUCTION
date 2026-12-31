@@ -59,6 +59,20 @@ class ServiceSeederTest extends TestCase
         $this->assertSame(14 + 4, Project::count());
     }
 
+    public function test_migration_moves_buku_ngaji_to_its_new_address(): void
+    {
+        $this->seed(LiveWebsiteSeeder::class);
+        $project = Project::where('slug', 'buku-ngaji-digital-belajar-yuk')->firstOrFail();
+        $project->update(['live_url' => 'https://belajaryuk-kdba.vercel.app/']);
+
+        (require database_path('migrations/2026_12_31_090000_update_buku_ngaji_live_url.php'))->up();
+
+        $this->get(route('projects.show', $project))
+            ->assertOk()
+            ->assertSee('href="https://by-digital.asdcorp.id/"', false)
+            ->assertDontSee('belajaryuk-kdba.vercel.app');
+    }
+
     public function test_live_websites_are_featured_and_link_to_the_live_site(): void
     {
         $this->seed(LiveWebsiteSeeder::class);

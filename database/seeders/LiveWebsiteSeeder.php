@@ -90,7 +90,7 @@ class LiveWebsiteSeeder extends Seeder
                 'slug' => 'buku-ngaji-digital-belajar-yuk',
                 'summary' => 'Guru ngaji mencatat bacaan, hafalan, dan tajwid santri setiap hari, rekapnya tersusun sendiri.',
                 'description' => "Guru ngaji mencatat bacaan, hafalan, dan tajwid tiap santri setiap hari, lalu rekap mingguan dan bulanan tersusun sendiri tanpa menghitung manual.\n\nAkun guru terkunci otomatis setelah tiga kali salah kata sandi.",
-                'live_url' => 'https://belajaryuk-kdba.vercel.app/',
+                'live_url' => 'https://by-digital.asdcorp.id/',
                 'cover_image_path' => 'images/projects/buku-ngaji/sampul.jpg',
                 'screens' => [
                     // Tampilan di dalam aplikasi: nama & inisial murid sudah disamarkan ("Santri 1").
