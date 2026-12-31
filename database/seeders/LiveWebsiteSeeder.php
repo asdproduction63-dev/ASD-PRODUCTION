@@ -16,9 +16,20 @@ class LiveWebsiteSeeder extends Seeder
     public function run(): void
     {
         $this->callSilent(ServiceSeeder::class);
+        $this->store($this->websites());
+    }
+
+    /** Tambahkan satu karya saja, tanpa menyentuh karya lain (dipakai migrasi untuk server yang sudah berjalan). */
+    public function addWebsite(string $slug): void
+    {
+        $this->store(array_filter($this->websites(), fn (array $row) => $row['slug'] === $slug));
+    }
+
+    private function store(array $websites): void
+    {
         $serviceId = Service::where('slug', 'pembuatan-website')->value('id');
 
-        foreach ($this->websites() as $row) {
+        foreach ($websites as $row) {
             $screens = $row['screens'] ?? [];
             unset($row['screens']);
 
@@ -55,6 +66,23 @@ class LiveWebsiteSeeder extends Seeder
     private function websites(): array
     {
         return [
+            [
+                'title' => 'System ERP',
+                'slug' => 'system-erp',
+                'summary' => 'Aplikasi ERP untuk keuangan, pembelian, stok, penjualan, manufaktur, dan SDM dalam satu sistem.',
+                'description' => "System ERP dengan nama Nexora menyatukan keuangan, rantai pasok, produksi, dan SDM dalam satu aplikasi web. Tampilannya tersedia dalam bahasa Indonesia dan Inggris, dan satu akun bisa berpindah antarperusahaan.\n\nKeuangan: jurnal, bagan akun, neraca saldo, neraca, laba rugi, dan arus kas. Ada juga piutang dan utang beserta umur tagihannya, rekonsiliasi bank, faktur pajak, bukti potong, aset tetap, penyusutan, dan anggaran.\n\nRantai pasok: permintaan dan pesanan pembelian, penerimaan barang, stok per gudang, lot dan nomor seri, stok opname, penawaran, pesanan penjualan, sampai pengiriman. Laporannya mencakup nilai persediaan, stok lambat bergerak, dan barang kedaluwarsa.\n\nManufaktur: bill of materials, perencanaan kebutuhan material (MRP), jadwal produksi, work order, kartu kerja, dan layar kios untuk lantai produksi. Pemeriksaan mutu, perawatan mesin, biaya produksi, dan OEE dicatat di modul yang sama.\n\nSDM: data karyawan, struktur organisasi, kontrak, absensi, cuti, lembur, rekrutmen, dan penilaian kinerja. Penggajian menghitung slip gaji beserta laporan BPJS dan PPh 21, dan karyawan bisa mengajukan cuti, lembur, atau klaim sendiri.\n\nAnalisis: Decision Center menampilkan hal yang perlu ditindak, seperti tagihan jatuh tempo atau stok kedaluwarsa, lengkap dengan alasan dan buktinya. Nexora Ask menjawab pertanyaan tentang data perusahaan, dan ada prakiraan permintaan, prakiraan arus kas, serta deteksi anomali.\n\nPengaturan: pengguna dan peran, alur persetujuan, penomoran dokumen, impor data, dan log audit. Tangkapan layar di halaman ini memakai data contoh.",
+                'live_url' => 'https://erp.aftech.co.id/',
+                // Tangkapan layar dari perusahaan demo di dalam aplikasi (bukan data asli).
+                'cover_image_path' => 'images/projects/system-erp/sampul.jpg',
+                'screens' => [
+                    ['images/projects/system-erp/decision-center.jpg', 'Decision Center: daftar rekomendasi, tingkat kepentingan, nilai, dan bukti pendukungnya'],
+                    ['images/projects/system-erp/neraca-saldo.jpg', 'Laporan neraca saldo dengan saringan tanggal, cabang, cost center, dan proyek'],
+                    ['images/projects/system-erp/stok.jpg', 'Saldo stok per barang dan gudang: jumlah, yang dipesan, yang tersedia, dan nilainya'],
+                    ['images/projects/system-erp/manufaktur.jpg', 'Ruang kerja manufaktur: work order terlambat, perawatan mesin, dan menu produksi'],
+                    ['images/projects/system-erp/struktur-organisasi.jpg', 'Struktur organisasi: direksi, divisi, dan departemen beserta jumlah karyawannya'],
+                    ['images/projects/system-erp/nexora-ask.jpg', 'Nexora Ask: ajukan pertanyaan tentang penjualan, piutang, stok, atau saldo kas'],
+                ],
+            ],
             [
                 'title' => 'TPQ Monitor',
                 'slug' => 'tpq-monitor',

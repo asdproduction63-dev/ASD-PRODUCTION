@@ -47,8 +47,8 @@ class ServiceSeederTest extends TestCase
         $this->artisan('db:seed', ['--class' => DatabaseSeeder::class, '--force' => true])->assertSuccessful();
 
         $this->assertSame(4, Service::count());
-        // Hanya 4 karya website asli; tidak ada karya contoh fiktif.
-        $this->assertSame(['belajaryuk-akademik', 'buku-ngaji-digital-belajar-yuk', 'butik-online-yarka', 'tpq-monitor'], Project::orderBy('slug')->pluck('slug')->all());
+        // Hanya 5 karya website asli; tidak ada karya contoh fiktif.
+        $this->assertSame(['belajaryuk-akademik', 'buku-ngaji-digital-belajar-yuk', 'butik-online-yarka', 'system-erp', 'tpq-monitor'], Project::orderBy('slug')->pluck('slug')->all());
     }
 
     public function test_database_seeder_adds_demo_projects_outside_production(): void
@@ -56,7 +56,7 @@ class ServiceSeederTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $this->assertSame(4, Service::count());
-        $this->assertSame(14 + 4, Project::count());
+        $this->assertSame(14 + 5, Project::count());
     }
 
     public function test_migration_moves_buku_ngaji_to_its_new_address(): void
@@ -73,12 +73,31 @@ class ServiceSeederTest extends TestCase
             ->assertDontSee('belajaryuk-kdba.vercel.app');
     }
 
+    public function test_migration_adds_system_erp_without_touching_other_works(): void
+    {
+        $migration = require database_path('migrations/2026_12_31_100000_add_system_erp_project.php');
+        $migration->up(); // database baru tanpa layanan: dilewati, nanti diisi seeder
+        $this->assertSame(0, Project::count());
+
+        $this->seed(LiveWebsiteSeeder::class);
+        Project::where('slug', 'system-erp')->delete();
+        Project::where('slug', 'tpq-monitor')->update(['title' => 'Judul ubahan admin']);
+        $migration->up();
+
+        $this->assertSame(5, Project::count());
+        $this->assertSame('Judul ubahan admin', Project::where('slug', 'tpq-monitor')->value('title'));
+        $this->get(route('projects.show', 'system-erp'))
+            ->assertOk()
+            ->assertSee('System ERP')
+            ->assertSee('href="https://erp.aftech.co.id/"', false);
+    }
+
     public function test_live_websites_are_featured_and_link_to_the_live_site(): void
     {
         $this->seed(LiveWebsiteSeeder::class);
         $this->seed(LiveWebsiteSeeder::class); // aman diulang
 
-        $this->assertSame(4, Project::count());
+        $this->assertSame(5, Project::count());
         $this->assertTrue(Project::all()->every(fn (Project $p) => $p->is_featured && $p->isPubliclyVisible()
             && $p->service->slug === 'pembuatan-website'));
 
@@ -87,8 +106,8 @@ class ServiceSeederTest extends TestCase
             ->assertSee('href="https://monitoring-tpq.vercel.app/"', false)
             ->assertSee('Kunjungi situs');
 
-        // Keempat situs: sampul logo di kartu, tangkapan layar di galeri (TPQ & Buku Ngaji: 5, nama santri disamarkan); berkasnya ada di public/.
-        foreach (['butik-online-yarka' => 3, 'buku-ngaji-digital-belajar-yuk' => 5, 'belajaryuk-akademik' => 3, 'tpq-monitor' => 5] as $slug => $screens) {
+        // Semua situs: sampul logo di kartu, tangkapan layar di galeri (TPQ & Buku Ngaji: 5, nama santri disamarkan); berkasnya ada di public/.
+        foreach (['butik-online-yarka' => 3, 'buku-ngaji-digital-belajar-yuk' => 5, 'belajaryuk-akademik' => 3, 'tpq-monitor' => 5, 'system-erp' => 6] as $slug => $screens) {
             $project = Project::where('slug', $slug)->first();
             $this->assertSame($screens, $project->images()->count(), $slug);
             foreach ([$project->cover_image_path, ...$project->images->pluck('public_watermark_path')] as $path) {
