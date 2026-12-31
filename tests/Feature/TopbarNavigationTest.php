@@ -59,6 +59,9 @@ class TopbarNavigationTest extends TestCase
             'karya' => ['/karya', 'Karya'],
             'detail karya' => ['/karya/wisuda-angkatan-2025', 'Karya'],
             'cerita brand' => ['/cerita-brand', 'Tentang'],
+            'produk' => ['/produk', 'Produk'],
+            'blog' => ['/blog', 'Blog'],
+            'artikel' => ['/blog/yang-perlu-disiapkan-sebelum-membuat-website', 'Blog'],
         ];
     }
 

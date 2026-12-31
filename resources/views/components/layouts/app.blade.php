@@ -104,7 +104,7 @@
             ['label' => 'Belajar Yuk!!', 'route' => 'belajar-yuk', 'active' => $serviceSlug === 'belajar-yuk' || request()->routeIs('belajar-yuk', 'courses.*', 'participant.*')],
             ['label' => 'Blog', 'route' => 'blog.index', 'active' => request()->routeIs('blog.*')],
             ['label' => 'Kontak', 'route' => 'contact', 'active' => request()->routeIs('contact')],
-        ], fn ($item) => Route::has($item['route']))); // Produk dan Blog muncul sendiri setelah halamannya dibuat
+        ], fn ($item) => $item['route'] !== 'blog.index' || App\Support\Articles::visible() !== [])); // Blog muncul setelah ada artikel terbit
     @endphp
 
     {{-- Bilah progres gulir (di atas top bar) --}}

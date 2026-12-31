@@ -75,9 +75,7 @@
             <div>
                 <h2 class="asd-heading-section">Perkembangan mengaji tercatat</h2>
                 <p class="py-4 text-lg leading-[1.6] text-asd-muted">Guru mencatat bacaan, hafalan, dan tajwid di Buku Ngaji Digital. Rekapnya tersusun sendiri setiap pekan dan bulan.</p>
-                @if ($bukuNgajiUrl)
-                    <x-arrow-link :href="$bukuNgajiUrl">Tentang Buku Ngaji Digital</x-arrow-link>
-                @endif
+                <x-arrow-link :href="route('products.index').'#buku-ngaji-digital'">Tentang Buku Ngaji Digital</x-arrow-link>
             </div>
         </div>
     </section>

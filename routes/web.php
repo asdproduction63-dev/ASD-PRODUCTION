@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\BelajarYukReviewController;
 use App\Http\Controllers\BelajarYukController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BrandStoryController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CourseController;
@@ -13,6 +14,7 @@ use App\Http\Controllers\ParticipantLogoutController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\PrivacyPolicyController;
 use App\Http\Controllers\PrivateClassController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ServiceController;
 use Illuminate\Support\Facades\Route;
@@ -24,6 +26,11 @@ Route::get('/layanan/{service:slug}', [ServiceController::class, 'show'])->name(
 
 Route::get('/karya', [PortfolioController::class, 'index'])->name('portfolio.index');
 Route::get('/karya/{project:slug}', [ProjectController::class, 'show'])->name('projects.show');
+
+Route::get('/produk', ProductController::class)->name('products.index');
+
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('blog.show');
 
 Route::get('/cerita-brand', [BrandStoryController::class, 'show'])->name('brand.story');
 

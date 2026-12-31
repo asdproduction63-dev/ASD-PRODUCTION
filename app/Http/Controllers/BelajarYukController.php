@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Project;
 use App\Models\Service;
 use App\Support\BelajarYukLinks;
 use App\Support\MockCourses;
@@ -34,8 +33,6 @@ class BelajarYukController extends Controller
             'courseCount' => count($courses),
             'process' => $content['process'],
             'faqs' => $content['faqs'],
-            'bukuNgajiUrl' => Project::publiclyVisible()->where('slug', 'buku-ngaji-digital-belajar-yuk')->exists()
-                ? route('projects.show', 'buku-ngaji-digital-belajar-yuk') : null,
             'akademikUrl' => BelajarYukLinks::AKADEMIK,
             'ngajiUrl' => BelajarYukLinks::NGAJI,
             'whatsappUrl' => MockData::whatsappUrl(MockData::WHATSAPP, 'Halo Kak Alif, saya ingin bertanya tentang Belajar Yuk!!.'),

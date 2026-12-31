@@ -18,6 +18,7 @@ class OfficialContactLinksTest extends TestCase
         '/', '/kontak?layanan=fotografi', '/layanan', '/layanan/belajar-yuk', '/layanan/desain-grafis',
         '/karya', '/karya/identitas-kedai-kopi-nusantara', '/cerita-brand',
         '/belajar-yuk/kelas', '/belajar-yuk/kelas/tahsin-dewasa', '/belajar-yuk/kelas-private', '/kontak', '/belajar-yuk',
+        '/produk', '/blog', '/blog/yang-perlu-disiapkan-sebelum-membuat-website',
     ];
 
     private const API = ['/api/beranda', '/api/layanan/belajar-yuk', '/api/karya/wisuda-angkatan-2025'];

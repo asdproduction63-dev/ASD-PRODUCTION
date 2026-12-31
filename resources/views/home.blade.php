@@ -60,12 +60,7 @@
             <div>
                 <h2 class="asd-heading-section">Aplikasi yang siap dipakai lembaga Anda</h2>
                 <p class="py-[18px] text-lg leading-[1.6] text-asd-muted">Dibuat dari kebutuhan nyata guru ngaji dan pengurus TPQ, dan bisa disesuaikan untuk tempat Anda.</p>
-                {{-- Halaman Produk menyusul; sampai rutenya ada, tautan menuju Karya --}}
-                @if (Route::has('products.index'))
-                    <x-arrow-link :href="route('products.index')">Lihat produk</x-arrow-link>
-                @else
-                    <x-arrow-link :href="route('portfolio.index')">Lihat contohnya di Karya</x-arrow-link>
-                @endif
+                <x-arrow-link :href="route('products.index')">Lihat produk</x-arrow-link>
             </div>
             <x-protected-image class="aspect-[16/10] rounded-[4px] border border-asd-line [&_img]:object-left-top"
                 src="images/projects/buku-ngaji/catat-setoran.jpg" alt="Halaman Catat Setoran Buku Ngaji Digital" />
