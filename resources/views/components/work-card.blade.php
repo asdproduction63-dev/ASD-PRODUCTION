@@ -1,5 +1,6 @@
-@props(['work', 'badge' => null])
-{{-- Kartu karya di latar terang (DESIGN.md bagian 6). $work dari App\Support\WorkHighlights. --}}
+@props(['work', 'badge' => null, 'showService' => false])
+{{-- Kartu karya di latar terang (DESIGN.md bagian 6). $work dari App\Support\WorkHighlights.
+     showService = tulis layanan dan pemiliknya; bawaan: pemilik saja, atau layanan bila tidak ada pemilik. --}}
 <article {{ $attributes->merge(['class' => 'flex flex-col']) }}>
     {{-- Tautan gambar dilewati keyboard dan pembaca layar: tujuannya sama dengan judul di bawahnya --}}
     <a href="{{ $work['url'] }}" tabindex="-1" aria-hidden="true" class="block">
@@ -7,7 +8,11 @@
             :src="$work['cover_image_path']" :alt="$work['alt']" :hue="$work['hue']" />
     </a>
     <p class="pt-4 text-base font-semibold text-asd-red-dark">
-        {{ $work['label'] }}
+        @if ($showService)
+            {{ $work['service_name'] }}@if ($work['owner'])<span class="font-normal text-asd-muted"> · {{ $work['owner'] }}</span>@endif
+        @else
+            {{ $work['owner'] ?? $work['service_name'] }}
+        @endif
         @if ($badge)
             <span class="ml-2 rounded-[2px] bg-asd-ink px-2 py-0.5 text-sm text-white">{{ $badge }}</span>
         @endif

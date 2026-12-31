@@ -5,8 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Project;
 use App\Models\ProjectImage;
 use App\Support\MockData;
-use App\Support\ProjectCard;
 use App\Support\ProjectNavigation;
+use App\Support\ProjectStory;
+use App\Support\WorkHighlights;
 use Illuminate\View\View;
 
 class ProjectController extends Controller
@@ -19,32 +20,31 @@ class ProjectController extends Controller
 
         $service = $project->service;
 
-        // Galeri publik: hanya versi watermark. Selama belum ada gambar, tampil placeholder tiruan.
-        $gallery = $project->images->map(fn (ProjectImage $img) => [
-            'src' => $img->public_watermark_path,
-            'alt' => $img->alt_text,
-            'hue' => ProjectCard::hue($project->slug.$img->id),
-        ])->all();
+        $story = ProjectStory::for($project->slug);
+        $captions = $story['captions'] ?? [];
 
-        if ($gallery === [] && $project->cover_image_path) {
-            $gallery[] = ['src' => $project->cover_image_path, 'alt' => $project->title, 'hue' => 0];
+        // Galeri publik: hanya versi watermark. Karya tanpa gambar tidak menampilkan galeri.
+        $images = $project->images->map(fn (ProjectImage $img) => ['src' => $img->public_watermark_path, 'alt' => $img->alt_text]);
+        $cover = $project->cover_image_path;
+        if ($cover && ! $images->contains('src', $cover) && ($images->isEmpty() || isset($captions[$cover]))) {
+            $images->push(['src' => $cover, 'alt' => $captions[$cover] ?? $project->title]);
         }
-
-        if ($gallery === []) {
-            $gallery = array_map(fn (int $i) => [
-                'src' => null,
-                'alt' => "{$project->title} — gambar contoh {$i}",
-                'hue' => ProjectCard::hue($project->slug.$i),
-            ], [1, 2, 3]);
-        }
+        $gallery = $images->map(fn (array $img) => $img + ['caption' => $captions[$img['src']] ?? $img['alt']])->all();
 
         // Posisi di antara karya terbit layanan ini, dengan urutan yang sama seperti galeri.
         $nav = ProjectNavigation::for($project);
         $neighbour = fn (?Project $p) => $p ? ['title' => $p->title, 'url' => route('projects.show', $p)] : null;
-        $related = $nav->related()->map(fn (Project $p) => ProjectCard::from($p))->all();
+        $related = $nav->related(2)->map(fn (Project $p) => WorkHighlights::card($p->setRelation('service', $service)))->all();
 
         return view('projects.show', [
-            'project' => ProjectCard::from($project) + ['description' => $project->description, 'live_url' => $project->live_url],
+            'project' => WorkHighlights::card($project) + ['description' => $project->description, 'live_url' => $project->live_url],
+            'story' => $story,
+            'facts' => $story['facts'] ?? array_filter([
+                'Klien' => $project->client_name,
+                'Tahun' => $project->year,
+                'Layanan' => $service->name,
+            ]),
+            'modules' => ProjectStory::modules($project->description),
             'service' => ServiceController::card($service),
             'gallery' => $gallery,
             'related' => $related,

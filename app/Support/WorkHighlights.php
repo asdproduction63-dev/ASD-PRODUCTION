@@ -62,13 +62,15 @@ class WorkHighlights
     public static function card(Project $project): array
     {
         $notice = self::notice($project->slug);
+        // Karya contoh tidak punya klien sungguhan
+        $owner = $notice === null ? ($project->client_name ?: ProjectStory::owner($project->slug)) : null;
 
         return [
             'cover_image_path' => self::PREFERRED[$project->slug] ?? $project->cover_image_path,
             'notice' => $notice,
             'alt' => $project->title.', karya '.$project->service->name.' oleh ASD Production',
-            // Karya contoh tidak punya klien sungguhan, jadi yang ditulis nama layanannya.
-            'label' => $notice === null && $project->client_name ? $project->client_name : $project->service->name,
+            'service_name' => $project->service->name,
+            'owner' => $owner,
         ] + ProjectCard::from($project);
     }
 }

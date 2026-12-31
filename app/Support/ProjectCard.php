@@ -5,7 +5,7 @@ namespace App\Support;
 use App\Models\Project;
 
 /**
- * Bentuk data satu karya untuk komponen x-project-card (satu tempat, dipakai semua halaman).
+ * Bentuk data satu karya untuk komponen x-work-card (lihat WorkHighlights::card).
  * Hanya field yang aman untuk publik — tidak pernah path gambar asli.
  */
 class ProjectCard

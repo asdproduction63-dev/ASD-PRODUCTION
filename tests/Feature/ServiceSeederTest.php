@@ -104,7 +104,7 @@ class ServiceSeederTest extends TestCase
         $this->get(route('projects.show', 'tpq-monitor'))
             ->assertOk()
             ->assertSee('href="https://monitoring-tpq.vercel.app/"', false)
-            ->assertSee('Kunjungi situs');
+            ->assertSee('Buka situsnya');
 
         // Semua situs: sampul logo di kartu, tangkapan layar di galeri (TPQ & Buku Ngaji: 5, nama santri disamarkan); berkasnya ada di public/.
         foreach (['butik-online-yarka' => 3, 'buku-ngaji-digital-belajar-yuk' => 5, 'belajaryuk-akademik' => 3, 'tpq-monitor' => 5, 'system-erp' => 6] as $slug => $screens) {

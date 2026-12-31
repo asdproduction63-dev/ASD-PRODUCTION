@@ -5,6 +5,8 @@ namespace Tests\Feature;
 use App\Models\Project;
 use App\Models\ProjectImage;
 use App\Models\Service;
+use App\Support\WorkHighlights;
+use Database\Seeders\LiveWebsiteSeeder;
 use Database\Seeders\ServiceProjectSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -49,13 +51,59 @@ class ProjectPageTest extends TestCase
         $this->assertStringContainsString('href="'.route('portfolio.index').'#karya-desain-grafis"', $last);
     }
 
-    public function test_detail_gallery_is_swipeable_on_mobile_with_counter(): void
+    private function addImages(string $slug, int $count): void
     {
-        $this->get('/karya/identitas-kedai-kopi-nusantara')
+        $project = Project::where('slug', $slug)->first();
+        foreach (range(1, $count) as $i) {
+            ProjectImage::factory()->for($project)->create(['public_watermark_path' => "storage/projects/watermarked/{$slug}-{$i}.jpg", 'alt_text' => "Gambar {$i}", 'sort_order' => $i]);
+        }
+    }
+
+    public function test_design_gallery_has_one_large_image_and_thumbnails(): void
+    {
+        $this->addImages('identitas-kedai-kopi-nusantara', 3);
+
+        $html = $this->get('/karya/identitas-kedai-kopi-nusantara')
             ->assertOk()
-            ->assertSee('snap-x snap-mandatory', false)
             ->assertSee('aria-label="Galeri Identitas Kedai Kopi Nusantara"', false)
-            ->assertSee('/ 3', false);
+            ->assertSee(WorkHighlights::DESIGN_SAMPLE)
+            ->assertSee('Emblem bundar')           // keunggulan dari ProjectStory
+            ->assertSee('Lingkup pekerjaan')
+            ->getContent();
+
+        $this->assertSame(3, substr_count($html, ':aria-pressed="shown ==='));
+        $this->assertStringNotContainsString('Tampilan website', $html);
+    }
+
+    public function test_website_gallery_is_scrolled_not_clicked(): void
+    {
+        $this->addImages('website-sekolah-tahfidz-cahaya', 3);
+
+        $html = $this->get('/karya/website-sekolah-tahfidz-cahaya')->assertOk()->assertSee('Tampilan website')->getContent();
+
+        $this->assertSame(3, substr_count($html, '<figcaption'));
+        $this->assertStringNotContainsString(':aria-pressed="shown ===', $html);
+    }
+
+    public function test_work_without_story_or_images_hides_empty_sections(): void
+    {
+        $this->get('/karya/landing-page-katering-bunda')
+            ->assertOk()
+            ->assertSee('Tentang karya')
+            ->assertSee('Katering Bunda')
+            ->assertDontSee('id="galeri"', false)
+            ->assertDontSee('Lingkup pekerjaan');
+    }
+
+    public function test_real_work_shows_site_link_scope_and_every_module(): void
+    {
+        $this->seed(LiveWebsiteSeeder::class);
+
+        $this->get('/karya/system-erp')
+            ->assertOk()
+            ->assertSee('Buka situsnya')
+            ->assertSee('Dari catatan harian sampai keputusan')
+            ->assertSeeInOrder(['Isi aplikasinya', 'Keuangan', 'Rantai pasok', 'Manufaktur', 'SDM', 'Analisis', 'Pengaturan']);
     }
 
     public function test_single_project_service_has_no_prev_next(): void
