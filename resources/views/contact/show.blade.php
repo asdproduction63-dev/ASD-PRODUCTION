@@ -3,106 +3,51 @@
     title="Kontak & Konsultasi | ASD Production"
     description="Hubungi ASD Production lewat WhatsApp, email, atau formulir untuk desain grafis, pembuatan website, fotografi, dan kelas Belajar Yuk!!. Konsultasi awal gratis.">
 
-    {{-- HERO + JALUR KONTAK --}}
-    <section class="relative overflow-hidden">
-        <div class="pointer-events-none absolute -top-40 -right-40 size-[28rem] rounded-full bg-brand-red/20 blur-3xl" aria-hidden="true"></div>
-        <div class="pointer-events-none absolute -bottom-40 -left-32 size-[24rem] rounded-full bg-brand-yellow/10 blur-3xl" aria-hidden="true"></div>
-        <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-brand-red to-brand-yellow" aria-hidden="true"></div>
-        <div class="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
-            <x-breadcrumb :items="[['label' => 'Kontak']]" />
-            <h1 class="mt-4 text-6xl leading-none sm:text-7xl">Kontak &amp; <span class="text-gradient-flow">Konsultasi</span></h1>
-            <p class="mt-5 max-w-2xl text-lg text-neutral-300">Ceritakan kebutuhanmu: desain, website, foto, atau kelas belajar. Konsultasi awal gratis, pilih jalur yang paling nyaman.</p>
+    <x-page-opener :crumbs="[['label' => 'Kontak']]"
+        heading="Ceritakan kebutuhan Anda"
+        lead="Konsultasi awal gratis. Biaya baru dibahas setelah kebutuhan jelas, lewat penawaran tertulis." />
 
-            <ul class="mt-10 grid gap-4 md:grid-cols-3">
-                <li>
-                    <a href="{{ $brand['whatsapp_url'] }}" target="_blank" rel="noopener"
-                       class="group glass-panel relative flex h-full flex-col rounded-3xl p-6 transition duration-300 hover:-translate-y-1">
-                        <span class="grid size-12 place-items-center rounded-2xl bg-[#25D366] text-ink"><x-icon name="whatsapp" class="size-6" /></span>
-                        <span class="mt-5 text-sm text-neutral-400">Paling cepat</span>
-                        <span class="font-display text-3xl leading-none text-white">WhatsApp</span>
-                        <span class="mt-2 font-semibold text-white group-hover:text-brand-yellow">{{ $brand['whatsapp_display'] }}</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ $brand['email_url'] }}"
-                       class="group glass-panel relative flex h-full flex-col rounded-3xl p-6 transition duration-300 hover:-translate-y-1">
-                        <span class="grid size-12 place-items-center rounded-2xl bg-white/[0.08] text-white ring-1 ring-white/15"><x-icon name="mail" class="size-6" /></span>
-                        <span class="mt-5 text-sm text-neutral-400">Untuk detail & lampiran</span>
-                        <span class="font-display text-3xl leading-none text-white">Email</span>
-                        <span class="mt-2 font-semibold text-white [overflow-wrap:anywhere] group-hover:text-brand-yellow">{!! str_replace('@', '@<wbr>', e($brand['email'])) !!}</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#kontak"
-                       class="group glass-panel relative flex h-full flex-col rounded-3xl p-6 transition duration-300 hover:-translate-y-1">
-                        <span class="grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-brand-red to-brand-yellow text-ink"><x-icon name="chat" class="size-6" /></span>
-                        <span class="mt-5 text-sm text-neutral-400">Pesan tersusun rapi</span>
-                        <span class="font-display text-3xl leading-none text-white">Formulir</span>
-                        <span class="mt-2 font-semibold text-white group-hover:text-brand-yellow">Isi di bawah ↓</span>
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </section>
-
-    {{-- ALUR KONSULTASI --}}
-    <section class="border-b border-ink-line">
-        <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-16">
-            <h2 class="text-4xl leading-none sm:text-5xl">Alur <span class="text-gradient">konsultasi</span></h2>
-            <ol class="mt-8 grid gap-4 md:grid-cols-3">
-                @foreach ($page['steps'] as $step)
-                    <li class="rounded-3xl bg-white/[0.03] p-6 ring-1 ring-ink-line">
-                        <span class="grid size-10 place-items-center rounded-full bg-gradient-to-br from-brand-red to-brand-yellow font-display text-xl text-ink">{{ $loop->iteration }}</span>
-                        <h3 class="mt-4 font-sans text-lg font-semibold tracking-normal">{{ $step['title'] }}</h3>
-                        <p class="mt-1 text-sm text-neutral-400">{{ $step['text'] }}</p>
-                    </li>
-                @endforeach
-            </ol>
-        </div>
-    </section>
-
-    {{-- FORMULIR + BELAJAR YUK!! --}}
-    <section id="kontak" class="scroll-mt-20 border-b border-ink-line">
-        <div class="mx-auto grid max-w-6xl items-start gap-10 px-4 py-14 sm:px-6 md:py-16 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
-            <div>
-                <h2 class="text-4xl leading-none sm:text-5xl">Kirim <span class="text-gradient">pesan</span></h2>
-                <p class="mt-3 text-neutral-300">Pilih layanan yang diminati supaya pesanmu lebih terarah.</p>
-                <x-contact-form class="mt-6" :services="$services" :selected="$selectedService" />
-            </div>
-
-            <aside class="space-y-4 lg:sticky lg:top-24" aria-label="Belajar Yuk!!">
-                <div class="rounded-3xl bg-white/[0.03] p-6 ring-1 ring-ink-line">
-                    <p class="text-xs font-semibold tracking-[0.2em] text-brand-yellow uppercase">Belajar Yuk!!</p>
-                    <h2 class="mt-2 text-3xl leading-none">Cari kelas?</h2>
-                    <p class="mt-2 text-sm text-neutral-400">Untuk kelas, gunakan jalur khusus berikut agar datanya langsung lengkap.</p>
-                    <div class="mt-5 flex flex-col gap-3">
-                        <a href="{{ route('courses.index') }}" class="btn-ghost px-4 text-sm">
-                            <x-icon name="book" class="size-5" /> Lihat kelas online
-                        </a>
-                        <a href="{{ route('courses.private') }}" class="btn-ghost px-4 text-sm">
-                            <x-icon name="home" class="size-5" /> Ajukan kelas private
-                        </a>
+    <section class="asd-section bg-asd-mist text-asd-ink">
+        <div class="asd-container grid items-start gap-x-16 gap-y-12 lg:grid-cols-2">
+            <div class="flex flex-col gap-10">
+                <dl>
+                    @foreach ([
+                        ['WhatsApp', $brand['whatsapp_url'], $brand['whatsapp_display'], true],
+                        ['Email', $brand['email_url'], $brand['email'], false],
+                    ] as [$label, $url, $value, $external])
+                        <div class="border-t border-asd-line-strong py-5">
+                            <dt class="text-base text-asd-muted">{{ $label }}</dt>
+                            <dd class="text-[clamp(20px,2vw,27px)] font-semibold tracking-[-0.02em]">
+                                <a href="{{ $url }}" @if ($external) target="_blank" rel="noopener" @endif
+                                   class="inline-flex min-h-11 items-center underline decoration-1 underline-offset-[6px] [overflow-wrap:anywhere] hover:text-asd-red-dark">{{ $value }}</a>
+                            </dd>
+                        </div>
+                    @endforeach
+                </dl>
+                <div>
+                    <h2 class="asd-heading-card pb-3">Yang sebaiknya disiapkan</h2>
+                    <x-check-list :ruled="false" :items="['Gambaran kebutuhan', 'Contoh yang Anda suka, bila ada', 'Perkiraan anggaran', 'Tenggat waktu']" />
+                </div>
+                <div class="border-t-[3px] border-asd-yellow pt-5">
+                    <h2 class="asd-heading-card">Mencari kelas Belajar Yuk!!?</h2>
+                    <p class="pt-2 text-[17px] leading-[1.6] text-asd-muted">Daftar lewat jalur kelas supaya datanya langsung lengkap.</p>
+                    <div class="flex flex-wrap gap-x-7 pt-2">
+                        <x-arrow-link :href="route('courses.index')">Lihat kelas online</x-arrow-link>
+                        <x-arrow-link :href="route('courses.private')">Ajukan kelas private</x-arrow-link>
                     </div>
                 </div>
-            </aside>
+            </div>
+
+            <div id="kontak" class="scroll-mt-24">
+                <x-contact-form :services="$services" :selected="$selectedService" />
+            </div>
         </div>
     </section>
 
-    {{-- FAQ --}}
-    <section>
-        <div class="mx-auto max-w-3xl px-4 py-14 sm:px-6 md:py-16">
-            <h2 class="text-4xl leading-none sm:text-5xl">Sering <span class="text-gradient">ditanyakan</span></h2>
-            <div class="mt-8 divide-y divide-ink-line rounded-3xl ring-1 ring-ink-line">
-                @foreach ($page['faqs'] as $faq)
-                    <details class="group px-6 py-5 [&_summary::-webkit-details-marker]:hidden" @if ($loop->first) open @endif>
-                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white">
-                            {{ $faq['q'] }}
-                            <x-icon name="arrow-right" class="size-5 shrink-0 text-brand-yellow transition duration-300 group-open:rotate-90" />
-                        </summary>
-                        <p class="mt-3 text-neutral-300">{{ $faq['a'] }}</p>
-                    </details>
-                @endforeach
-            </div>
+    <section id="lanjut" class="asd-section scroll-mt-16 bg-white text-asd-ink">
+        <div class="asd-container">
+            <h2 class="asd-heading-section mb-10">Setelah Anda menghubungi</h2>
+            <x-work-steps />
         </div>
     </section>
 </x-layouts.app>

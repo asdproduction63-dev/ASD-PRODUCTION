@@ -21,19 +21,22 @@ class ServicePageTest extends TestCase
     {
         $this->get('/layanan')
             ->assertOk()
-            ->assertSeeInOrder(['Belajar Yuk!!', 'Desain Grafis', 'Pembuatan Website', 'Fotografi'])
+            ->assertSeeInOrder(['id="desain-grafis"', 'id="pembuatan-website"', 'id="fotografi"', 'Mencari kelas belajar?'], false)
+            ->assertSee('href="'.route('belajar-yuk').'"', false)
             ->assertSee('href="'.route('services.show', 'desain-grafis').'"', false);
     }
 
-    public function test_index_pillars_show_number_tags_and_published_project_count(): void
+    public function test_index_shows_what_to_order_and_published_project_count(): void
     {
         $this->get('/layanan')
             ->assertOk()
-            ->assertSeeInOrder(['Pilar 01', 'Belajar Yuk!!', 'Kelas online', 'Private ke rumah'])
-            ->assertSeeInOrder(['Pilar 03', 'Pembuatan Website', '<strong class="font-semibold text-white">3</strong> karya'], false);
+            ->assertSeeInOrder(['id="desain-grafis"', 'Yang bisa Anda pesan', 'Poster &amp; kemasan', 'Tanya harga', \App\Support\WorkHighlights::DESIGN_SAMPLE], false)
+            ->assertSeeInOrder(['id="pembuatan-website"', 'Company profile', 'Lihat 3 karya'], false)
+            ->assertSee(rawurlencode('layanan Pembuatan Website dari ASD Production'), false)
+            ->assertSee('Apakah konsultasi awal dikenakan biaya?');
     }
 
-    public function test_pillars_link_to_detail_and_to_works_section(): void
+    public function test_index_links_to_detail_and_to_works_section(): void
     {
         $url = route('services.show', 'fotografi');
 
@@ -93,7 +96,7 @@ class ServicePageTest extends TestCase
         $this->get('/layanan/pembuatan-website')
             ->assertOk()
             ->assertSee('Panel admin untuk memperbarui konten')
-            ->assertDontSee('Jalurmu');
+            ->assertDontSee('id="jalur"', false);
     }
 
     public function test_belajar_yuk_shows_online_and_private_paths_with_whatsapp(): void

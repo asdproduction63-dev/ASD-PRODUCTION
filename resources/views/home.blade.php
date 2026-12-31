@@ -31,19 +31,7 @@
                 </div>
                 <div class="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-6">
                     @foreach ($services as $service)
-                        <article class="flex flex-col overflow-hidden rounded-[4px] border border-asd-line">
-                            @if ($service['image'])
-                                <x-protected-image class="aspect-[4/3]" :src="$service['image']['src']" :alt="$service['image']['alt']" />
-                            @endif
-                            <div class="flex grow flex-col gap-2.5 px-[22px] pt-[22px] pb-3.5">
-                                <h3 class="asd-heading-item">{{ $service['name'] }}</h3>
-                                <p class="grow text-base leading-[1.55] text-asd-muted">{{ $service['short_description'] }}</p>
-                                @if ($service['image']['notice'] ?? null)
-                                    <p class="text-sm text-asd-muted">{{ $service['image']['notice'] }}</p>
-                                @endif
-                                <x-arrow-link :href="route('services.show', $service['slug'])">Pelajari<span class="sr-only"> {{ $service['name'] }}</span></x-arrow-link>
-                            </div>
-                        </article>
+                        <x-service-card :service="$service" />
                     @endforeach
                 </div>
             </div>

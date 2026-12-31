@@ -3,16 +3,10 @@
     description="ASD Production dibangun oleh dua sahabat: siapa kami, nilai kerja, makna logo, dan cara bekerja dengan Anda.">
 
     {{-- PEMBUKA --}}
-    <section class="relative overflow-hidden bg-asd-ink text-white">
-        <img src="{{ asset('images/projects/fotografi-ai/wisuda-1.jpg') }}" alt="" width="1200" height="900" decoding="async" class="absolute inset-0 size-full object-cover">
-        <div class="absolute inset-0 bg-[linear-gradient(90deg,#121316_30%,rgb(18_19_22/0.55)_100%)] max-md:bg-asd-ink/80" aria-hidden="true"></div>
-        <div class="asd-container relative flex flex-col gap-6 pt-8 pb-[88px]">
-            <x-breadcrumb class="text-[15px]" :items="[['label' => 'Tentang']]" />
-            <h1 class="asd-heading-page max-w-[13em] pt-8">Dibangun oleh dua sahabat, dikerjakan dengan sepenuh hati</h1>
-            <p class="max-w-[34em] text-xl leading-[1.6] text-asd-on-dark-strong">ASD Production menggabungkan desain, website, fotografi, dan kelas belajar dalam satu brand.</p>
-        </div>
-        <p class="asd-container absolute inset-x-0 bottom-5 text-sm text-asd-on-dark-strong md:text-right">{{ \App\Support\WorkHighlights::AI_SAMPLE }}</p>
-    </section>
+    <x-page-opener :crumbs="[['label' => 'Tentang']]"
+        heading="Dibangun oleh dua sahabat, dikerjakan dengan sepenuh hati"
+        lead="ASD Production menggabungkan desain, website, fotografi, dan kelas belajar dalam satu brand."
+        image="images/projects/fotografi-ai/wisuda-1.jpg" :notice="\App\Support\WorkHighlights::AI_SAMPLE" />
 
     {{-- SIAPA KAMI (teks dari pemilik brand) --}}
     <section id="sosok" class="asd-section scroll-mt-16 bg-white text-asd-ink">

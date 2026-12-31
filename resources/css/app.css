@@ -186,6 +186,16 @@
         @apply font-sans text-[22px] leading-[1.3] font-semibold tracking-normal;
     }
 
+    /* Kolom formulir di latar terang (DESIGN.md bagian 6) */
+    .asd-field {
+        @apply min-h-[52px] w-full rounded-[2px] border border-asd-field bg-white px-3.5 py-[13px] text-[17px] text-asd-ink placeholder:text-[#6b6e77];
+    }
+
+    .asd-field[aria-invalid='true'] {
+        border-color: var(--color-asd-red);
+        box-shadow: inset 0 0 0 1px var(--color-asd-red);
+    }
+
     /* Pola watermark diagonal berulang di atas gambar karya */
     .watermark-overlay {
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Ctext x='50%25' y='50%25' fill='white' fill-opacity='0.16' font-family='Bebas Neue, Impact, sans-serif' font-size='20' letter-spacing='3' text-anchor='middle' dominant-baseline='middle' transform='rotate(-24 110 70)'%3EASD PRODUCTION%3C/text%3E%3C/svg%3E");

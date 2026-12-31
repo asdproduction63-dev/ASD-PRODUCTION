@@ -117,20 +117,13 @@ class MockData
      * Isi halaman Kontak & Konsultasi (DATA TIRUAN, ganti dengan isi resmi).
      * Sengaja tanpa jam kerja atau janji waktu balas: itu harus datang dari pemilik brand.
      */
-    public static function contactPage(): array
+    public static function serviceFaqs(): array
     {
         return [
-            'steps' => [
-                ['title' => 'Ceritakan kebutuhan', 'text' => 'Lewat WhatsApp, email, atau formulir: apa yang ingin dibuat, untuk siapa, dan kapan dibutuhkan.'],
-                ['title' => 'Ngobrol & tanya jawab', 'text' => 'Saya pastikan kebutuhanmu dipahami dengan benar, termasuk contoh atau referensi bila ada.'],
-                ['title' => 'Penawaran & jadwal', 'text' => 'Kamu menerima ruang lingkup, perkiraan biaya, dan jadwal pengerjaan sebelum mulai.'],
-            ],
-            'faqs' => [
-                ['q' => 'Apakah konsultasi awal dikenakan biaya?', 'a' => 'Konsultasi awal gratis. Biaya baru dibahas setelah kebutuhanmu jelas, lewat penawaran tertulis.'],
-                ['q' => 'Apa yang sebaiknya disiapkan sebelum menghubungi?', 'a' => 'Gambaran kebutuhan, contoh yang kamu suka (bila ada), perkiraan anggaran, dan tenggat waktu.'],
-                ['q' => 'Bisa mengerjakan beberapa layanan sekaligus?', 'a' => 'Bisa, misalnya logo sekaligus website. Ceritakan semuanya di satu pesan agar penawarannya menyeluruh.'],
-                ['q' => 'Bagaimana dengan kelas Belajar Yuk!!?', 'a' => 'Untuk kelas online, pilih kelas di daftar kelas lalu daftar. Untuk guru datang ke rumah, gunakan formulir kelas private.'],
-            ],
+            ['q' => 'Apakah konsultasi awal dikenakan biaya?', 'a' => 'Konsultasi awal gratis. Biaya baru dibahas setelah kebutuhan Anda jelas, lewat penawaran tertulis.'],
+            ['q' => 'Apa yang sebaiknya disiapkan?', 'a' => 'Gambaran kebutuhan, contoh yang Anda suka bila ada, perkiraan anggaran, dan tenggat waktu.'],
+            ['q' => 'Bisa mengerjakan beberapa layanan sekaligus?', 'a' => 'Bisa, misalnya logo sekaligus website. Ceritakan semuanya di satu pesan agar penawarannya menyeluruh.'],
+            ['q' => 'Bagaimana dengan kelas Belajar Yuk!!?', 'a' => 'Untuk kelas online, pilih kelas di daftar kelas lalu daftar. Untuk guru datang ke rumah, gunakan formulir kelas private.'],
         ];
     }
 

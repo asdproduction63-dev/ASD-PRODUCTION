@@ -11,14 +11,13 @@ use Illuminate\View\View;
 
 class ContactController extends Controller
 {
-    /** GET /kontak: halaman Kontak & Konsultasi (jalur kontak, alur konsultasi, formulir, FAQ). */
+    /** GET /kontak: halaman Kontak & Konsultasi (jalur kontak, formulir, langkah setelah menghubungi). */
     public function show(Request $request): View
     {
         $services = Service::active()->get(['slug', 'name']);
 
         return view('contact.show', [
             'brand' => MockData::brand(),
-            'page' => MockData::contactPage(),
             'services' => $services->map(fn (Service $s) => [
                 'slug' => $s->slug,
                 'name' => $s->name,

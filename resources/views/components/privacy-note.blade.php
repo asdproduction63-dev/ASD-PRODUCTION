@@ -1,5 +1,6 @@
 {{-- Tautan kebijakan privasi di atas tombol kirim formulir (tab baru, supaya isian tidak hilang). --}}
-<p {{ $attributes->merge(['class' => 'text-sm text-neutral-400']) }}>
+@props(['light' => false])
+<p {{ $attributes->class(['text-[15px] text-asd-muted' => $light, 'text-sm text-neutral-400' => ! $light]) }}>
     Cara data ini dipakai dijelaskan di
-    <a href="{{ route('privacy.id') }}" target="_blank" class="font-semibold text-neutral-200 underline underline-offset-4 hover:text-brand-yellow">Kebijakan Privasi<span class="sr-only"> (tab baru)</span></a>.
+    <a href="{{ route('privacy.id') }}" target="_blank" @class(['font-semibold underline underline-offset-4', 'text-asd-ink hover:text-asd-red-dark' => $light, 'text-neutral-200 hover:text-brand-yellow' => ! $light])>Kebijakan Privasi<span class="sr-only"> (tab baru)</span></a>.
 </p>

@@ -58,13 +58,15 @@ class WorkHighlights
             ->values()->all();
     }
 
-    private static function card(Project $project): array
+    /** Data satu karya untuk x-work-card: ditambah pemilik/layanan dan keterangan gambar contoh. */
+    public static function card(Project $project): array
     {
         $notice = self::notice($project->slug);
 
         return [
             'cover_image_path' => self::PREFERRED[$project->slug] ?? $project->cover_image_path,
             'notice' => $notice,
+            'alt' => $project->title.', karya '.$project->service->name.' oleh ASD Production',
             // Karya contoh tidak punya klien sungguhan, jadi yang ditulis nama layanannya.
             'label' => $notice === null && $project->client_name ? $project->client_name : $project->service->name,
         ] + ProjectCard::from($project);

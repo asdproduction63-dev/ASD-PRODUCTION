@@ -16,17 +16,17 @@ class ContactPageTest extends TestCase
         $this->seed(ServiceProjectSeeder::class);
     }
 
-    public function test_contact_page_shows_channels_steps_form_and_faq(): void
+    public function test_contact_page_shows_channels_form_and_steps(): void
     {
         $html = $this->get('/kontak')
             ->assertOk()
             ->assertSee('<title>Kontak &amp; Konsultasi | ASD Production</title>', false)
-            ->assertSeeInOrder(['WhatsApp', '0877-1687-3163', 'Email', 'Formulir'])
-            ->assertSeeInOrder(['Alur', 'Ceritakan kebutuhan', 'Ngobrol &amp; tanya jawab', 'Penawaran &amp; jadwal'], false)
-            ->assertSee('Apakah konsultasi awal dikenakan biaya?')
+            ->assertSeeInOrder(['WhatsApp', '0877-1687-3163', 'Email', 'Yang sebaiknya disiapkan', 'Minta penawaran'])
+            ->assertSeeInOrder(['Setelah Anda menghubungi', 'Ceritakan kebutuhan', 'Ngobrol dan tanya jawab', 'Penawaran dan jadwal'])
+            ->assertSee('Konsultasi awal gratis.')
             ->getContent();
 
-        $this->assertStringContainsString('<section id="kontak"', $html);
+        $this->assertStringContainsString('<div id="kontak"', $html);
         $this->assertStringContainsString('action="'.route('contact.store').'"', $html);
         $this->assertStringContainsString('href="'.route('courses.private').'"', $html);
         $this->assertStringContainsString('href="'.route('courses.index').'"', $html);

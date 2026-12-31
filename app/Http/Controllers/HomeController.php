@@ -11,14 +11,6 @@ use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    /** Gambar kartu layanan. Gambar contoh membawa keterangannya sendiri. */
-    private const SERVICE_IMAGES = [
-        'pembuatan-website' => ['src' => 'images/projects/yarka/beranda.jpg', 'alt' => 'Website Yarka', 'notice' => null],
-        'desain-grafis' => ['src' => 'images/projects/desain-contoh/bangunan-2.jpg', 'alt' => 'Contoh identitas toko bangunan', 'notice' => WorkHighlights::DESIGN_SAMPLE],
-        'fotografi' => ['src' => 'images/projects/fotografi-ai/batik-1.jpg', 'alt' => 'Contoh foto produk batik', 'notice' => WorkHighlights::AI_SAMPLE],
-        'belajar-yuk' => ['src' => 'images/projects/belajaryuk-akademik/beranda.jpg', 'alt' => 'Halaman BelajarYuk Akademik', 'notice' => null],
-    ];
-
     private const COURSES = ['iqro-anak', 'matematika-sd', 'tahsin-dewasa'];
 
     public function __invoke(Request $request): View|RedirectResponse
@@ -35,7 +27,6 @@ class HomeController extends Controller
                 'slug' => $service->slug,
                 'name' => $service->name,
                 'short_description' => $service->short_description,
-                'image' => self::SERVICE_IMAGES[$service->slug] ?? null,
             ])->all(),
             'works' => WorkHighlights::pick(4),
             'courses' => collect(self::COURSES)

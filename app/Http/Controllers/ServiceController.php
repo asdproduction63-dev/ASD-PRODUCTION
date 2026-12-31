@@ -4,12 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Models\Service;
 use App\Support\MockData;
-use App\Support\ProjectCard;
 use App\Support\ServicePage;
+use App\Support\WorkHighlights;
 use Illuminate\View\View;
 
 class ServiceController extends Controller
 {
+    /** Punya bagian sendiri di /layanan (ajakan kuning), jadi tidak ikut daftar layanan. */
+    private const CLASSES = 'belajar-yuk';
+
     /** GET /layanan — daftar semua layanan aktif. */
     public function index(): View
     {
@@ -18,8 +21,10 @@ class ServiceController extends Controller
         return view('services.index', [
             'services' => $services->map(fn (Service $s) => self::card($s) + [
                 'projects_count' => $s->projects_count,
-                'tags' => $s->pageContent()['tags'],
-            ])->all(),
+                'whatsapp_url' => self::whatsappUrl($s),
+            ])->reject(fn (array $s) => $s['slug'] === self::CLASSES)->values()->all(),
+            'brand' => MockData::brand(),
+            'faqs' => MockData::serviceFaqs(),
         ]);
     }
 
@@ -28,9 +33,8 @@ class ServiceController extends Controller
     {
         abort_unless($service->is_active, 404);
 
-        $projects = $service->projects()->published()->galleryOrder()->get();
+        $projects = $service->projects()->published()->with('service:id,name')->galleryOrder()->get();
 
-        $brand = MockData::brand();
         $allServices = Service::active()->get()->map(fn (Service $s) => self::card($s));
 
         $extras = ServicePage::content($service);
@@ -38,19 +42,23 @@ class ServiceController extends Controller
         return view('services.show', [
             'allServices' => $allServices->all(),
             'service' => self::card($service) + ['description' => $service->description],
-            'projects' => $projects->map(fn ($p) => ProjectCard::from($p))->all(),
+            'projects' => $projects->map(fn ($p) => WorkHighlights::card($p))->all(),
             'extras' => $extras,
             'otherServices' => $allServices->where('slug', '!=', $service->slug)->values()->all(),
             'emailUrl' => MockData::emailUrl("Tanya layanan {$service->name} | ASD Production"),
-            'email' => $brand['email'],
-            'whatsappUrl' => MockData::whatsappUrl(
-                $brand['whatsapp'],
-                "Halo Kak Alif, saya tertarik dengan layanan {$service->name} dari ASD Production.",
-            ),
+            'whatsappUrl' => self::whatsappUrl($service),
         ]);
     }
 
-    /** Bentuk data kartu layanan yang dipakai komponen x-service-card. */
+    private static function whatsappUrl(Service $service): string
+    {
+        return MockData::whatsappUrl(
+            MockData::brand()['whatsapp'],
+            "Halo Kak Alif, saya tertarik dengan layanan {$service->name} dari ASD Production.",
+        );
+    }
+
+    /** Bentuk data satu layanan, dipakai kartu dan tab layanan. */
     public static function card(Service $service): array
     {
         return [
