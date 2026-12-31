@@ -30,14 +30,17 @@ class ContactRequest extends FormRequest
 
     /**
      * Halaman asal formulir + #kontak. Hanya halaman di situs ini yang diterima (header Referer
-     * bisa berasal dari mana saja); selain itu kembali ke beranda.
+     * bisa berasal dari mana saja); selain itu, dan dari beranda (yang tidak lagi memuat formulir),
+     * pengunjung dibawa ke halaman Kontak.
      */
     public static function backToForm(): string
     {
         $previous = url()->previous();
         $sameHost = parse_url($previous, PHP_URL_HOST) === parse_url(url('/'), PHP_URL_HOST);
 
-        return strtok($sameHost ? $previous : route('home'), '#').'#kontak';
+        $fromHome = trim((string) parse_url($previous, PHP_URL_PATH), '/') === trim((string) parse_url(url('/'), PHP_URL_PATH), '/');
+
+        return strtok($sameHost && ! $fromHome ? $previous : route('contact'), '#').'#kontak';
     }
 
     public function rules(): array

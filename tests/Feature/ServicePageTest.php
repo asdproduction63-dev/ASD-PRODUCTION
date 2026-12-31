@@ -61,12 +61,13 @@ class ServicePageTest extends TestCase
         );
     }
 
-    public function test_home_tabs_link_to_all_works_of_each_service(): void
+    public function test_home_leads_to_all_works_of_each_service(): void
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('href="'.route('services.show', 'desain-grafis').'#karya-layanan"', false)
-            ->assertSee('Lihat semua karya Desain Grafis');
+            ->assertSee('href="'.route('services.show', 'desain-grafis').'"', false)
+            ->assertSee('Semua karya');
+        $this->get('/layanan/desain-grafis')->assertOk()->assertSee('id="karya-layanan"', false);
     }
 
     public function test_show_displays_service_details_and_only_its_published_projects(): void
@@ -153,8 +154,8 @@ class ServicePageTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('Karya Fotografi segera hadir')
-            ->assertSee('Tentang Fotografi');
+            ->assertSee('href="'.route('services.show', 'fotografi').'"', false) // layanannya tetap tampil
+            ->assertDontSee('Wisuda Angkatan 2025');
     }
 
     public function test_featured_filter_has_its_own_empty_state(): void

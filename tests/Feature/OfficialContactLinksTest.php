@@ -15,7 +15,7 @@ class OfficialContactLinksTest extends TestCase
     use RefreshDatabase;
 
     private const PAGES = [
-        '/', '/?layanan=fotografi', '/layanan', '/layanan/belajar-yuk', '/layanan/desain-grafis',
+        '/', '/kontak?layanan=fotografi', '/layanan', '/layanan/belajar-yuk', '/layanan/desain-grafis',
         '/karya', '/karya/identitas-kedai-kopi-nusantara', '/cerita-brand',
         '/belajar-yuk/kelas', '/belajar-yuk/kelas/tahsin-dewasa', '/belajar-yuk/kelas-private', '/kontak', '/belajar-yuk',
     ];

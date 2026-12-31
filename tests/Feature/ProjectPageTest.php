@@ -101,6 +101,10 @@ class ProjectPageTest extends TestCase
 
         $this->get('/karya')->assertOk()->assertSee('href="'.$url.'"', false);
         $this->get('/layanan/fotografi')->assertOk()->assertSee('href="'.$url.'"', false);
-        $this->get('/')->assertOk()->assertSee('href="'.$url.'"', false);
+
+        // Beranda menampilkan empat karya terpilih; masing-masing menuju halaman detailnya
+        foreach (\App\Support\WorkHighlights::pick(4) as $work) {
+            $this->get('/')->assertOk()->assertSee('href="'.$work['url'].'"', false);
+        }
     }
 }

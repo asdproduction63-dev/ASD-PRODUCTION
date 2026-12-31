@@ -66,13 +66,8 @@
         <div class="intro-loader__inner">
             <div class="intro-loader__mark">
                 <svg class="intro-loader__ring" viewBox="0 0 140 140">
-                    <defs>
-                        <linearGradient id="intro-ring" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#e11d2e"/><stop offset=".5" stop-color="#ec9000"/><stop offset="1" stop-color="#facc15"/>
-                        </linearGradient>
-                    </defs>
                     <circle cx="70" cy="70" r="66" class="intro-loader__track"/>
-                    <circle cx="70" cy="70" r="66" class="intro-loader__arc" stroke="url(#intro-ring)"/>
+                    <circle cx="70" cy="70" r="66" class="intro-loader__arc" stroke="#c4121f"/>
                 </svg>
                 <img src="{{ asset('images/brand/logo.webp') }}" srcset="{{ asset('images/brand/logo.webp') }} 1x, {{ asset('images/brand/logo@2x.webp') }} 2x"
                      alt="" width="96" height="96" class="intro-loader__logo" fetchpriority="high">
@@ -130,7 +125,7 @@
             class="sticky -top-11 z-50 font-sans text-white">
         <div class="bg-black text-sm text-asd-on-dark">
             <div class="asd-container flex h-11 items-center justify-between gap-6">
-                <p class="truncate max-md:hidden">Desain grafis, website, fotografi, dan kelas belajar</p>
+                <p class="truncate max-md:hidden">Desain, website, foto, dan kelas belajar</p>
                 <div class="flex shrink-0 gap-6 max-md:w-full max-md:justify-between max-md:gap-4">
                     <a href="{{ $brand['whatsapp_url'] }}" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center whitespace-nowrap hover:text-white hover:underline">{{ $brand['whatsapp_display'] }}<span class="sr-only"> (WhatsApp)</span></a>
                     <a href="{{ $brand['email_url'] }}" class="inline-flex min-h-11 items-center whitespace-nowrap hover:text-white hover:underline max-[359px]:hidden">{{ $brand['email'] }}</a>
@@ -196,7 +191,7 @@
                     <x-logo :size="44" />
                     <p class="text-lg font-semibold text-white">ASD Production</p>
                 </div>
-                <p class="mt-4 max-w-[30ch] text-base leading-[1.6]">Desain grafis, website, fotografi, dan kelas Belajar Yuk!!. Brand personal Alif Septiandy David.</p>
+                <p class="mt-4 max-w-[30ch] text-base leading-[1.6]">{{ $brand['tagline'] }}</p>
             </div>
             <nav aria-label="Menu footer">
                 <p class="text-base font-semibold text-white">Jelajahi</p>

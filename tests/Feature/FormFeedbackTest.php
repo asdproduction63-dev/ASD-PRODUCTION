@@ -30,15 +30,15 @@ class FormFeedbackTest extends TestCase
     public function test_rate_limit_returns_to_form_with_input_and_clear_message(): void
     {
         foreach (range(1, 5) as $i) {
-            $this->from('/')->post('/kontak', $this->contact());
+            $this->from('/kontak')->post('/kontak', $this->contact());
         }
 
-        $this->from('/')->post('/kontak', $this->contact(['name' => 'Budi Kelima']))
-            ->assertRedirect(route('home').'#kontak')
+        $this->from('/kontak')->post('/kontak', $this->contact(['name' => 'Budi Kelima']))
+            ->assertRedirect(route('contact').'#kontak')
             ->assertSessionHas('form_failure', fn ($m) => str_contains($m, 'Terlalu banyak kiriman') && str_contains($m, 'detik'))
             ->assertSessionHasInput('name', 'Budi Kelima');
 
-        $this->get('/')
+        $this->get('/kontak')
             ->assertSee('Formulir belum terkirim')
             ->assertSee('Terlalu banyak kiriman dalam waktu singkat.')
             ->assertSee('value="Budi Kelima"', false);
@@ -87,8 +87,8 @@ class FormFeedbackTest extends TestCase
 
     public function test_success_panels_take_focus_and_offer_a_reset(): void
     {
-        $this->from('/')->post('/kontak', $this->contact());
-        $this->get('/')
+        $this->from('/kontak')->post('/kontak', $this->contact());
+        $this->get('/kontak')
             ->assertSee('role="status" tabindex="-1"', false)
             ->assertSee('Tulis pesan lain');
 

@@ -1,0 +1,1 @@
+<a {{ $attributes->merge(['class' => 'inline-flex min-h-11 items-center gap-2 text-base font-semibold text-asd-red-dark underline-offset-4 hover:text-asd-red-deep hover:underline']) }}><span>{{ $slot }}</span><x-icon name="arrow-right" class="size-[18px] shrink-0" stroke-width="2" /></a>

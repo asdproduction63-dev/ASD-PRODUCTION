@@ -4,6 +4,9 @@ namespace Tests\Feature;
 
 use App\Models\Project;
 use App\Models\Service;
+use App\Support\MockCourses;
+use App\Support\WorkHighlights;
+use Database\Seeders\LiveWebsiteSeeder;
 use Database\Seeders\ServiceProjectSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -33,15 +36,44 @@ class HomePageTest extends TestCase
             ->assertSeeInOrder(['Belajar Yuk!!', 'Desain Grafis', 'Pembuatan Website', 'Fotografi']);
     }
 
-    public function test_featured_projects_are_grouped_and_hide_drafts(): void
+    public function test_works_come_from_different_services_and_hide_drafts(): void
     {
-        $this->get('/')
-            ->assertOk()
-            ->assertSee('Identitas Kedai Kopi Nusantara')
-            ->assertSee('Wisuda Angkatan 2025')
-            ->assertSee('id="panel-desain-grafis"', false)
+        $works = WorkHighlights::pick(4);
+        $services = Project::whereIn('slug', array_column($works, 'slug'))->pluck('service_id')->unique();
+        $this->assertCount(4, $services);
+
+        $response = $this->get('/')->assertOk()->assertSee('id="karya"', false);
+        foreach ($works as $work) {
+            $response->assertSee('href="'.$work['url'].'"', false);
+        }
+        $response
             ->assertDontSee('Toko Online Kerajinan Rotan')       // status draft
             ->assertDontSee('Undangan Pernikahan Minimalis');    // bukan karya pilihan
+    }
+
+    public function test_preferred_works_come_first_and_samples_carry_a_notice(): void
+    {
+        $this->seed(LiveWebsiteSeeder::class);
+
+        $this->assertSame(
+            ['system-erp', 'tpq-monitor', 'butik-online-yarka', 'buku-ngaji-digital-belajar-yuk'],
+            array_column(WorkHighlights::pick(4), 'slug'),
+        );
+
+        foreach (collect(WorkHighlights::pick(50))->keyBy('slug') as $slug => $work) {
+            $this->assertSame(WorkHighlights::notice($slug), $work['notice']);
+        }
+        $this->assertSame(WorkHighlights::DESIGN_SAMPLE, WorkHighlights::notice('identitas-kedai-kopi-nusantara'));
+        $this->assertSame(WorkHighlights::AI_SAMPLE, WorkHighlights::notice('wisuda-angkatan-2025'));
+        $this->get('/')->assertSee(WorkHighlights::DESIGN_SAMPLE)->assertSee(WorkHighlights::AI_SAMPLE);
+    }
+
+    public function test_course_prices_come_from_course_data(): void
+    {
+        foreach (['iqro-anak', 'matematika-sd', 'tahsin-dewasa'] as $slug) {
+            $course = MockCourses::find($slug);
+            $this->get('/')->assertSeeInOrder([$course['title'], MockCourses::rupiah($course['price']).' / bulan']);
+        }
     }
 
     public function test_home_reflects_database_changes(): void
@@ -51,7 +83,7 @@ class HomePageTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertDontSee('id="panel-fotografi"', false)
+            ->assertDontSee('href="'.route('services.show', 'fotografi').'"', false)
             ->assertDontSee('Identitas Kedai Kopi Nusantara');
     }
 
@@ -70,8 +102,8 @@ class HomePageTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('href="#karya"', false)
-            ->assertSee('#kontak', false)
+            ->assertSee('href="'.route('portfolio.index').'"', false)
+            ->assertSee('href="'.route('contact').'#kontak"', false)
             ->assertSee('https://wa.me/6287716873163?text=', false)
             ->assertSee('aria-label="Chat WhatsApp dengan ASD Production"', false)
             ->assertSee('mailto:asdproduction63@gmail.com?subject=', false);
