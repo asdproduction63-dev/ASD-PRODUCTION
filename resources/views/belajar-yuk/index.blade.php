@@ -13,42 +13,28 @@
         </x-slot:below>
         <x-slot:media>
             <x-protected-image class="aspect-[4/3] rounded-[6px] [&_img]:object-top" eager :width="1200" :height="900"
-                src="images/projects/belajaryuk-akademik/beranda.jpg" alt="Beranda BelajarYuk!! Akademik dengan daftar kelas dan harganya" />
+                src="images/projects/belajaryuk-akademik/beranda.jpg" alt="Beranda BelajarYuk!! Akademik" />
         </x-slot:media>
     </x-page-opener>
 
-    {{-- DUA JALUR --}}
-    <section id="jalur" class="scroll-mt-14 bg-white py-[72px] text-asd-ink">
-        <div class="asd-container grid grid-cols-[repeat(auto-fit,minmax(min(400px,100%),1fr))] gap-6">
-            @foreach ([
-                ['Kelas online', 'Belajar berkelompok dengan jadwal tetap. Pilih kelas, lalu daftar.', $akademikUrl, 'Lihat '.$courseCount.' kelas'],
-                ['Guru ke rumah', 'Kelas private. Mata pelajaran dan jadwal menyesuaikan kebutuhan siswa.', $ngajiUrl, 'Ajukan kelas private'],
-            ] as [$title, $text, $url, $action])
-                <article class="rounded-[4px] border border-asd-line p-[clamp(22px,3vw,32px)]">
-                    <h2 class="asd-heading-card text-[30px]!">{{ $title }}</h2>
-                    <p class="pt-2.5 pb-3.5 text-lg leading-[1.6] text-asd-muted">{{ $text }}</p>
-                    <x-arrow-link :href="$url" target="_blank" rel="noopener">{{ $action }}</x-arrow-link>
-                </article>
-            @endforeach
-        </div>
-    </section>
-
-    {{-- DAFTAR KELAS --}}
-    <section id="kelas" class="scroll-mt-14 bg-asd-mist py-[88px] text-asd-ink">
-        <div class="asd-container flex flex-col gap-14">
+    {{-- DUA SITUS: kelas, jadwal, dan pendaftaran ada di situs masing-masing --}}
+    <section id="kelas" class="asd-section scroll-mt-14 bg-asd-mist text-asd-ink">
+        <div class="asd-container">
             <h2 class="asd-heading-section">Pilih kelas</h2>
-            @foreach ($categories as $category)
-                <div class="flex flex-wrap gap-x-14 gap-y-4">
-                    <h3 class="asd-heading-card flex-[1_1_220px] text-[26px]!">{{ $category['label'] }}</h3>
-                    <div class="min-w-0 flex-[3_1_600px] border-t-2 border-asd-ink">
-                        @foreach ($category['courses'] as $course)
-                            <x-course-row :course="$course" heading="h4">
-                                <x-arrow-link :href="$category['url']" target="_blank" rel="noopener">Daftar <span class="sr-only">kelas {{ $course['title'] }}</span></x-arrow-link>
-                            </x-course-row>
-                        @endforeach
-                    </div>
-                </div>
-            @endforeach
+            <p class="max-w-[36em] pt-4 pb-10 text-lg leading-[1.6] text-asd-muted">Daftar kelas, jadwal terbaru, dan pendaftaran ada di situs masing-masing.</p>
+            <div class="grid grid-cols-[repeat(auto-fit,minmax(min(400px,100%),1fr))] gap-6">
+                @foreach ($sites as $site)
+                    <article class="flex flex-col rounded-[4px] border border-asd-line bg-white p-[clamp(22px,3vw,32px)]">
+                        <h3 class="asd-heading-card text-[30px]!">{{ $site['title'] }}</h3>
+                        <p class="pt-2.5 pb-6 text-lg leading-[1.6] text-asd-muted">{{ $site['text'] }}</p>
+                        <div class="mt-auto flex flex-wrap gap-3">
+                            <a href="{{ $site['url'] }}" target="_blank" rel="noopener" class="btn-dark">Lihat kelas <span class="sr-only">{{ $site['title'] }}</span></a>
+                            <a href="{{ $site['schedule_url'] }}" target="_blank" rel="noopener" class="btn-outline">Lihat jadwal <span class="sr-only">{{ $site['title'] }}</span></a>
+                        </div>
+                        <x-course-price :price="null" :ask="$site['ask']" class="pt-4" />
+                    </article>
+                @endforeach
+            </div>
         </div>
     </section>
 

@@ -28,8 +28,8 @@ class ContactPageTest extends TestCase
 
         $this->assertStringContainsString('<div id="kontak"', $html);
         $this->assertStringContainsString('action="'.route('contact.store').'"', $html);
-        $this->assertStringContainsString('href="'.route('courses.private').'"', $html);
-        $this->assertStringContainsString('href="'.route('courses.index').'"', $html);
+        $this->assertStringContainsString('href="'.\App\Support\BelajarYukLinks::NGAJI.'"', $html);
+        $this->assertStringContainsString('href="'.\App\Support\BelajarYukLinks::AKADEMIK.'"', $html);
     }
 
     public function test_service_can_be_preselected(): void

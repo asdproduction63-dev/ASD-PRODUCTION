@@ -15,6 +15,7 @@ class PrivateClassRequestTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        $this->withoutMiddleware(\App\Http\Middleware\RedirectToBelajarYukSites::class); // halaman kelas lama tetap diuji
         $this->seed(ServiceProjectSeeder::class);
     }
 
@@ -143,7 +144,7 @@ class PrivateClassRequestTest extends TestCase
     public function test_entry_points_link_to_private_page_and_topbar_marks_belajar_yuk(): void
     {
         $private = 'href="'.route('courses.private').'"';
-        $this->get('/layanan/belajar-yuk')->assertOk()->assertSee($private, false);
+        $this->get('/layanan/belajar-yuk')->assertOk()->assertSee('href="'.\App\Support\BelajarYukLinks::NGAJI.'"', false);
         $this->get('/belajar-yuk/kelas')->assertOk()->assertSee($private, false);
         $this->get('/belajar-yuk/kelas/iqro-anak')->assertOk()->assertSee($private, false);
 

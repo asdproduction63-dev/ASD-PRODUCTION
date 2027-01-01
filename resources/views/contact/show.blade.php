@@ -30,10 +30,11 @@
                 </div>
                 <div class="border-t-[3px] border-asd-yellow pt-5">
                     <h2 class="asd-heading-card">Mencari kelas Belajar Yuk!!?</h2>
-                    <p class="pt-2 text-[17px] leading-[1.6] text-asd-muted">Daftar lewat jalur kelas supaya datanya langsung lengkap.</p>
+                    <p class="pt-2 text-[17px] leading-[1.6] text-asd-muted">Kelas, jadwal, dan pendaftaran ada di situs Belajar Yuk!!.</p>
                     <div class="flex flex-wrap gap-x-7 pt-2">
-                        <x-arrow-link :href="route('courses.index')">Lihat kelas online</x-arrow-link>
-                        <x-arrow-link :href="route('courses.private')">Ajukan kelas private</x-arrow-link>
+                        @foreach (App\Support\BelajarYukLinks::sites() as $site)
+                            <x-arrow-link :href="$site['url']" target="_blank" rel="noopener">Kelas {{ $site['title'] }}</x-arrow-link>
+                        @endforeach
                     </div>
                 </div>
             </div>

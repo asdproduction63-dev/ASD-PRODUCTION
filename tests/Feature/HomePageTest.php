@@ -4,7 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Project;
 use App\Models\Service;
-use App\Support\MockCourses;
+use App\Support\BelajarYukLinks;
 use App\Support\WorkHighlights;
 use Database\Seeders\LiveWebsiteSeeder;
 use Database\Seeders\ServiceProjectSeeder;
@@ -68,13 +68,12 @@ class HomePageTest extends TestCase
         $this->get('/')->assertSee(WorkHighlights::DESIGN_SAMPLE)->assertSee(WorkHighlights::AI_SAMPLE);
     }
 
-    public function test_course_prices_are_asked_to_admin(): void
+    public function test_learning_section_links_to_both_sites_and_schedules(): void
     {
-        foreach (['iqro-anak', 'matematika-sd', 'tahsin-dewasa'] as $slug) {
-            $course = MockCourses::find($slug);
-            $ask = MockCourses::askLinks($course['title']);
-            $this->get('/')->assertSeeInOrder([$course['title'], 'Tanya harga:', $ask['whatsapp'], $ask['email']]);
-        }
+        $this->get('/')->assertSeeInOrder([
+            "Agama & Al-Qur'an", BelajarYukLinks::NGAJI, BelajarYukLinks::JADWAL_NGAJI,
+            'Akademik', BelajarYukLinks::AKADEMIK, BelajarYukLinks::JADWAL_AKADEMIK,
+        ]);
     }
 
     public function test_home_reflects_database_changes(): void

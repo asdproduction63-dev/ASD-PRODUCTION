@@ -125,8 +125,8 @@
                             @endif
                             <div class="mt-auto flex flex-wrap gap-3 pt-6">
                                 @if ($hasPage)
-                                    <a href="{{ route($path['key'] === 'online' ? 'courses.index' : 'courses.private') }}" class="btn-learn hover:bg-asd-ink! hover:text-white">
-                                        {{ $path['key'] === 'online' ? 'Lihat daftar kelas' : 'Ajukan kelas private' }}
+                                    <a href="{{ $path['key'] === 'online' ? route('belajar-yuk').'#kelas' : App\Support\BelajarYukLinks::NGAJI }}" @if ($path['key'] === 'private') target="_blank" rel="noopener" @endif class="btn-learn hover:bg-asd-ink! hover:text-white">
+                                        {{ $path['key'] === 'online' ? 'Lihat kelas dan jadwal' : 'Ajukan kelas private' }}
                                     </a>
                                 @endif
                                 <a href="{{ $path['whatsapp_url'] }}" target="_blank" rel="noopener" class="{{ $hasPage ? 'btn-outline' : 'btn-primary' }}">

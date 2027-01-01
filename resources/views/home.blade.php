@@ -76,10 +76,14 @@
                 <a href="{{ route('belajar-yuk') }}" class="btn-dark">Lihat kelas</a>
             </div>
             <ul>
-                @foreach ($courses as $course)
+                @foreach ($learningSites as $site)
                     <li class="flex flex-wrap items-center justify-between gap-x-5 border-t border-asd-ink py-2.5 text-lg">
-                        <strong class="font-semibold">{{ $course['title'] }}</strong>
-                        <x-course-price :price="$course['price']" :ask="$course['ask']" />
+                        <strong class="font-semibold">{{ $site['title'] }}</strong>
+                        <span class="flex gap-x-5 text-base">
+                            @foreach (['Kelas' => $site['url'], 'Jadwal' => $site['schedule_url']] as $label => $url)
+                                <a href="{{ $url }}" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">{{ $label }}<span class="sr-only"> {{ $site['title'] }}</span></a>
+                            @endforeach
+                        </span>
                     </li>
                 @endforeach
             </ul>

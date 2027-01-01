@@ -26,6 +26,7 @@ class OfficialContactLinksTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        $this->withoutMiddleware(\App\Http\Middleware\RedirectToBelajarYukSites::class); // halaman kelas lama tetap diuji
         $this->seed(ServiceProjectSeeder::class);
     }
 

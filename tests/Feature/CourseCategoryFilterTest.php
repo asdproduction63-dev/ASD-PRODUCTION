@@ -13,6 +13,7 @@ class CourseCategoryFilterTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        $this->withoutMiddleware(\App\Http\Middleware\RedirectToBelajarYukSites::class); // halaman kelas lama tetap diuji
         $this->seed(ServiceProjectSeeder::class);
     }
 
@@ -82,7 +83,7 @@ class CourseCategoryFilterTest extends TestCase
 
     public function test_belajar_yuk_page_links_to_class_list_and_topbar_marks_it_active(): void
     {
-        $this->get('/layanan/belajar-yuk')->assertOk()->assertSee('href="'.route('courses.index').'"', false);
+        $this->get('/layanan/belajar-yuk')->assertOk()->assertSee('href="'.route('belajar-yuk').'#kelas"', false);
 
         $html = $this->get('/belajar-yuk/kelas')->getContent();
         $topbar = TopbarNavigationTest::topbarOf($html);

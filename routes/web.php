@@ -17,6 +17,7 @@ use App\Http\Controllers\PrivateClassController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Middleware\RedirectToBelajarYukSites;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -52,10 +53,11 @@ Route::middleware(['auth', 'student'])->group(function () {
         ->where(['slug' => '[a-z0-9-]+', 'material' => '[0-9]+'])
         ->middleware(['signed', 'throttle:30,1'])->name('participant.materials.file');
 });
-Route::get('/belajar-yuk/kelas', [CourseController::class, 'index'])->name('courses.index');
-Route::get('/belajar-yuk/kelas-private', [PrivateClassController::class, 'show'])->name('courses.private');
+// Halaman kelas dialihkan ke by-akademik dan by-agama; kelas dan jadwal asli ada di sana.
+Route::get('/belajar-yuk/kelas', [CourseController::class, 'index'])->middleware(RedirectToBelajarYukSites::class)->name('courses.index');
+Route::get('/belajar-yuk/kelas-private', [PrivateClassController::class, 'show'])->middleware(RedirectToBelajarYukSites::class)->name('courses.private');
 Route::post('/belajar-yuk/kelas-private', [PrivateClassController::class, 'store'])->middleware('throttle:5,1')->name('courses.private.store');
-Route::get('/belajar-yuk/kelas/{slug}', [CourseController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('courses.show');
+Route::get('/belajar-yuk/kelas/{slug}', [CourseController::class, 'show'])->middleware(RedirectToBelajarYukSites::class)->where('slug', '[a-z0-9-]+')->name('courses.show');
 Route::post('/belajar-yuk/kelas/{slug}/daftar', [CourseController::class, 'register'])
     ->where('slug', '[a-z0-9-]+')->middleware('throttle:5,1')->name('courses.register');
 

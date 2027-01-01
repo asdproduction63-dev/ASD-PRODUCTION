@@ -14,6 +14,19 @@ class BelajarYukLinks
     /** Kelas agama: kelas private dan program mengaji, tahsin, tahfidz. */
     public const NGAJI = 'https://by-agama.asdcorp.id/';
 
+    public const JADWAL_AKADEMIK = self::AKADEMIK.'#katalog';
+
+    public const JADWAL_NGAJI = self::NGAJI.'jadwal';
+
+    /** Kedua situs untuk ditampilkan: nama, penjelasan, tautan kelas dan jadwal. */
+    public static function sites(): array
+    {
+        return [
+            ['title' => "Agama & Al-Qur'an", 'text' => 'Mengaji, tahsin, tajwid, tahfidz, dan ilmu agama. Belajar online atau guru datang ke rumah.', 'url' => self::NGAJI, 'schedule_url' => self::JADWAL_NGAJI],
+            ['title' => 'Akademik', 'text' => 'Pelajaran sekolah untuk SD, SMP, dan SMA. Belajar online dalam kelompok.', 'url' => self::AKADEMIK, 'schedule_url' => self::JADWAL_AKADEMIK],
+        ];
+    }
+
     /** Kategori kelas (kunci MockCourses::CATEGORIES) → situs tujuannya. */
     public static function forCategory(string $category): string
     {

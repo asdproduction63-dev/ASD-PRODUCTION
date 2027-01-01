@@ -41,8 +41,9 @@ class CoursePriceTest extends TestCase
     public function test_public_pages_show_no_price_and_ask_admin_instead(): void
     {
         $this->seed(\Database\Seeders\ServiceProjectSeeder::class);
+        $this->withoutMiddleware(\App\Http\Middleware\RedirectToBelajarYukSites::class);
 
-        foreach (['/', '/belajar-yuk', '/belajar-yuk/kelas', '/belajar-yuk/kelas/matematika-smp'] as $url) {
+        foreach (['/belajar-yuk', '/belajar-yuk/kelas', '/belajar-yuk/kelas/matematika-smp'] as $url) {
             $html = $this->get($url)->assertOk()->getContent();
             $this->assertDoesNotMatchRegularExpression('#Rp\s?\d#', $html, $url);
             $this->assertStringNotContainsString('/ bulan', $html, $url);

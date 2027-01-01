@@ -19,22 +19,20 @@ class BelajarYukPageTest extends TestCase
         $this->seed(ServiceProjectSeeder::class);
     }
 
-    public function test_home_shows_both_paths_class_list_process_and_faq(): void
+    public function test_home_shows_both_sites_process_and_faq(): void
     {
         $html = $this->get('/belajar-yuk')
             ->assertOk()
             ->assertSee('<title>Belajar Yuk!! | Kelas Mengaji &amp; Akademik | ASD Production</title>', false)
-            ->assertSeeInOrder(['Kelas online', 'Lihat 8 kelas', 'Guru ke rumah', 'Ajukan kelas private'])
-            ->assertSeeInOrder(['Pilih kelas', "Agama & Al-Qur'an", 'Mengaji Iqro untuk Anak', 'Akademik', 'Matematika SMP'])
+            ->assertSeeInOrder(['Pilih kelas', "Agama & Al-Qur'an", 'Lihat kelas', 'Lihat jadwal', 'Akademik', 'Lihat kelas', 'Lihat jadwal'])
             ->assertSee('Cara mulai belajar')
             ->assertSee('Wilayah mana saja yang bisa didatangi guru?') // FAQ dari konten layanan di database
             ->getContent();
 
-        // Semua kelas dari data situs tampil; harganya ditanyakan ke admin
-        $this->assertSame(count(MockCourses::all()), substr_count($html, '<article class="border-b'));
+        // Jadwal dan kelas contoh tidak ditampilkan lagi; yang asli ada di kedua situs
+        $this->assertDoesNotMatchRegularExpression('/\d{2}\.\d{2} WIB/', $html);
         foreach (MockCourses::all() as $course) {
-            $this->assertStringContainsString(e(MockCourses::askLinks($course['title'])['whatsapp']), $html);
-            $this->assertStringContainsString(e(MockCourses::askLinks($course['title'])['email']), $html);
+            $this->assertStringNotContainsString(e($course['title']), $html);
         }
     }
 
@@ -53,16 +51,10 @@ class BelajarYukPageTest extends TestCase
         $this->assertSame('https://by-agama.asdcorp.id/', BelajarYukLinks::NGAJI);
         $this->assertStringNotContainsString('vercel.app', $main);
 
-        // Akademik: masuk, kelas online, kategori dan tiap kelasnya. Ngaji: kelas private, kategori agama.
-        $akademik = 'href="'.BelajarYukLinks::AKADEMIK.'" target="_blank" rel="noopener"';
-        $ngaji = 'href="'.BelajarYukLinks::NGAJI.'" target="_blank" rel="noopener"';
-        $this->assertGreaterThanOrEqual(4, substr_count($main, $akademik));
-        $this->assertGreaterThanOrEqual(2, substr_count($main, $ngaji));
-        $this->assertSame(
-            substr_count($main, '<a '),
-            substr_count($main, $akademik) + substr_count($main, $ngaji) + substr_count($main, 'href="#kelas"')
-                + 2 * count(MockCourses::all()), // tanya harga: WhatsApp dan email
-        );
+        foreach ([BelajarYukLinks::AKADEMIK, BelajarYukLinks::NGAJI, BelajarYukLinks::JADWAL_AKADEMIK, BelajarYukLinks::JADWAL_NGAJI] as $url) {
+            $this->assertStringContainsString('href="'.$url.'" target="_blank" rel="noopener"', $main);
+        }
+        $this->assertSame('https://by-agama.asdcorp.id/jadwal', BelajarYukLinks::JADWAL_NGAJI);
     }
 
     public function test_page_still_works_when_service_is_inactive(): void
@@ -82,8 +74,15 @@ class BelajarYukPageTest extends TestCase
         $this->assertStringContainsString('href="'.route('belajar-yuk').'"', $topbar);
         $this->assertMatchesRegularExpression('#aria-current="page"[\s\S]*?Belajar Yuk!!</span>#', $topbar);
 
-        foreach (['/belajar-yuk/kelas', '/belajar-yuk/kelas/iqro-anak', '/belajar-yuk/kelas-private'] as $url) {
-            $this->get($url)->assertOk()->assertSee('href="'.route('belajar-yuk').'"', false);
-        }
+    }
+
+    public function test_old_class_pages_redirect_to_the_sites(): void
+    {
+        $this->get('/belajar-yuk/kelas')->assertRedirect(route('belajar-yuk').'#kelas');
+        $this->get('/belajar-yuk/kelas?kategori=akademik')->assertRedirect(BelajarYukLinks::AKADEMIK);
+        $this->get('/belajar-yuk/kelas/matematika-smp')->assertRedirect(BelajarYukLinks::AKADEMIK);
+        $this->get('/belajar-yuk/kelas/iqro-anak')->assertRedirect(BelajarYukLinks::NGAJI);
+        $this->get('/belajar-yuk/kelas-private')->assertRedirect(BelajarYukLinks::NGAJI);
+        $this->get('/belajar-yuk/kelas/tidak-ada')->assertNotFound();
     }
 }
