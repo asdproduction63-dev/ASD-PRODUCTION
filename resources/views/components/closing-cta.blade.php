@@ -1,6 +1,6 @@
 {{-- Penutup halaman (DESIGN.md bagian 6): dua jalur, Studio dan Belajar Yuk!!. Dipasang oleh layouts.app.
      id="kontak" menjaga tautan lama /#kontak tetap berujung di ajakan menghubungi. --}}
-<section id="kontak" class="asd-section scroll-mt-16 bg-asd-ink text-white" aria-labelledby="penutup-judul" data-no-reveal>
+<section id="kontak" class="asd-section scroll-mt-14 bg-asd-ink text-white" aria-labelledby="penutup-judul" data-no-reveal>
     <div class="asd-container grid grid-cols-[repeat(auto-fit,minmax(min(400px,100%),1fr))] gap-x-16 gap-y-11">
         <h2 id="penutup-judul" class="asd-heading-closing">Ceritakan apa yang sedang Anda siapkan.</h2>
         <div class="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-7">

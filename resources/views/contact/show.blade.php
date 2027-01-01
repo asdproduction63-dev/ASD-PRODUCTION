@@ -44,7 +44,7 @@
         </div>
     </section>
 
-    <section id="lanjut" class="asd-section scroll-mt-16 bg-white text-asd-ink">
+    <section id="lanjut" class="asd-section scroll-mt-14 bg-white text-asd-ink">
         <div class="asd-container">
             <h2 class="asd-heading-section mb-10">Setelah Anda menghubungi</h2>
             <x-work-steps />

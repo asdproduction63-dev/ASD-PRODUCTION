@@ -9,7 +9,7 @@
         image="images/projects/fotografi-ai/wisuda-1.jpg" :notice="\App\Support\WorkHighlights::AI_SAMPLE" />
 
     {{-- SIAPA KAMI (teks dari pemilik brand) --}}
-    <section id="sosok" class="asd-section scroll-mt-16 bg-white text-asd-ink">
+    <section id="sosok" class="asd-section scroll-mt-14 bg-white text-asd-ink">
         <div class="asd-container grid grid-cols-[repeat(auto-fit,minmax(min(400px,100%),1fr))] items-center gap-x-[72px] gap-y-9">
             <div>
                 <h2 class="asd-heading-section">Siapa kami</h2>
@@ -31,7 +31,7 @@
     </section>
 
     {{-- TIGA NILAI --}}
-    <section id="nilai" class="asd-section scroll-mt-16 bg-asd-mist text-asd-ink">
+    <section id="nilai" class="asd-section scroll-mt-14 bg-asd-mist text-asd-ink">
         <div class="asd-container grid grid-cols-[repeat(auto-fit,minmax(min(400px,100%),1fr))] items-start gap-x-[72px] gap-y-9">
             <h2 class="asd-heading-section">Tiga kata yang menuntun cara kerja</h2>
             <div>
@@ -50,7 +50,7 @@
     </section>
 
     {{-- MAKNA LOGO --}}
-    <section id="logo" class="asd-section scroll-mt-16 bg-white text-asd-ink">
+    <section id="logo" class="asd-section scroll-mt-14 bg-white text-asd-ink">
         <div class="asd-container">
             <h2 class="asd-heading-section mb-10">Makna di balik logo</h2>
             <div class="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-8">
@@ -69,7 +69,7 @@
     </section>
 
     {{-- CARA KERJA --}}
-    <section id="cara" class="asd-section scroll-mt-16 bg-asd-mist text-asd-ink">
+    <section id="cara" class="asd-section scroll-mt-14 bg-asd-mist text-asd-ink">
         <div class="asd-container">
             <div class="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
                 <h2 class="asd-heading-section">Cara bekerja dengan Anda</h2>
@@ -81,7 +81,7 @@
 
     {{-- KARYA --}}
     @if (count($works))
-        <section id="karya" class="asd-section scroll-mt-16 bg-white text-asd-ink">
+        <section id="karya" class="asd-section scroll-mt-14 bg-white text-asd-ink">
             <div class="asd-container">
                 <div class="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
                     <h2 class="asd-heading-section">Karya yang sudah dibuat</h2>

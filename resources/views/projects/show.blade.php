@@ -51,7 +51,7 @@
     </section>
 
     {{-- LATAR BELAKANG + LINGKUP --}}
-    <section id="ringkasan" class="asd-section scroll-mt-16 bg-white text-asd-ink">
+    <section id="ringkasan" class="asd-section scroll-mt-14 bg-white text-asd-ink">
         <div @class(['asd-container grid items-start gap-x-[72px] gap-y-12', 'lg:grid-cols-2' => $story])>
             <div class="max-w-[740px]">
                 <h2 class="asd-heading-section">{{ $story ? 'Latar belakang' : 'Tentang karya' }}</h2>
@@ -79,7 +79,7 @@
 
     {{-- KEUNGGULAN --}}
     @if ($story)
-        <section id="fitur" class="asd-section scroll-mt-16 bg-asd-ink text-white">
+        <section id="fitur" class="asd-section scroll-mt-14 bg-asd-ink text-white">
             <div class="asd-container">
                 <h2 class="asd-heading-section mb-11">{{ $story['features_title'] }}</h2>
                 <div class="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-x-7 gap-y-9">
@@ -96,7 +96,7 @@
 
     {{-- ISI APLIKASI: rincian modul dari deskripsi karya --}}
     @if ($story && count($modules))
-        <section id="isi" class="asd-section scroll-mt-16 bg-white text-asd-ink">
+        <section id="isi" class="asd-section scroll-mt-14 bg-white text-asd-ink">
             <div class="asd-container">
                 <h2 class="asd-heading-section mb-10">Isi aplikasinya</h2>
                 @foreach ($modules as [$name, $text])
@@ -111,7 +111,7 @@
 
     {{-- GALERI --}}
     @if (count($gallery))
-        <section id="galeri" class="asd-section scroll-mt-16 bg-asd-mist text-asd-ink" data-no-reveal>
+        <section id="galeri" class="asd-section scroll-mt-14 bg-asd-mist text-asd-ink" data-no-reveal>
             @if ($isWebsite)
                 {{-- Digulir: judul dan daftar tampilan diam di kiri. Induknya tidak boleh overflow-hidden (sticky berhenti). --}}
                 <div class="asd-container flex flex-col gap-x-14 gap-y-9 lg:flex-row lg:items-start">
@@ -172,7 +172,7 @@
     @endif
 
     {{-- KARYA LAIN + SEBELUMNYA/BERIKUTNYA (dalam layanan yang sama) --}}
-    <section id="terkait" class="asd-section scroll-mt-16 bg-white text-asd-ink">
+    <section id="terkait" class="asd-section scroll-mt-14 bg-white text-asd-ink">
         <div class="asd-container">
             <div class="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
                 <h2 class="asd-heading-section">Karya lain di {{ $service['name'] }}</h2>

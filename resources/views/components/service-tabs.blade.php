@@ -5,7 +5,7 @@
     Di HP bilah bisa digeser; tab aktif otomatis digulir ke tengah.
 --}}
 @php($tab = 'inline-flex h-[52px] items-center border-b-2 text-base font-medium transition-colors focus-visible:-outline-offset-3')
-<nav aria-label="Navigasi layanan" {{ $attributes->merge(['class' => 'sticky top-16 z-30 border-b border-asd-line bg-white text-asd-ink']) }}>
+<nav aria-label="Navigasi layanan" {{ $attributes->merge(['class' => 'sticky top-14 z-30 border-b border-asd-line bg-white text-asd-ink']) }}>
     <ul class="asd-container flex gap-7 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         x-data x-init="const a = $el.querySelector('[aria-current=page]'); if (a) $el.scrollLeft = a.parentElement.offsetLeft - ($el.clientWidth - a.offsetWidth) / 2">
         <li class="shrink-0">

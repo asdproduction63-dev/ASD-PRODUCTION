@@ -9,7 +9,7 @@
     <section class="bg-white pt-12 pb-16 text-asd-ink">
         <div class="asd-container">
             @foreach ($products as $product)
-                <article id="{{ $product['slug'] }}" @class(['grid scroll-mt-16 items-center gap-x-[72px] gap-y-9 border-b border-asd-line py-14 last:border-0', $loop->even ? 'lg:grid-cols-[7fr_5fr]' : 'lg:grid-cols-[5fr_7fr]'])>
+                <article id="{{ $product['slug'] }}" @class(['grid scroll-mt-14 items-center gap-x-[72px] gap-y-9 border-b border-asd-line py-14 last:border-0', $loop->even ? 'lg:grid-cols-[7fr_5fr]' : 'lg:grid-cols-[5fr_7fr]'])>
                     <div @class(['flex flex-col items-start gap-3.5', 'lg:order-2' => $loop->even])>
                         <p class="text-[17px] font-semibold text-asd-red-dark">{{ $product['audience'] }}</p>
                         <h2 class="asd-heading-section">{{ $product['name'] }}</h2>
@@ -24,7 +24,7 @@
         </div>
     </section>
 
-    <section id="khusus" class="asd-section scroll-mt-16 bg-asd-mist text-asd-ink">
+    <section id="khusus" class="asd-section scroll-mt-14 bg-asd-mist text-asd-ink">
         <div class="asd-container grid grid-cols-[repeat(auto-fit,minmax(min(400px,100%),1fr))] items-start gap-x-[72px] gap-y-9">
             <div>
                 <h2 class="asd-heading-section">Belum ada yang cocok?</h2>

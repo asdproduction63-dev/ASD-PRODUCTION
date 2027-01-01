@@ -18,7 +18,7 @@
     </x-page-opener>
 
     {{-- DUA JALUR --}}
-    <section id="jalur" class="scroll-mt-16 bg-white py-[72px] text-asd-ink">
+    <section id="jalur" class="scroll-mt-14 bg-white py-[72px] text-asd-ink">
         <div class="asd-container grid grid-cols-[repeat(auto-fit,minmax(min(400px,100%),1fr))] gap-6">
             @foreach ([
                 ['Kelas online', 'Belajar berkelompok dengan jadwal tetap. Pilih kelas, lalu daftar.', $akademikUrl, 'Lihat '.$courseCount.' kelas'],
@@ -34,7 +34,7 @@
     </section>
 
     {{-- DAFTAR KELAS --}}
-    <section id="kelas" class="scroll-mt-16 bg-asd-mist py-[88px] text-asd-ink">
+    <section id="kelas" class="scroll-mt-14 bg-asd-mist py-[88px] text-asd-ink">
         <div class="asd-container flex flex-col gap-14">
             <h2 class="asd-heading-section">Pilih kelas</h2>
             @foreach ($categories as $category)
@@ -53,7 +53,7 @@
     </section>
 
     {{-- ALUR --}}
-    <section id="mulai" class="asd-section scroll-mt-16 bg-white text-asd-ink">
+    <section id="mulai" class="asd-section scroll-mt-14 bg-white text-asd-ink">
         <div class="asd-container">
             <h2 class="asd-heading-section mb-10">Cara mulai belajar</h2>
             <ol class="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-8">
@@ -68,7 +68,7 @@
     </section>
 
     {{-- BUKU NGAJI --}}
-    <section id="alat" class="asd-section scroll-mt-16 bg-asd-mist text-asd-ink">
+    <section id="alat" class="asd-section scroll-mt-14 bg-asd-mist text-asd-ink">
         <div class="asd-container grid grid-cols-[repeat(auto-fit,minmax(min(400px,100%),1fr))] items-center gap-x-[72px] gap-y-9">
             <x-protected-image class="aspect-[16/10] rounded-[4px] border border-asd-line [&_img]:object-left-top"
                 src="images/projects/buku-ngaji/rekap-pertemuan.jpg" alt="Rekap pertemuan Buku Ngaji Digital" />
@@ -81,7 +81,7 @@
     </section>
 
     {{-- TANYA JAWAB --}}
-    <section id="tanya" class="asd-section scroll-mt-16 bg-white text-asd-ink">
+    <section id="tanya" class="asd-section scroll-mt-14 bg-white text-asd-ink">
         <div @class(['asd-container grid items-start gap-x-[72px] gap-y-12', 'lg:grid-cols-[1.4fr_1fr]' => count($faqs)])>
             @if (count($faqs))
                 <div>

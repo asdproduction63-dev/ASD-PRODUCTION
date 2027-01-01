@@ -9,7 +9,7 @@
 
     @forelse ($services as $service)
         @php($image = \App\Support\ServiceImage::page($service['slug']))
-        <section id="{{ $service['slug'] }}" @class(['scroll-mt-16 py-[88px] text-asd-ink', $loop->odd ? 'bg-white' : 'bg-asd-mist'])>
+        <section id="{{ $service['slug'] }}" @class(['scroll-mt-14 py-[88px] text-asd-ink', $loop->odd ? 'bg-white' : 'bg-asd-mist'])>
             <div class="asd-container grid items-center gap-x-[72px] gap-y-10 lg:grid-cols-2">
                 <div @class(['lg:order-2' => $loop->even && $image])>
                     <h2 class="asd-heading-section">{{ $service['name'] }}</h2>
@@ -58,7 +58,7 @@
     </section>
 
     {{-- TANYA JAWAB --}}
-    <section id="tanya" class="asd-section scroll-mt-16 bg-white text-asd-ink">
+    <section id="tanya" class="asd-section scroll-mt-14 bg-white text-asd-ink">
         <div class="asd-container grid items-start gap-x-[72px] gap-y-9 lg:grid-cols-2">
             <h2 class="asd-heading-section">Pertanyaan seputar layanan</h2>
             <x-faq-list :items="$faqs" />

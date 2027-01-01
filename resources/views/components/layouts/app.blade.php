@@ -110,9 +110,9 @@
     {{-- Bilah progres gulir (di atas top bar) --}}
     <div class="scroll-progress pointer-events-none fixed inset-x-0 top-0 z-[60] h-0.5 bg-asd-red" aria-hidden="true"></div>
 
-    {{-- HEADER: bar kontak hitam (44px) ikut tergulir karena top negatif; bar menu (64px) tetap menempel
+    {{-- HEADER: bar kontak hitam (44px) ikut tergulir karena top negatif; bar menu (56px) tetap menempel
          dan berubah menjadi kaca buram setelah halaman digeser (.topbar-glass di app.css).
-         Tinggi 64px dipakai bilah sticky di halaman lain (top-16). --}}
+         Tinggi 56px dipakai bilah sticky di halaman lain (top-14). --}}
     <header id="topbar"
             x-data="{
                 open: false,
@@ -137,14 +137,14 @@
         </div>
 
         <div class="topbar-glass relative border-b" data-glass="false" :data-glass="scrolled && ! open ? 'true' : 'false'">
-            <div class="asd-container flex h-[63px] items-center gap-4">
-                <a href="{{ $home }}" @if (request()->routeIs('home')) aria-current="page" @endif class="flex min-h-11 shrink-0 items-center gap-3" aria-label="ASD Production, ke Beranda">
-                    <x-logo :size="44" />
-                    <span class="text-lg font-semibold whitespace-nowrap" aria-hidden="true">ASD Production</span>
+            <div class="asd-container flex h-[55px] items-center gap-4">
+                <a href="{{ $home }}" @if (request()->routeIs('home')) aria-current="page" @endif class="flex min-h-11 shrink-0 items-center gap-2.5" aria-label="ASD Production, ke Beranda">
+                    <x-logo :size="34" />
+                    <span class="text-base font-semibold whitespace-nowrap" aria-hidden="true">ASD Production</span>
                 </a>
 
                 <button type="button" @click="open = ! open" :aria-expanded="open ? 'true' : 'false'" aria-controls="menu-utama"
-                        class="ml-auto inline-flex min-h-11 items-center rounded-[2px] border border-[#8b8e97] px-4 text-base font-semibold hover:border-white min-[1001px]:hidden">
+                        class="ml-auto inline-flex min-h-11 items-center rounded-[2px] border border-[#8b8e97] px-3.5 text-[15px] font-semibold hover:border-white min-[1001px]:hidden">
                     <span x-text="open ? 'Tutup' : 'Menu'">Menu</span>
                 </button>
 
@@ -155,7 +155,7 @@
 
                 <div id="menu-utama" data-open="false" :data-open="open ? 'true' : 'false'"
                      x-effect="$el.inert = !desktop && !open"
-                     class="max-[1001px]:invisible max-[1001px]:absolute max-[1001px]:inset-x-0 max-[1001px]:top-full max-[1001px]:max-h-[calc(100dvh-108px)] max-[1001px]:overflow-y-auto max-[1001px]:border-b max-[1001px]:border-asd-line-dark max-[1001px]:bg-asd-ink max-[1001px]:px-[clamp(20px,5vw,64px)] max-[1001px]:pt-2 max-[1001px]:pb-6 max-[1001px]:data-[open=true]:visible min-[1001px]:ml-auto min-[1001px]:flex min-[1001px]:items-center min-[1001px]:gap-7">
+                     class="max-[1001px]:invisible max-[1001px]:absolute max-[1001px]:inset-x-0 max-[1001px]:top-full max-[1001px]:max-h-[calc(100dvh-100px)] max-[1001px]:overflow-y-auto max-[1001px]:border-b max-[1001px]:border-asd-line-dark max-[1001px]:bg-asd-ink max-[1001px]:px-[clamp(20px,5vw,64px)] max-[1001px]:pt-2 max-[1001px]:pb-6 max-[1001px]:data-[open=true]:visible min-[1001px]:ml-auto min-[1001px]:flex min-[1001px]:items-center min-[1001px]:gap-7">
                     <nav aria-label="Navigasi utama">
                         <ul class="flex flex-col min-[1001px]:flex-row min-[1001px]:items-center min-[1001px]:gap-6">
                             @foreach ($nav as $item)
@@ -163,7 +163,7 @@
                                 <li @class(['max-[1001px]:border-b max-[1001px]:border-asd-line-dark', 'min-[1001px]:hidden' => $item['route'] === 'contact'])>
                                     <a href="{{ route($item['route']) }}" @click="open = false"
                                        @if ($item['active']) aria-current="page" @endif
-                                       class="group flex min-h-11 items-center text-base font-medium whitespace-nowrap max-[1001px]:min-h-[52px]">
+                                       class="group flex min-h-11 items-center text-base font-medium whitespace-nowrap max-[1001px]:min-h-[52px] min-[1001px]:text-[15px]">
                                         <span @class(['border-b-2 py-1', 'border-asd-red' => $item['active'], 'border-transparent group-hover:border-[#8b8e97]' => ! $item['active']])>{{ $item['label'] }}</span>
                                     </a>
                                 </li>
@@ -171,8 +171,9 @@
                         </ul>
                     </nav>
 
+                    {{-- Di laptop tombol terlihat 36px, area kliknya tetap 44px (after) --}}
                     <a href="{{ route('contact') }}#kontak" @click="open = false"
-                       class="btn-primary whitespace-nowrap max-[1001px]:mt-6 max-[1001px]:w-full min-[1001px]:min-h-11 min-[1001px]:px-5 min-[1001px]:py-2.5">Mulai Proyek</a>
+                       class="btn-primary whitespace-nowrap max-[1001px]:mt-6 max-[1001px]:w-full min-[1001px]:relative min-[1001px]:min-h-9 min-[1001px]:px-4 min-[1001px]:py-1.5 min-[1001px]:text-[15px] min-[1001px]:after:absolute min-[1001px]:after:-inset-y-1 min-[1001px]:after:inset-x-0 min-[1001px]:after:content-['']">Mulai Proyek</a>
                 </div>
             </div>
         </div>

@@ -23,7 +23,7 @@
 
     {{-- Layanan dan karya hanya tampil bila sudah ada data (php artisan db:seed) --}}
     @if (count($services))
-        <section id="layanan" class="asd-section scroll-mt-16 bg-white text-asd-ink">
+        <section id="layanan" class="asd-section scroll-mt-14 bg-white text-asd-ink">
             <div class="asd-container">
                 <div class="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
                     <h2 class="asd-heading-section">{{ count($services) === 4 ? 'Empat bidang layanan' : 'Bidang layanan' }}</h2>
@@ -39,7 +39,7 @@
     @endif
 
     @if (count($works))
-        <section id="karya" class="asd-section scroll-mt-16 bg-asd-mist text-asd-ink">
+        <section id="karya" class="asd-section scroll-mt-14 bg-asd-mist text-asd-ink">
             <div class="asd-container">
                 <div class="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
                     <h2 class="asd-heading-section">Karya terpilih</h2>
@@ -55,7 +55,7 @@
     @endif
 
     {{-- PRODUK --}}
-    <section id="produk" class="asd-section scroll-mt-16 bg-white text-asd-ink">
+    <section id="produk" class="asd-section scroll-mt-14 bg-white text-asd-ink">
         <div class="asd-container grid grid-cols-[repeat(auto-fit,minmax(min(400px,100%),1fr))] items-center gap-x-[72px] gap-y-9">
             <div>
                 <h2 class="asd-heading-section">Aplikasi yang siap dipakai lembaga Anda</h2>
@@ -87,7 +87,7 @@
     </section>
 
     {{-- CARA MULAI --}}
-    <section id="cara" class="asd-section scroll-mt-16 bg-white text-asd-ink">
+    <section id="cara" class="asd-section scroll-mt-14 bg-white text-asd-ink">
         <div class="asd-container">
             <h2 class="asd-heading-section mb-10">Mulai dengan tiga langkah</h2>
             <x-work-steps />

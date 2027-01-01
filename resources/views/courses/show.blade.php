@@ -51,7 +51,7 @@
     </section>
 
     {{-- PENDAFTARAN --}}
-    <section id="daftar" class="asd-section scroll-mt-16 bg-asd-mist text-asd-ink" data-no-reveal>
+    <section id="daftar" class="asd-section scroll-mt-14 bg-asd-mist text-asd-ink" data-no-reveal>
         <div class="asd-container grid items-start gap-x-16 gap-y-12 lg:grid-cols-[1fr_2fr]">
             <div class="lg:sticky lg:top-24">
                 <h2 class="asd-heading-section">Daftar kelas ini</h2>
