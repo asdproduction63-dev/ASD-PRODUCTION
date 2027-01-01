@@ -23,7 +23,7 @@ class CourseDetailTest extends TestCase
             ->assertSee('<title>Matematika SMP | Kelas Belajar Yuk!! | ASD Production</title>', false)
             ->assertSee('Pendampingan materi aljabar, geometri, dan persiapan ujian sekolah.')
             ->assertSeeInOrder(['Aljabar dan persamaan linear', 'Geometri dan bangun ruang', 'Statistika dasar', 'Pembahasan soal ujian'])
-            ->assertSeeInOrder(['Rp150.000', 'Jenjang', 'SMP', 'Jadwal', 'Selasa &amp; Jumat, 18.30 WIB', 'Durasi sesi', '90 menit'], false)
+            ->assertSeeInOrder(['Biaya ditanyakan ke admin', 'Jenjang', 'SMP', 'Jadwal', 'Selasa &amp; Jumat, 18.30 WIB', 'Durasi sesi', '90 menit', 'Tanya harga lewat WhatsApp', 'Tanya harga lewat email'], false)
             ->assertSee(rawurlencode('ingin mendaftar kelas "Matematika SMP"'), false)
             ->assertSee('href="'.route('courses.index', ['kategori' => 'akademik']).'"', false);
     }

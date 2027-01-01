@@ -34,7 +34,8 @@ class HomeController extends Controller
                 ->filter()
                 ->map(fn (array $course) => [
                     'title' => $course['title'],
-                    'price_label' => MockCourses::rupiah($course['price']).' / bulan',
+                    'price' => $course['price'],
+                    'ask' => MockCourses::askLinks($course['title']),
                 ])->all(),
         ]);
     }

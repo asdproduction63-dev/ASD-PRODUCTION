@@ -34,7 +34,7 @@ class CourseCategoryFilterTest extends TestCase
             ->getContent();
 
         $this->assertCount(8, $this->visibleTitles($html));
-        $this->assertStringContainsString('Rp150.000', $html);
+        $this->assertSame(8, substr_count($html, 'Tanya harga:'));
         $this->assertStringContainsString('Senin &amp; Rabu, 16.00 WIB', $html);
     }
 

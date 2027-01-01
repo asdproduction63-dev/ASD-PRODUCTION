@@ -77,9 +77,9 @@
             </div>
             <ul>
                 @foreach ($courses as $course)
-                    <li class="flex flex-wrap justify-between gap-x-5 gap-y-1 border-t border-asd-ink py-4 text-lg">
+                    <li class="flex flex-wrap items-center justify-between gap-x-5 border-t border-asd-ink py-2.5 text-lg">
                         <strong class="font-semibold">{{ $course['title'] }}</strong>
-                        <span>{{ $course['price_label'] }}</span>
+                        <x-course-price :price="$course['price']" :ask="$course['ask']" />
                     </li>
                 @endforeach
             </ul>

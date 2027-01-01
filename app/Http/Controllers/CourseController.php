@@ -98,10 +98,6 @@ class CourseController extends Controller
             'related' => array_map(fn ($c) => MockCourses::present($c), array_slice($others, 0, 3)),
             'categoryUrl' => route('courses.index', ['kategori' => $course['category_slug']]),
             'privateUrl' => route('courses.private'),
-            'askUrl' => MockData::whatsappUrl(
-                MockData::brand()['whatsapp'],
-                "Halo Kak Alif, saya ingin bertanya tentang kelas \"{$course['title']}\" Belajar Yuk!!.",
-            ),
         ]);
     }
 }

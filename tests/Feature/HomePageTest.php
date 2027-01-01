@@ -68,11 +68,12 @@ class HomePageTest extends TestCase
         $this->get('/')->assertSee(WorkHighlights::DESIGN_SAMPLE)->assertSee(WorkHighlights::AI_SAMPLE);
     }
 
-    public function test_course_prices_come_from_course_data(): void
+    public function test_course_prices_are_asked_to_admin(): void
     {
         foreach (['iqro-anak', 'matematika-sd', 'tahsin-dewasa'] as $slug) {
             $course = MockCourses::find($slug);
-            $this->get('/')->assertSeeInOrder([$course['title'], MockCourses::rupiah($course['price']).' / bulan']);
+            $ask = MockCourses::askLinks($course['title']);
+            $this->get('/')->assertSeeInOrder([$course['title'], 'Tanya harga:', $ask['whatsapp'], $ask['email']]);
         }
     }
 

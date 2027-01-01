@@ -9,7 +9,7 @@
                 <p class="max-w-[36em] pt-1.5 text-[17px] leading-[1.55]">{{ $course['description'] }}</p>
             @endif
         </div>
-        <x-course-price :price="$course['price']" class="flex-[1_1_150px]" />
+        <x-course-price :price="$course['price']" :ask="$course['ask']" class="flex-[1_1_260px]" />
         <div class="flex flex-wrap items-center gap-x-6">{{ $slot }}</div>
     </div>
 </article>

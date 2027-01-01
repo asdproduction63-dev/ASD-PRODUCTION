@@ -30,10 +30,11 @@ class BelajarYukPageTest extends TestCase
             ->assertSee('Wilayah mana saja yang bisa didatangi guru?') // FAQ dari konten layanan di database
             ->getContent();
 
-        // Semua kelas dari data situs tampil, dengan harganya
+        // Semua kelas dari data situs tampil; harganya ditanyakan ke admin
         $this->assertSame(count(MockCourses::all()), substr_count($html, '<article class="border-b'));
         foreach (MockCourses::all() as $course) {
-            $this->assertStringContainsString(MockCourses::rupiah($course['price']), $html);
+            $this->assertStringContainsString(e(MockCourses::askLinks($course['title'])['whatsapp']), $html);
+            $this->assertStringContainsString(e(MockCourses::askLinks($course['title'])['email']), $html);
         }
     }
 
@@ -55,7 +56,8 @@ class BelajarYukPageTest extends TestCase
         $this->assertGreaterThanOrEqual(2, substr_count($main, $ngaji));
         $this->assertSame(
             substr_count($main, '<a '),
-            substr_count($main, $akademik) + substr_count($main, $ngaji) + substr_count($main, 'href="#kelas"'),
+            substr_count($main, $akademik) + substr_count($main, $ngaji) + substr_count($main, 'href="#kelas"')
+                + 2 * count(MockCourses::all()), // tanya harga: WhatsApp dan email
         );
     }
 

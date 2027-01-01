@@ -40,7 +40,8 @@
                     </dl>
                     <div class="mt-6 flex flex-col gap-3">
                         <a href="#daftar" class="btn-primary">Daftar kelas ini</a>
-                        <a href="{{ $askUrl }}" target="_blank" rel="noopener" class="btn-outline"><x-icon name="chat" class="size-5" /> Tanya dulu</a>
+                        <a href="{{ $course['ask']['whatsapp'] }}" target="_blank" rel="noopener" class="btn-outline"><x-icon name="chat" class="size-5" /> Tanya harga lewat WhatsApp</a>
+                        <a href="{{ $course['ask']['email'] }}" class="btn-outline"><x-icon name="mail" class="size-5" /> Tanya harga lewat email</a>
                         <a href="{{ $course['whatsapp_url'] }}" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center justify-center text-center text-base font-semibold text-asd-red-dark underline-offset-4 hover:underline">Atau langsung daftar lewat WhatsApp</a>
                     </div>
                 </div>

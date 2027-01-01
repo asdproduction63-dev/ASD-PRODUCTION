@@ -38,13 +38,16 @@ class CoursePriceTest extends TestCase
         $this->assertStringNotContainsString('/ bulan', $unknown);
     }
 
-    public function test_class_pages_use_the_price_component_everywhere(): void
+    public function test_public_pages_show_no_price_and_ask_admin_instead(): void
     {
         $this->seed(\Database\Seeders\ServiceProjectSeeder::class);
 
-        foreach (['/belajar-yuk/kelas', '/belajar-yuk/kelas/matematika-smp', '/belajar-yuk'] as $url) {
+        foreach (['/', '/belajar-yuk', '/belajar-yuk/kelas', '/belajar-yuk/kelas/matematika-smp'] as $url) {
             $html = $this->get($url)->assertOk()->getContent();
-            $this->assertMatchesRegularExpression('#Rp\d{1,3}(\.\d{3})+</span>\s*<span class="text-base font-normal whitespace-nowrap text-asd-muted">/ bulan</span>#', $html, $url);
+            $this->assertDoesNotMatchRegularExpression('#Rp\s?\d#', $html, $url);
+            $this->assertStringNotContainsString('/ bulan', $html, $url);
+            $this->assertStringContainsString('https://wa.me/6287716873163?text='.rawurlencode('Halo Kak Alif, saya ingin menanyakan harga kelas'), $html, $url);
+            $this->assertStringContainsString('mailto:asdproduction63@gmail.com?subject='.rawurlencode('Tanya harga kelas'), $html, $url);
         }
     }
 }
