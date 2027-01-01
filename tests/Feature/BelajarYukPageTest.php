@@ -49,6 +49,10 @@ class BelajarYukPageTest extends TestCase
         }
         $this->assertDoesNotMatchRegularExpression('#href="'.preg_quote(url('/belajar-yuk/kelas'), '#').'#', $main);
 
+        $this->assertSame('https://by-akademik.asdcorp.id/', BelajarYukLinks::AKADEMIK);
+        $this->assertSame('https://by-agama.asdcorp.id/', BelajarYukLinks::NGAJI);
+        $this->assertStringNotContainsString('vercel.app', $main);
+
         // Akademik: masuk, kelas online, kategori dan tiap kelasnya. Ngaji: kelas private, kategori agama.
         $akademik = 'href="'.BelajarYukLinks::AKADEMIK.'" target="_blank" rel="noopener"';
         $ngaji = 'href="'.BelajarYukLinks::NGAJI.'" target="_blank" rel="noopener"';

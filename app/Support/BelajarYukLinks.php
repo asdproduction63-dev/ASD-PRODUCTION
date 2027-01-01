@@ -9,10 +9,10 @@ namespace App\Support;
 class BelajarYukLinks
 {
     /** Kelas online SD, SMP, SMA: katalog, pendaftaran, pembayaran, Kelas Saya. */
-    public const AKADEMIK = 'https://belajaryukakademik.vercel.app/';
+    public const AKADEMIK = 'https://by-akademik.asdcorp.id/';
 
-    /** Buku ngaji digital: kelas private dan program mengaji, tahsin, tahfidz. */
-    public const NGAJI = 'https://belajaryuk-kdba.vercel.app/';
+    /** Kelas agama: kelas private dan program mengaji, tahsin, tahfidz. */
+    public const NGAJI = 'https://by-agama.asdcorp.id/';
 
     /** Kategori kelas (kunci MockCourses::CATEGORIES) → situs tujuannya. */
     public static function forCategory(string $category): string
