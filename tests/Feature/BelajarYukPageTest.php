@@ -34,6 +34,11 @@ class BelajarYukPageTest extends TestCase
             $this->assertStringContainsString("images/brand/belajaryuk-{$site}.png", $html);
         }
 
+        $this->assertSame(8, substr_count($html, 'class="learn-float'));
+        foreach (['agama-ikon', 'akademik-ikon', 'akademik-terang'] as $logo) {
+            $this->assertFileExists(public_path("images/brand/belajaryuk-{$logo}.webp"));
+        }
+
         // Jadwal dan kelas contoh tidak ditampilkan lagi; yang asli ada di kedua situs
         $this->assertDoesNotMatchRegularExpression('/\d{2}\.\d{2} WIB/', $html);
         foreach (MockCourses::all() as $course) {

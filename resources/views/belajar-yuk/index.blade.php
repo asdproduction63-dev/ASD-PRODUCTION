@@ -18,10 +18,27 @@
     </x-page-opener>
 
     {{-- DUA SITUS: kelas, jadwal, dan pendaftaran ada di situs masing-masing --}}
-    <section id="kelas" class="asd-section scroll-mt-14 bg-asd-mist text-asd-ink">
+    <section id="kelas" class="learn-sky relative isolate scroll-mt-14 overflow-hidden py-24 text-asd-ink sm:pb-40">
+        {{-- Logo kedua situs mengambang di latar (hiasan; diam bila pengguna mengurangi gerak) --}}
+        <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+            @foreach ([
+                // [gambar, lebar asli, tinggi asli, posisi & ukuran, kemiringan, durasi, jeda]
+                ['belajaryuk-agama-ikon.webp', 224, 224, 'top-[2%] right-[6%] w-14 min-[1001px]:top-[9%] min-[1001px]:right-[9%] min-[1001px]:w-28', '10deg', '7s', '0s'],
+                ['belajaryuk-akademik-ikon.webp', 224, 224, 'hidden min-[1280px]:block top-[16%] right-[27%] w-20', '-12deg', '8s', '-3s'],
+                ['belajaryuk-akademik-terang.webp', 480, 131, 'hidden min-[1001px]:block top-[6%] left-[38%] w-52', '-8deg', '9s', '-5s'],
+                ['belajaryuk-akademik-ikon.webp', 224, 224, 'hidden min-[1001px]:block top-[46%] -left-8 w-28', '-14deg', '8.5s', '-2s'],
+                ['belajaryuk-agama-ikon.webp', 224, 224, 'hidden min-[1001px]:block top-[58%] -right-9 w-32', '16deg', '7.5s', '-4s'],
+                ['belajaryuk-akademik-terang.webp', 480, 131, 'bottom-[1.2%] left-[6%] w-36 sm:bottom-[5%] sm:left-[12%] sm:w-60', '-6deg', '9s', '-1s'],
+                ['belajaryuk-agama-ikon.webp', 224, 224, 'hidden sm:block bottom-[4%] left-[47%] w-20', '8deg', '7s', '-6s'],
+                ['belajaryuk-akademik-ikon.webp', 224, 224, 'bottom-[1%] right-[26%] w-12 sm:bottom-[5%] sm:right-[16%] sm:w-24', '12deg', '8s', '-3.5s'],
+            ] as [$file, $w, $h, $place, $tilt, $duration, $delay])
+                <img src="{{ asset('images/brand/'.$file) }}" alt="" width="{{ $w }}" height="{{ $h }}" loading="lazy" decoding="async"
+                     class="learn-float absolute h-auto {{ $place }}" style="--tilt: {{ $tilt }}; --float-time: {{ $duration }}; --float-delay: {{ $delay }}">
+            @endforeach
+        </div>
         <div class="asd-container">
             <h2 class="asd-heading-section">Pilih kelas</h2>
-            <p class="max-w-[36em] pt-4 pb-10 text-lg leading-[1.6] text-asd-muted">Daftar kelas, jadwal terbaru, dan pendaftaran ada di situs masing-masing.</p>
+            <p class="max-w-[36em] pt-4 pb-10 text-lg leading-[1.6] text-asd-ink/80">Daftar kelas, jadwal terbaru, dan pendaftaran ada di situs masing-masing.</p>
             <div class="grid grid-cols-[repeat(auto-fit,minmax(min(400px,100%),1fr))] gap-6">
                 @foreach ($sites as $site)
                     <article class="relative isolate flex flex-col overflow-hidden rounded-[4px] p-[clamp(24px,3.5vw,44px)] text-white" style="background-color: {{ $site['color'] }}">

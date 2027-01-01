@@ -80,6 +80,27 @@
 }
 
 @layer components {
+    /* Latar "Pilih kelas": biru muda by-agama ke ungu muda by-akademik, dengan logo mengambang. */
+    .learn-sky {
+        background: linear-gradient(110deg, #d3ebfa, #dcd9fb 55%, #e6d5f7);
+    }
+
+    .learn-float {
+        opacity: 0.8;
+        rotate: var(--tilt);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .learn-float {
+            animation: learn-float var(--float-time) ease-in-out var(--float-delay) infinite alternate;
+        }
+    }
+
+    @keyframes learn-float {
+        from { transform: translateY(-12px) rotate(-3deg); }
+        to { transform: translateY(14px) rotate(4deg); }
+    }
+
     /* Header kaca: 70% hitam menjaga teks putih tetap terbaca di atas bagian yang putih.
        Tetap hitam penuh bila browser tidak mendukung blur atau pengguna mengurangi transparansi. */
     .topbar-glass {
