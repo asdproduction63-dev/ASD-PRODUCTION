@@ -73,6 +73,27 @@ class ServiceSeederTest extends TestCase
             ->assertDontSee('belajaryuk-kdba.vercel.app');
     }
 
+    public function test_migration_updates_service_texts_and_akademik_address_only(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $services = fn () => Service::orderBy('id')->get()->map->only(['slug', 'name', 'short_description', 'page_content'])->all();
+        $fresh = $services();
+        $akademik = Project::where('slug', 'belajaryuk-akademik')->firstOrFail();
+        $migration = require database_path('migrations/2027_01_01_090000_update_service_texts_and_akademik_url.php');
+
+        $migration->down(); // kembali ke teks lama
+        $this->assertStringContainsString('bersama kamu', json_encode($services()));
+        $this->assertSame('https://belajaryukakademik.vercel.app/', $akademik->fresh()->live_url);
+        Service::where('slug', 'fotografi')->update(['short_description' => 'Diubah admin']);
+
+        $migration->up();
+        $migration->up(); // aman diulang
+        $fresh = array_map(fn ($s) => $s['slug'] === 'fotografi' ? ['short_description' => 'Diubah admin'] + $s : $s, $fresh);
+        $this->assertEquals($fresh, $services());
+        $this->assertDoesNotMatchRegularExpression('/\bkamu\b|rumahmu|masukanmu|domainmu|pilihanmu|—/iu', json_encode($services(), JSON_UNESCAPED_UNICODE));
+        $this->assertSame('https://by-akademik.asdcorp.id/', $akademik->fresh()->live_url);
+    }
+
     public function test_migration_adds_system_erp_without_touching_other_works(): void
     {
         $migration = require database_path('migrations/2026_12_31_100000_add_system_erp_project.php');

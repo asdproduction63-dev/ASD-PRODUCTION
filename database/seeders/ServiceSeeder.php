@@ -41,7 +41,7 @@ class ServiceSeeder extends Seeder
             [
                 'slug' => 'belajar-yuk',
                 'name' => 'Belajar Yuk!!',
-                'short_description' => "Kelas agama & Al-Qur'an serta akademik — online atau guru datang ke rumah.",
+                'short_description' => "Kelas agama & Al-Qur'an serta akademik, online atau guru datang ke rumah.",
                 'description' => "Belajar Yuk!! adalah layanan belajar dari ASD Production dengan dua jalur. Kelas online/kelompok untuk materi agama & Al-Qur'an (mengaji, tahsin, hafalan) dan akademik (matematika, IPA, bahasa Inggris). Kelas private di mana guru datang langsung ke rumah siswa, dengan jadwal dan materi yang disepakati bersama.",
                 'highlights' => ['Tahsin & hafalan', 'Matematika, IPA, B. Inggris', 'Kelas private ke rumah'],
             ],

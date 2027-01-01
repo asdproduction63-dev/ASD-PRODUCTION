@@ -44,7 +44,7 @@ class ServiceProjectSeeder extends Seeder
             $p('pembuatan-website', 'Website Sekolah Tahfidz Cahaya', 'website-sekolah-tahfidz-cahaya', 2025, 'Profil sekolah dengan info pendaftaran dan galeri kegiatan.', 'Sekolah Tahfidz Cahaya'),
             $p('pembuatan-website', 'Landing Page Katering Bunda', 'landing-page-katering-bunda', 2024, 'Halaman menu dan pemesanan cepat lewat WhatsApp.', 'Katering Bunda'),
             $p('pembuatan-website', 'Portofolio Arsitek Rumah Tumbuh', 'portofolio-rumah-tumbuh', 2024, 'Portofolio proyek dengan galeri foto besar.', 'Studio Rumah Tumbuh'),
-            $p('pembuatan-website', 'Toko Online Kerajinan Rotan', 'toko-online-rotan', 2026, 'Masih dikerjakan — belum tampil ke publik.', status: Project::STATUS_DRAFT),
+            $p('pembuatan-website', 'Toko Online Kerajinan Rotan', 'toko-online-rotan', 2026, 'Masih dikerjakan, belum tampil ke publik.', status: Project::STATUS_DRAFT),
             $p('fotografi', 'Wisuda Angkatan 2025', 'wisuda-angkatan-2025', 2025, 'Dokumentasi acara dan sesi potret wisudawan.'),
             $p('fotografi', 'Katalog Produk Batik Lestari', 'katalog-batik-lestari', 2025, 'Foto produk studio untuk katalog daring.', 'Batik Lestari'),
             $p('fotografi', 'Potret Keluarga di Sore Hari', 'potret-keluarga-sore', 2024, 'Sesi foto keluarga outdoor dengan cahaya alami.'),

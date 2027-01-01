@@ -42,7 +42,7 @@ class ServicePageContent
                             ['label' => 'Mata pelajaran', 'items' => ["Agama & Al-Qur'an", 'Matematika', 'IPA', 'Bahasa Inggris']],
                         ],
                         'points' => ['Satu guru untuk satu siswa', 'Jadwal disepakati bersama', 'Pilih wilayah & mata pelajaran'],
-                        'note' => 'Jangkauan wilayah menyesuaikan ketersediaan guru — konfirmasi lewat WhatsApp.',
+                        'note' => 'Jangkauan wilayah menyesuaikan ketersediaan guru. Konfirmasi lewat WhatsApp.',
                         'whatsapp' => "Halo Kak Alif, saya ingin mengajukan kelas private Belajar Yuk!! ke rumah.\nNama siswa: \nJenjang: \nMata pelajaran: \nWilayah: \nPreferensi jadwal: ",
                     ],
                 ],
@@ -51,11 +51,11 @@ class ServicePageContent
                 'process' => [
                     ['title' => 'Pilih jalur', 'text' => 'Kelas online/kelompok, atau kelas private dengan guru datang ke rumah.'],
                     ['title' => 'Isi data', 'text' => 'Mata pelajaran, jenjang, wilayah, dan preferensi jadwal belajar.'],
-                    ['title' => 'Konfirmasi via WhatsApp', 'text' => 'Admin memastikan guru, jadwal, dan biaya bersama kamu.'],
+                    ['title' => 'Konfirmasi via WhatsApp', 'text' => 'Admin memastikan guru, jadwal, dan biaya bersama Anda.'],
                     ['title' => 'Mulai belajar', 'text' => 'Sesi berjalan; materi pendukung bisa dibuka lewat akun peserta.'],
                 ],
                 'faqs' => [
-                    ['q' => 'Wilayah mana saja yang bisa didatangi guru?', 'a' => 'Tanyakan lewat WhatsApp — jangkauan menyesuaikan ketersediaan guru di sekitar rumahmu.'],
+                    ['q' => 'Wilayah mana saja yang bisa didatangi guru?', 'a' => 'Tanyakan lewat WhatsApp. Jangkauan menyesuaikan ketersediaan guru di sekitar rumah Anda.'],
                     ['q' => 'Apakah ada kelas untuk dewasa?', 'a' => 'Ada. Kelas tahsin dan hafalan tersedia untuk remaja dan dewasa.'],
                 ],
             ],
@@ -64,10 +64,10 @@ class ServicePageContent
                 'deliverables' => ['File siap cetak (PDF) & siap unggah (PNG)', 'File vektor yang bisa diperbesar tanpa pecah', 'Panduan singkat pemakaian logo & warna'],
                 'audience' => ['UMKM yang baru membangun brand', 'Masjid, sekolah, dan komunitas', 'Usaha yang ingin rebranding', 'Pemilik akun media sosial bisnis'],
                 'process' => [
-                    ['title' => 'Brief', 'text' => 'Kita bahas karakter brand, target pelanggan, dan referensi yang kamu suka.'],
+                    ['title' => 'Brief', 'text' => 'Kita bahas karakter brand, target pelanggan, dan referensi yang Anda suka.'],
                     ['title' => 'Konsep', 'text' => 'Saya ajukan beberapa arah desain beserta alasannya.'],
-                    ['title' => 'Revisi', 'text' => 'Konsep terpilih disempurnakan sesuai masukanmu.'],
-                    ['title' => 'File final', 'text' => 'Kamu menerima file siap cetak dan siap unggah, lengkap dengan panduan pemakaian.'],
+                    ['title' => 'Revisi', 'text' => 'Konsep terpilih disempurnakan sesuai masukan Anda.'],
+                    ['title' => 'File final', 'text' => 'Anda menerima file siap cetak dan siap unggah, lengkap dengan panduan pemakaian.'],
                 ],
                 'faqs' => [
                     ['q' => 'Berapa kali revisi?', 'a' => 'Jumlah revisi disepakati di awal dan tertulis di penawaran.'],
@@ -80,9 +80,9 @@ class ServicePageContent
                 'audience' => ['Usaha yang butuh profil online', 'Sekolah dan lembaga', 'Profesional yang ingin portofolio', 'Kampanye promosi dengan landing page'],
                 'process' => [
                     ['title' => 'Kebutuhan', 'text' => 'Kita tentukan halaman, fitur, dan konten yang dibutuhkan.'],
-                    ['title' => 'Desain', 'text' => 'Tampilan dirancang dulu supaya kamu bisa melihat hasilnya sebelum dibangun.'],
+                    ['title' => 'Desain', 'text' => 'Tampilan dirancang dulu supaya Anda bisa melihat hasilnya sebelum dibangun.'],
                     ['title' => 'Pembangunan', 'text' => 'Website dibangun, diuji di HP dan desktop, lalu diisi konten.'],
-                    ['title' => 'Online', 'text' => 'Website dipasang di domainmu, plus panduan memperbarui konten sendiri.'],
+                    ['title' => 'Online', 'text' => 'Website dipasang di domain Anda, plus panduan memperbarui konten sendiri.'],
                 ],
                 'faqs' => [
                     ['q' => 'Apakah saya bisa mengubah isi website sendiri?', 'a' => 'Bisa. Website dilengkapi panel admin sederhana untuk memperbarui konten.'],
@@ -95,7 +95,7 @@ class ServicePageContent
                 'audience' => ['Toko online & katalog produk', 'Acara sekolah, kantor, dan keluarga', 'Sesi potret pribadi atau keluarga', 'Brand yang butuh konten foto rutin'],
                 'process' => [
                     ['title' => 'Rencana sesi', 'text' => 'Kita sepakati konsep, lokasi, waktu, dan daftar foto yang dibutuhkan.'],
-                    ['title' => 'Pemotretan', 'text' => 'Sesi foto di studio atau lokasi pilihanmu.'],
+                    ['title' => 'Pemotretan', 'text' => 'Sesi foto di studio atau lokasi pilihan Anda.'],
                     ['title' => 'Seleksi & edit', 'text' => 'Foto terbaik dipilih lalu diolah dengan karakter warna yang konsisten.'],
                     ['title' => 'Pengiriman', 'text' => 'Foto final dikirim lewat tautan unduhan dalam resolusi penuh.'],
                 ],

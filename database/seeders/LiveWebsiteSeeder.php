@@ -105,7 +105,7 @@ class LiveWebsiteSeeder extends Seeder
                 'slug' => 'belajaryuk-akademik',
                 'summary' => 'Kelas online SD, SMP, dan SMA lewat Zoom atau Google Meet, dengan pembayaran langsung di situs.',
                 'description' => "Katalog kelas online untuk SD, SMP, dan SMA, ditambah program Agama, Tahsin, dan Tahfidz. Harga kelas tercantum di depan, dan kelas terbuka otomatis setelah pembayaran lewat QRIS, virtual account, atau kartu.\n\nPeserta melihat jadwal, tautan pertemuan, dan rekaman kelas di halaman Kelas Saya.",
-                'live_url' => 'https://belajaryukakademik.vercel.app/',
+                'live_url' => 'https://by-akademik.asdcorp.id/',
                 'cover_image_path' => 'images/projects/belajaryuk-akademik/sampul.jpg',
                 'screens' => [
                     ['images/projects/belajaryuk-akademik/beranda.jpg', 'Beranda BelajarYuk!! Akademik: kelas SD, SMP, SMA dengan harga yang jelas dari awal'],
