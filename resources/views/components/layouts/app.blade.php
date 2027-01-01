@@ -110,11 +110,13 @@
     {{-- Bilah progres gulir (di atas top bar) --}}
     <div class="scroll-progress pointer-events-none fixed inset-x-0 top-0 z-[60] h-0.5 bg-asd-red" aria-hidden="true"></div>
 
-    {{-- HEADER: bar kontak hitam (44px) ikut tergulir karena top negatif; bar menu (64px) tetap menempel.
+    {{-- HEADER: bar kontak hitam (44px) ikut tergulir karena top negatif; bar menu (64px) tetap menempel
+         dan berubah menjadi kaca buram setelah halaman digeser (.topbar-glass di app.css).
          Tinggi 64px dipakai bilah sticky di halaman lain (top-16). --}}
     <header id="topbar"
             x-data="{
                 open: false,
+                scrolled: window.scrollY > 44,
                 desktop: window.matchMedia('(min-width: 1001px)').matches,
             }"
             x-init="
@@ -122,6 +124,7 @@
                 $watch('open', value => document.documentElement.classList.toggle('overflow-hidden', value));
             "
             @keydown.escape.window="open = false"
+            @scroll.window.passive="scrolled = window.scrollY > 44"
             class="sticky -top-11 z-50 font-sans text-white">
         <div class="bg-black text-sm text-asd-on-dark">
             <div class="asd-container flex h-11 items-center justify-between gap-6">
@@ -133,7 +136,7 @@
             </div>
         </div>
 
-        <div class="relative border-b border-asd-line-dark bg-asd-ink">
+        <div class="topbar-glass relative border-b" data-glass="false" :data-glass="scrolled && ! open ? 'true' : 'false'">
             <div class="asd-container flex h-[63px] items-center gap-4">
                 <a href="{{ $home }}" @if (request()->routeIs('home')) aria-current="page" @endif class="flex min-h-11 shrink-0 items-center gap-3" aria-label="ASD Production, ke Beranda">
                     <x-logo :size="44" />

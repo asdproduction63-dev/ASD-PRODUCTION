@@ -80,6 +80,26 @@
 }
 
 @layer components {
+    /* Header kaca: 70% hitam menjaga teks putih tetap terbaca di atas bagian yang putih.
+       Tetap hitam penuh bila browser tidak mendukung blur atau pengguna mengurangi transparansi. */
+    .topbar-glass {
+        border-color: var(--color-asd-line-dark);
+        background-color: var(--color-asd-ink);
+        transition: background-color 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
+    }
+
+    @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+        @media not (prefers-reduced-transparency: reduce) {
+            .topbar-glass[data-glass='true'] {
+                background-color: rgb(18 19 22 / 0.7);
+                border-color: rgb(255 255 255 / 0.18);
+                box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
+                -webkit-backdrop-filter: blur(16px) saturate(160%);
+                backdrop-filter: blur(16px) saturate(160%);
+            }
+        }
+    }
+
     /* ===== Tombol (DESIGN.md bagian 6) =====
        btn-primary = Utama, btn-learn = Belajar, btn-light = Terang, btn-dark = Gelap (di latar kuning),
        btn-ghost = Garis di hitam, btn-outline = Garis di putih. */

@@ -34,6 +34,8 @@ class TopbarNavigationTest extends TestCase
         $topbar = $this->topbar('/');
 
         $this->assertStringContainsString('class="sticky -top-11 z-50', $topbar);
+        $this->assertStringContainsString('@scroll.window.passive="scrolled = window.scrollY > 44"', $topbar);
+        $this->assertStringContainsString('topbar-glass', $topbar);
         $this->assertStringContainsString('aria-label="Navigasi utama"', $topbar);
         foreach (['Tentang', 'Layanan', 'Karya', 'Belajar Yuk!!', 'Kontak', 'Mulai Proyek'] as $label) {
             $this->assertStringContainsString($label, $topbar);
