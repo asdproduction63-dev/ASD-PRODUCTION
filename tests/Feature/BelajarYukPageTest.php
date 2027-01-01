@@ -29,6 +29,11 @@ class BelajarYukPageTest extends TestCase
             ->assertSee('Wilayah mana saja yang bisa didatangi guru?') // FAQ dari konten layanan di database
             ->getContent();
 
+        foreach (['agama', 'akademik'] as $site) {
+            $this->assertFileExists(public_path("images/brand/belajaryuk-{$site}.png"));
+            $this->assertStringContainsString("images/brand/belajaryuk-{$site}.png", $html);
+        }
+
         // Jadwal dan kelas contoh tidak ditampilkan lagi; yang asli ada di kedua situs
         $this->assertDoesNotMatchRegularExpression('/\d{2}\.\d{2} WIB/', $html);
         foreach (MockCourses::all() as $course) {

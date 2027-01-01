@@ -24,12 +24,17 @@
             <p class="max-w-[36em] pt-4 pb-10 text-lg leading-[1.6] text-asd-muted">Daftar kelas, jadwal terbaru, dan pendaftaran ada di situs masing-masing.</p>
             <div class="grid grid-cols-[repeat(auto-fit,minmax(min(400px,100%),1fr))] gap-6">
                 @foreach ($sites as $site)
-                    <article class="flex flex-col rounded-[4px] border border-asd-line bg-white p-[clamp(22px,3vw,32px)]">
+                    <article class="relative isolate flex flex-col overflow-hidden rounded-[4px] p-[clamp(24px,3.5vw,44px)] text-white" style="background-color: {{ $site['color'] }}">
+                        {{-- Logo situs yang sama, diperbesar dan samar, sebagai latar --}}
+                        <img src="{{ asset($site['logo']['src']) }}" alt="" width="{{ $site['logo']['width'] }}" height="{{ $site['logo']['height'] }}" loading="lazy" decoding="async"
+                             class="pointer-events-none absolute -right-[22%] -bottom-[6%] -z-10 w-[115%] max-w-none -rotate-12 opacity-10">
+                        <img src="{{ asset($site['logo']['src']) }}" alt="Logo Belajar Yuk!! {{ $site['title'] }}" width="{{ $site['logo']['width'] }}" height="{{ $site['logo']['height'] }}" loading="lazy" decoding="async"
+                             class="mb-7 h-[76px] w-[280px] max-w-full object-contain object-left">
                         <h3 class="asd-heading-card text-[30px]!">{{ $site['title'] }}</h3>
-                        <p class="pt-2.5 pb-6 text-lg leading-[1.6] text-asd-muted">{{ $site['text'] }}</p>
+                        <p class="pt-2.5 pb-7 text-lg leading-[1.6] text-white/90">{{ $site['text'] }}</p>
                         <div class="mt-auto flex flex-wrap gap-3">
-                            <a href="{{ $site['url'] }}" target="_blank" rel="noopener" class="btn-dark">Lihat kelas <span class="sr-only">{{ $site['title'] }}</span></a>
-                            <a href="{{ $site['schedule_url'] }}" target="_blank" rel="noopener" class="btn-outline">Lihat jadwal <span class="sr-only">{{ $site['title'] }}</span></a>
+                            <a href="{{ $site['url'] }}" target="_blank" rel="noopener" class="btn-light">Lihat kelas <span class="sr-only">{{ $site['title'] }}</span></a>
+                            <a href="{{ $site['schedule_url'] }}" target="_blank" rel="noopener" class="btn-ghost border-white/70!">Lihat jadwal <span class="sr-only">{{ $site['title'] }}</span></a>
                         </div>
                         <x-course-price :price="null" :ask="$site['ask']" class="pt-4" />
                     </article>

@@ -18,12 +18,14 @@ class BelajarYukLinks
 
     public const JADWAL_NGAJI = self::NGAJI.'jadwal';
 
-    /** Kedua situs untuk ditampilkan: nama, penjelasan, tautan kelas dan jadwal. */
+    /** Kedua situs untuk ditampilkan: nama, penjelasan, tautan kelas dan jadwal, serta logo dan warna latar resminya. */
     public static function sites(): array
     {
         return [
-            ['title' => "Agama & Al-Qur'an", 'text' => 'Mengaji, tahsin, tajwid, tahfidz, dan ilmu agama. Belajar online atau guru datang ke rumah.', 'url' => self::NGAJI, 'schedule_url' => self::JADWAL_NGAJI],
-            ['title' => 'Akademik', 'text' => 'Pelajaran sekolah untuk SD, SMP, dan SMA. Belajar online dalam kelompok.', 'url' => self::AKADEMIK, 'schedule_url' => self::JADWAL_AKADEMIK],
+            ['title' => "Agama & Al-Qur'an", 'text' => 'Mengaji, tahsin, tajwid, tahfidz, dan ilmu agama. Belajar online atau guru datang ke rumah.', 'url' => self::NGAJI, 'schedule_url' => self::JADWAL_NGAJI,
+                'color' => '#12234a', 'logo' => ['src' => 'images/brand/belajaryuk-agama.png', 'width' => 720, 'height' => 172]],
+            ['title' => 'Akademik', 'text' => 'Pelajaran sekolah untuk SD, SMP, dan SMA. Belajar online dalam kelompok.', 'url' => self::AKADEMIK, 'schedule_url' => self::JADWAL_AKADEMIK,
+                'color' => '#4338ca', 'logo' => ['src' => 'images/brand/belajaryuk-akademik.png', 'width' => 480, 'height' => 131]],
         ];
     }
 
