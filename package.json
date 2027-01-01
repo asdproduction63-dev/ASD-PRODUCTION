@@ -17,8 +17,6 @@
         "@laravel/multiplex": "^0.4.1"
     },
     "dependencies": {
-        "alpinejs": "^3.17.6",
-        "three": "^0.134.0",
-        "vanta": "^0.5.24"
+        "alpinejs": "^3.17.6"
     }
 }

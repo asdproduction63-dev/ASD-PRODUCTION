@@ -12,20 +12,20 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen font-sans">
-    <header class="glass-bar sticky top-0 z-40">
-        <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-            <a href="{{ route('admin.belajar-yuk') }}" class="flex items-center gap-2.5">
-                <x-logo :size="34" />
-                <span class="font-display text-xl tracking-wide text-brand-red">ASD Production</span>
-                <span class="rounded-full bg-white/10 px-2 py-0.5 text-xs font-semibold text-white">Admin</span>
+    <header class="sticky top-0 z-40 bg-asd-ink text-white">
+        <div class="asd-container flex h-16 items-center justify-between gap-4">
+            <a href="{{ route('admin.belajar-yuk') }}" class="flex min-h-11 items-center gap-3">
+                <x-logo :size="40" />
+                <span class="text-lg font-semibold max-sm:sr-only">ASD Production</span>
+                <span class="rounded-[2px] border border-[#8b8e97] px-2 py-0.5 text-[15px] font-semibold">Admin</span>
             </a>
-            <a href="{{ route('home') }}" class="text-sm font-semibold text-neutral-300 hover:text-brand-yellow">Lihat situs ↗</a>
-        </div>
-        <div class="border-t border-brand-yellow/30 bg-brand-yellow/10 px-4 py-2 text-center text-xs font-semibold text-yellow-100 sm:px-6" role="note">
-            Pratinjau admin · data tiruan · belum ada login. Halaman ini tidak tersedia di server produksi.
+            <a href="{{ route('home') }}" class="inline-flex min-h-11 items-center text-base font-medium underline-offset-4 hover:underline">Lihat situs</a>
         </div>
     </header>
-    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 md:py-10">
+    <p class="bg-asd-yellow px-5 py-2 text-center text-[15px] font-semibold text-asd-ink" role="note">
+        Pratinjau admin · data tiruan · belum ada login. Halaman ini tidak tersedia di server produksi.
+    </p>
+    <main class="asd-container py-10">
         {{ $slot }}
     </main>
 </body>

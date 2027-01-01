@@ -12,12 +12,6 @@ export default defineConfig({
                 bunny('Schibsted Grotesk', {
                     weights: [400, 500, 600, 700],
                 }),
-                bunny('Bebas Neue', {
-                    weights: [400],
-                }),
-                bunny('Inter', {
-                    weights: [400, 500, 600, 700],
-                }),
             ],
         }),
         tailwindcss(),

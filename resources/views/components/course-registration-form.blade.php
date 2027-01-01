@@ -14,7 +14,7 @@
 
 <div {{ $attributes->merge(['class' => 'rounded-[4px] border border-asd-line bg-white p-[clamp(22px,3vw,40px)] text-asd-ink']) }}>
     @if ($ready)
-        <x-form-success light :title="'Data '.$ready['name'].' siap'" :message="$ready['message'] ?? null" :reset-url="route('courses.show', $course['slug']).'#daftar'" reset-label="Daftarkan peserta lain">
+        <x-form-success :title="'Data '.$ready['name'].' siap'" :message="$ready['message'] ?? null" :reset-url="route('courses.show', $course['slug']).'#daftar'" reset-label="Daftarkan peserta lain">
             Langkah terakhir: kirim data pendaftaran kelas {{ $ready['course'] }} lewat WhatsApp atau email. Admin akan mengonfirmasi jadwal dan pembayaran.
             <x-slot:actions>
                 <a href="{{ $ready['whatsapp_url'] }}" target="_blank" rel="noopener" class="btn-primary">
@@ -32,7 +32,7 @@
             @csrf
             <p class="text-[15px] text-asd-muted">Kolom bertanda <span class="text-asd-red">*</span> wajib diisi.</p>
 
-            <x-form-alert light :fields="[
+            <x-form-alert :fields="[
                 'student_name' => ['id' => 'reg-student_name', 'label' => 'Nama peserta'],
                 'guardian_name' => ['id' => 'reg-guardian_name', 'label' => 'Nama orang tua/wali'],
                 'email' => ['id' => 'reg-email', 'label' => 'Email'],
@@ -99,7 +99,7 @@
                 <p id="reg-notes-error" class="mt-1.5 text-base text-asd-red-dark" x-text="errors.notes || ''" aria-live="polite">{{ $fieldErrors['notes'] ?? '' }}</p>
             </div>
 
-            <x-privacy-note light />
+            <x-privacy-note />
 
             <button type="submit" class="btn-primary w-full" :disabled="sending" :class="sending && 'opacity-70'">
                 {{-- @js: judul kelas bisa memuat tanda petik (mis. Al-Qur'an) --}}

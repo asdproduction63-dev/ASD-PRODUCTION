@@ -79,15 +79,17 @@ class BrandStoryPageTest extends TestCase
         }
     }
 
-    public function test_vanta_net_uses_logo_colours_and_respects_reduced_motion(): void
+    public function test_old_theme_is_removed_from_assets(): void
     {
-        $js = file_get_contents(resource_path('js/vanta-net.js'));
+        $css = file_get_contents(resource_path('css/app.css'));
+        foreach (['--font-display', '--color-brand-red', '--color-ink', '.glass-panel', '.text-gradient', '.brand-net'] as $old) {
+            $this->assertStringNotContainsString($old, $css);
+        }
+        $this->assertStringContainsString('prefers-reduced-motion: reduce', $css);
 
-        $this->assertStringContainsString('red: 0xe70000', $js);
-        $this->assertStringContainsString("prefers-reduced-motion: reduce", $js);
-        // Pustaka dimuat dinamis (tidak membebani bundel halaman lain)
-        $this->assertStringContainsString("import('vanta/dist/vanta.net.min')", $js);
-        $this->assertStringContainsString("import('three')", $js);
+        // Pustaka latar bergerak dan huruf lama tidak lagi ikut dimuat pengunjung
+        $this->assertStringNotContainsString('vanta', file_get_contents(base_path('package.json')));
+        $this->assertStringNotContainsString("bunny('Bebas Neue'", file_get_contents(base_path('vite.config.js')));
     }
 
     public function test_motion_respects_reduced_motion_and_has_no_js_fallback(): void

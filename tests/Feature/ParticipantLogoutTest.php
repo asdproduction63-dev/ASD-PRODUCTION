@@ -31,7 +31,7 @@ class ParticipantLogoutTest extends TestCase
     {
         $this->post('/belajar-yuk/keluar');
 
-        $this->get('/belajar-yuk/masuk')->assertSee('Kamu sudah keluar dari area belajar.');
+        $this->get('/belajar-yuk/masuk')->assertSee('Anda sudah keluar dari area belajar.');
     }
 
     public function test_logout_regenerates_csrf_token(): void

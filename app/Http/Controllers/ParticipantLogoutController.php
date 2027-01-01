@@ -23,7 +23,7 @@ class ParticipantLogoutController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('participant.login')
-            ->with('logout_notice', 'Kamu sudah keluar dari area belajar. Sampai jumpa di kelas berikutnya!')
+            ->with('logout_notice', 'Anda sudah keluar dari area belajar. Sampai jumpa di kelas berikutnya!')
             ->withHeaders(['Cache-Control' => 'no-store']);
     }
 }

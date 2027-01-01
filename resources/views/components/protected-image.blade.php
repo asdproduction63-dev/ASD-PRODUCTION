@@ -6,7 +6,7 @@
     - Tanpa src: tampil gambar placeholder (fase data tiruan).
     Catatan: ini penghalang ringan, bukan proteksi mutlak (lihat PRD). Watermark permanen dibuat di server saat unggah.
 --}}
-<div {{ $attributes->merge(['class' => 'protected-media relative overflow-hidden bg-ink-soft select-none']) }}
+<div {{ $attributes->merge(['class' => 'protected-media relative overflow-hidden bg-asd-line select-none']) }}
      x-data @contextmenu.prevent @dragstart.prevent>
     @if ($src)
         <img src="{{ asset($src) }}" alt="{{ $alt }}"

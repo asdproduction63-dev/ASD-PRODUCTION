@@ -34,7 +34,7 @@
     {{-- PEMBUKA --}}
     <section class="bg-asd-ink text-white">
         <div class="asd-container pt-8 pb-[88px]">
-            <x-breadcrumb class="text-[15px]" :items="[['label' => 'Layanan', 'href' => route('services.index')], ['label' => $service['name']]]" />
+            <x-breadcrumb :items="[['label' => 'Layanan', 'href' => route('services.index')], ['label' => $service['name']]]" />
             <div class="grid items-center gap-x-16 gap-y-12 pt-10 lg:grid-cols-2">
                 <div class="flex flex-col gap-6">
                     <h1 class="asd-heading-page">{{ $service['name'] }}</h1>

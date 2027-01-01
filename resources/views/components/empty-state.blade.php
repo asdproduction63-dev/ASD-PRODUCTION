@@ -1,14 +1,12 @@
 @props(['title', 'icon' => 'camera'])
 {{-- Tampilan saat data belum ada. Isi slot = keterangan; slot "actions" = tombol (opsional). --}}
-<div {{ $attributes->merge(['class' => 'flex flex-col items-center rounded-2xl border border-dashed border-ink-line px-6 py-14 text-center']) }}>
-    <div class="grid size-14 place-items-center rounded-full border border-ink-line bg-ink-soft text-brand-yellow">
-        <x-icon :name="$icon" class="size-6" />
-    </div>
-    <p class="mt-4 font-display text-3xl tracking-wide text-white">{{ $title }}</p>
+<div {{ $attributes->merge(['class' => 'flex flex-col items-start gap-3 rounded-[4px] bg-asd-mist p-[clamp(22px,4vw,48px)] text-asd-ink']) }}>
+    <x-icon :name="$icon" class="size-8 text-asd-red" />
+    <p class="asd-heading-card">{{ $title }}</p>
     @if ($slot->isNotEmpty())
-        <p class="mt-2 max-w-md text-sm text-neutral-400">{{ $slot }}</p>
+        <p class="max-w-[38em] text-[17px] leading-[1.6] text-asd-muted">{{ $slot }}</p>
     @endif
     @isset($actions)
-        <div class="mt-6 flex flex-col gap-3 sm:flex-row">{{ $actions }}</div>
+        <div class="mt-3 flex flex-wrap gap-3">{{ $actions }}</div>
     @endisset
 </div>

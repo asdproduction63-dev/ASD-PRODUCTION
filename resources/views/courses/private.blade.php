@@ -49,7 +49,7 @@
             </div>
             <div id="ajukan" class="scroll-mt-24 rounded-[4px] border border-asd-line bg-white p-[clamp(22px,3vw,40px)]">
             @if ($ready)
-                <x-form-success light :title="'Pengajuan '.$ready['name'].' siap'" :message="$ready['message']" :reset-url="route('courses.private').'#ajukan'" reset-label="Ajukan untuk siswa lain">
+                <x-form-success :title="'Pengajuan '.$ready['name'].' siap'" :message="$ready['message']" :reset-url="route('courses.private').'#ajukan'" reset-label="Ajukan untuk siswa lain">
                     Langkah terakhir: kirim pengajuan kelas private {{ $ready['subject'] }} lewat WhatsApp. Admin akan memastikan guru, jadwal, dan biaya bersama Anda.
                     <x-slot:actions>
                         <a href="{{ $ready['whatsapp_url'] }}" target="_blank" rel="noopener" class="btn-primary">
@@ -70,7 +70,7 @@
                         <p class="text-[15px] text-asd-muted">Kolom bertanda <span class="text-asd-red">*</span> wajib diisi.</p>
                     </div>
 
-                    <x-form-alert light :fields="[
+                    <x-form-alert :fields="[
                         'subject' => ['id' => 'pv-subject', 'label' => 'Mata pelajaran'],
                         'subject_other' => ['id' => 'pv-subject_other', 'label' => 'Mata pelajaran lainnya'],
                         'level' => ['id' => 'pv-level', 'label' => 'Jenjang siswa'],
@@ -244,7 +244,7 @@
                         Alamat rumah dan nomor WhatsApp hanya dipakai admin untuk menindaklanjuti pengajuan ini dan tidak pernah ditampilkan ke publik.
                     </p>
 
-                    <x-privacy-note light />
+                    <x-privacy-note />
 
                     <button type="submit" class="btn-primary w-full" :disabled="sending" :class="sending && 'opacity-70'">
                         <span x-text="sending ? 'Memeriksa…' : 'Ajukan kelas private'">Ajukan kelas private</span>

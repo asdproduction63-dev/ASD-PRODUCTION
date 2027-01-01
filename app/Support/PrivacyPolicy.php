@@ -26,7 +26,7 @@ class PrivacyPolicy
             'title' => 'Kebijakan',
             'accent' => 'Privasi',
             'description' => 'Data pribadi yang diminta website ASD Production dan Belajar Yuk!!, kegunaannya, dan cara meminta data dihapus.',
-            'intro' => 'Halaman ini menjelaskan data pribadi yang kamu berikan lewat website ASD Production, termasuk Belajar Yuk!!, dan apa yang saya lakukan dengan data itu. Pengelolanya adalah Alif Septiandy David.',
+            'intro' => 'Halaman ini menjelaskan data pribadi yang Anda berikan lewat website ASD Production, termasuk Belajar Yuk!!, dan apa yang saya lakukan dengan data itu. Pengelolanya adalah Alif Septiandy David.',
             'updated_label' => 'Terakhir diperbarui',
             'toc_label' => 'Isi halaman',
             'contact_label' => 'Kontak privasi',
@@ -39,8 +39,8 @@ class PrivacyPolicy
                     'Data teknis: alamat IP, jenis browser, dan waktu aktivitas terakhir, untuk menjalankan sesi dan membatasi percobaan masuk atau kiriman yang berlebihan.',
                 ]],
                 ['id' => 'formulir', 'title' => 'Setelah formulir dikirim', 'paragraphs' => [
-                    'Website memeriksa isian formulir, lalu menyusunnya menjadi pesan. Isian itu hanya tersimpan sementara di sesi browsermu supaya pesannya bisa ditampilkan, dan tidak dimasukkan ke daftar pelanggan atau peserta di website.',
-                    'Pesan baru sampai ke saya setelah kamu mengirimnya sendiri lewat WhatsApp atau email. Sejak saat itu pesan tersimpan di percakapan WhatsApp atau kotak masuk email ASD Production.',
+                    'Website memeriksa isian formulir, lalu menyusunnya menjadi pesan. Isian itu hanya tersimpan sementara di sesi browser Anda supaya pesannya bisa ditampilkan, dan tidak dimasukkan ke daftar pelanggan atau peserta di website.',
+                    'Pesan baru sampai ke saya setelah Anda mengirimnya sendiri lewat WhatsApp atau email. Sejak saat itu pesan tersimpan di percakapan WhatsApp atau kotak masuk email ASD Production.',
                 ]],
                 ['id' => 'kegunaan', 'title' => 'Kegunaan data', 'items' => [
                     'Menjawab pertanyaan dan menyusun penawaran.',
@@ -49,22 +49,22 @@ class PrivacyPolicy
                     'Menjaga website dari spam dan percobaan masuk yang tidak sah.',
                 ]],
                 ['id' => 'cookie', 'title' => 'Cookie', 'paragraphs' => [
-                    "Website memakai cookie sesi dan cookie keamanan formulir. Keduanya berakhir setelah {$idle} menit tanpa aktivitas. Bila kamu memilih \"Ingat saya\" saat masuk, ada satu cookie tambahan supaya kamu tetap masuk di perangkat itu sampai keluar dari akun.",
+                    "Website memakai cookie sesi dan cookie keamanan formulir. Keduanya berakhir setelah {$idle} menit tanpa aktivitas. Bila Anda memilih \"Ingat saya\" saat masuk, ada satu cookie tambahan supaya Anda tetap masuk di perangkat itu sampai keluar dari akun.",
                     'Browser juga menyimpan penanda bahwa animasi pembuka sudah tampil. Penanda ini hilang saat tab ditutup. Website ini tidak memasang cookie iklan atau alat analitik.',
                 ]],
                 ['id' => 'pihak-lain', 'title' => 'Pihak yang ikut menerima data', 'paragraphs' => [
                     'Saya tidak menjual data pribadi. Data kelas private, termasuk alamat, dibagikan hanya kepada guru yang akan mengajar. Penyedia hosting memproses data yang diperlukan untuk menjalankan website.',
-                    'WhatsApp dan layanan email memproses pesan yang kamu kirim menurut kebijakan mereka sendiri. Sebagian tautan kelas membuka situs Belajar Yuk!! yang terpisah, dan halaman ini tidak mencakup data yang kamu isi di sana.',
+                    'WhatsApp dan layanan email memproses pesan yang Anda kirim menurut kebijakan mereka sendiri. Sebagian tautan kelas membuka situs Belajar Yuk!! yang terpisah, dan halaman ini tidak mencakup data yang Anda isi di sana.',
                 ]],
                 ['id' => 'anak', 'title' => 'Data anak', 'paragraphs' => [
                     'Banyak peserta Belajar Yuk!! masih anak-anak. Pendaftaran untuk peserta di bawah 18 tahun harus dilakukan atau disetujui oleh orang tua atau wali. Orang tua atau wali boleh meminta data anaknya dilihat, diperbaiki, atau dihapus.',
                 ]],
                 ['id' => 'penyimpanan', 'title' => 'Penyimpanan dan keamanan', 'paragraphs' => [
-                    'Data disimpan selama masih diperlukan untuk percakapan, pekerjaan, atau kelas yang berjalan, atau selama diwajibkan hukum. Kamu boleh meminta penghapusan lebih awal.',
+                    'Data disimpan selama masih diperlukan untuk percakapan, pekerjaan, atau kelas yang berjalan, atau selama diwajibkan hukum. Anda boleh meminta penghapusan lebih awal.',
                     'Halaman peserta hanya bisa dibuka setelah masuk, dan file materi memakai tautan yang kedaluwarsa. Tidak ada sistem yang sepenuhnya aman, jadi gunakan password yang berbeda dari akun lain.',
                 ]],
-                ['id' => 'hak', 'title' => 'Hak kamu', 'paragraphs' => [
-                    'Sesuai Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi, kamu boleh meminta salinan data, memperbaikinya, menghapusnya, atau menarik persetujuan. Saya mungkin perlu memastikan identitasmu dulu supaya data tidak jatuh ke orang lain.',
+                ['id' => 'hak', 'title' => 'Hak Anda', 'paragraphs' => [
+                    'Sesuai Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi, Anda boleh meminta salinan data, memperbaikinya, menghapusnya, atau menarik persetujuan. Saya mungkin perlu memastikan identitas Anda dulu supaya data tidak jatuh ke orang lain.',
                     'Kirim permintaan atau pertanyaan lewat kontak berikut.',
                 ], 'contact' => true],
                 ['id' => 'perubahan', 'title' => 'Perubahan halaman ini', 'paragraphs' => [

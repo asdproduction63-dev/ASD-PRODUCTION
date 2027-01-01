@@ -35,7 +35,7 @@ class FormFailures
             ),
             $e instanceof TokenMismatchException,
             $e instanceof HttpExceptionInterface && $e->getStatusCode() === 419
-                => 'Halaman terbuka terlalu lama sehingga sesi keamanannya kedaluwarsa. Isianmu sudah dipulihkan, silakan kirim ulang.',
+                => 'Halaman terbuka terlalu lama sehingga sesi keamanannya kedaluwarsa. Isian Anda sudah dipulihkan, silakan kirim ulang.',
             default => null,
         };
 

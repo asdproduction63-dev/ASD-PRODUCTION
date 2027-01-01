@@ -13,7 +13,7 @@
     {{-- PEMBUKA --}}
     <section class="bg-asd-ink text-white">
         <div class="asd-container pt-8 pb-[88px]">
-            <x-breadcrumb class="text-[15px]" :items="[
+            <x-breadcrumb :items="[
                 ['label' => 'Karya', 'href' => route('portfolio.index')],
                 ['label' => $service['name'], 'href' => route('portfolio.index').'#karya-'.$service['slug']],
                 ['label' => $project['title']],

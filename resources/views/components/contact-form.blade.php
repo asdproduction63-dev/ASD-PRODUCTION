@@ -32,7 +32,7 @@
     <h2 class="mb-5 font-sans text-[28px] leading-[1.2] font-semibold tracking-[-0.025em] text-asd-ink">Minta penawaran</h2>
     @if ($ready)
         {{-- Setelah lolos validasi: langkah terakhir mengirim pesan --}}
-        <x-form-success light :title="'Terima kasih, '.$ready['name'].'!'" :message="$ready['message'] ?? null" :reset-url="url()->current().'#kontak'" reset-label="Tulis pesan lain">
+        <x-form-success :title="'Terima kasih, '.$ready['name'].'!'" :message="$ready['message'] ?? null" :reset-url="url()->current().'#kontak'" reset-label="Tulis pesan lain">
             Pesan Anda sudah tersusun, tetapi belum terkirim. Langkah terakhir: kirim lewat WhatsApp atau email.
             <x-slot:actions>
                 <a href="{{ $ready['whatsapp_url'] }}" target="_blank" rel="noopener" class="btn-primary">
@@ -51,7 +51,7 @@
             @csrf
             <p id="contact-form-hint" class="text-[15px] text-asd-muted">Kolom bertanda <span class="text-asd-red">*</span> wajib diisi.</p>
 
-            <x-form-alert light :fields="[
+            <x-form-alert :fields="[
                 'name' => ['id' => 'contact-name', 'label' => 'Nama'],
                 'email' => ['id' => 'contact-email', 'label' => 'Email'],
                 'phone' => ['id' => 'contact-phone', 'label' => 'No. WhatsApp'],
@@ -136,7 +136,7 @@
                 <p id="contact-message-error" class="mt-1.5 text-base text-asd-red-dark" x-text="errors.message || ''" aria-live="polite">{{ $fieldErrors['message'] ?? '' }}</p>
             </div>
 
-            <x-privacy-note light />
+            <x-privacy-note />
 
             <button type="submit" class="btn-primary w-full" :disabled="sending" :class="sending && 'opacity-70'">
                 <x-icon name="arrow-right" class="size-5" x-show="!sending" />

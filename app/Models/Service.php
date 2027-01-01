@@ -72,9 +72,9 @@ class Service extends Model
     public static function defaultProcess(): array
     {
         return [
-            ['title' => 'Ngobrol dulu', 'text' => 'Ceritakan kebutuhan, tujuan, dan anggaranmu lewat WhatsApp atau formulir.'],
+            ['title' => 'Ngobrol dulu', 'text' => 'Ceritakan kebutuhan, tujuan, dan anggaran Anda lewat WhatsApp atau formulir.'],
             ['title' => 'Penawaran & jadwal', 'text' => 'Saya kirim ruang lingkup, estimasi biaya, dan jadwal pengerjaan.'],
-            ['title' => 'Pengerjaan', 'text' => 'Kamu melihat progres dan memberi masukan di setiap tahap penting.'],
+            ['title' => 'Pengerjaan', 'text' => 'Anda melihat progres dan memberi masukan di setiap tahap penting.'],
             ['title' => 'Serah terima', 'text' => 'Hasil akhir diserahkan lengkap dan siap dipakai.'],
         ];
     }
